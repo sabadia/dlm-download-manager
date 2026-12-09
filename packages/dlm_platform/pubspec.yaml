@@ -7,17 +7,17 @@ environment:
   flutter: ">=3.47.0"
 dependencies:
   crypto: ^3.0.0
-  dbus: any
+  dbus: 0.8.1
   desktop_drop: ^0.8.0
   flutter:
     sdk: flutter
-  flutter_local_notifications: ^22.3.3
+  flutter_local_notifications: ^23.0.4
   flutter_secure_storage: ^11.2.0
-  hotkey_manager: ^0.2.3
-  screen_retriever: any
-  tray_manager: ^0.8.0
+  hotkey_manager: ^0.4.1
+  screen_retriever: 0.4.2
+  tray_manager: ^0.9.2
   win32_registry: ^3.0.3
-  window_manager: ^0.5.2
+  window_manager: ^0.7.2
   xdg_desktop_portal: ^0.1.15
 dev_dependencies:
   flutter_test:
