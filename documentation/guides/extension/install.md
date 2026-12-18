@@ -85,7 +85,7 @@ If you have Xcode and an Apple ID you can build from `dlm-extension-0.4.0-safari
 Open the extension's options (right-click the toolbar button, then **Options**, or press ++alt+shift+o++). The **Set up DLM** card lists the steps and ticks each one as it is done. When **DLM is ready.** shows, press **Send a test download**.
 
 !!! warning "Known bug: the test download is refused by a local daemon"
-    The test asks DLM to download its own health report (`/v1/health`) at the daemon's own address. The daemon refuses an extension token loopback addresses, so with a daemon reached at `127.0.0.1` or `localhost` (the default) the test answers `403 auth.extension_scope` (checked against dlm 0.9.1 with a paired token). Pairing and everything else work. Check your setup with a real download from a web page instead. See [Known limitations](../../project/roadmap.md).
+    The test asks DLM to download its own health report (`/v1/health`) at the daemon's own address. The daemon refuses an extension token links to `localhost` and to loopback, unspecified and link-local addresses, so with a daemon reached at `127.0.0.1` or `localhost` (the default) the test answers `403 auth.extension_scope` (checked against dlm 0.9.1 with a paired token). Pairing and everything else work. Check your setup with a real download from a web page instead. See [Known limitations](../../project/roadmap.md).
 
 ## Update
 

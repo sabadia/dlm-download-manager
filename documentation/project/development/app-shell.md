@@ -63,7 +63,7 @@ picked): **Overview** (progress, speed, time left, connections, queue, engine, f
 times and the last error), **Files** (a folder tree of the files; files that were not chosen are
 marked), **Speed** (a live graph of the last 120 progress events, kept only while the pane is
 open), **Torrent** or **Segments** (the swarm of a torrent, or how far each connection has got), **Link** (current, first, page and referrer
-links, Renew now, Wait for a new link, Replace link, and the renewal history), **Settings** and **Events**.
+links, Renew link now, Wait for a new link, Replace link…, and the renewal history), **Settings** and **Events**.
 Replace link is available when the download is queued, paused, waiting for a link or failed, and asks the
 daemon to start again if the file does not match.
 

@@ -8,7 +8,7 @@ something here is wrong for your setup, [tell us](about.md#getting-help).
 
 ### The desktop app is not signed
 
-- **macOS.** The DMG is not signed or notarised: the release workflow only signs when signing secrets are set, and
+- **macOS.** The DMG has no Developer ID signature (only an ad-hoc one) and is not notarised: the release workflow only signs when signing secrets are set, and
   the repository has none (only a Homebrew deploy key). macOS says it cannot check the app. Right-click DLM in
   **Applications**, choose **Open**, then **Open** again, or run
   `xattr -dr com.apple.quarantine /Applications/DLM.app` once. The macOS app is also **not sandboxed**, because it
@@ -55,7 +55,7 @@ version**).
 
 ## The browser extension
 
-- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token any loopback address (and other addresses of its own machine such as link-local ones), so with a daemon reached at `127.0.0.1` or `localhost` so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported as [dlm-extension#118](https://github.com/sabadia/dlm-extension/issues/118); pairing and real downloads are not affected by it.
+- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token links to `localhost` and to loopback, unspecified and link-local addresses, so with a daemon reached at `127.0.0.1` or `localhost`, so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported as [dlm-extension#118](https://github.com/sabadia/dlm-extension/issues/118); pairing and real downloads are not affected by it.
 
 - **Chromium browsers: manual install.** The extension is not in the Chrome Web Store or any other store. You load
   the unzipped folder with **Load unpacked** in developer mode, and the browser shows a developer-mode notice. The

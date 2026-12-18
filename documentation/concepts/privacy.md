@@ -61,9 +61,9 @@ The daemon can fetch helper programs when a download needs one and none is insta
 
 | Helper | Setting | Fetched from | Checked how |
 |---|---|---|---|
-| ffmpeg (HLS and DASH streams) | `ffmpeg.auto_download` | `github.com/eugeneware/ffmpeg-static` release b6.1.1 | Pinned SHA-256 per file |
+| ffmpeg (HLS and DASH streams, and merging for yt-dlp) | `ffmpeg.auto_download` | `github.com/eugeneware/ffmpeg-static` release b6.1.1 | Pinned SHA-256 per file |
 | yt-dlp (video pages) | `ytdlp.auto_download` | `github.com/yt-dlp/yt-dlp` release 2026.08.19 | Pinned SHA-256 per file |
-| chrome-headless-shell (the internal browser) | `browser.auto_download` | Chrome for Testing (`googlechromelabs.github.io`) | Not pinned: the current stable build is looked up |
+| chrome-headless-shell (the internal browser) | `browser.auto_download` | Chrome for Testing: the version is looked up at `googlechromelabs.github.io`, the download comes from `storage.googleapis.com` | Not checked beyond HTTPS and a size cap; the version is not pinned |
 
 An installed copy on your `PATH`, or a path you set (`ffmpeg.path`, `ytdlp.path`, `browser.path`), is used first.
 For the internal browser, an installed Chrome, Chromium, Edge or Brave is used before a download is considered.

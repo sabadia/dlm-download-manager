@@ -9,8 +9,8 @@ The app shows the engine as a chip on each download card, and you can filter by 
 | Engine | Takes | Notes |
 |---|---|---|
 | `http` | Ordinary web links to files | Splits the file into parts over several connections. |
-| `hls` | A playlist address ending in `.m3u8` | An HLS stream. |
-| `dash` | A manifest address ending in `.mpd` | A DASH stream. |
+| `hls` | A playlist address ending in `.m3u8`, or a link the browser extension flagged as HLS | An HLS stream. |
+| `dash` | A manifest address ending in `.mpd`, or a link the browser extension flagged as DASH | A DASH stream. |
 | `ytdlp` | A video or audio page, when you ask for it | Runs the separate program yt-dlp. |
 | `browser` | A file the daemon's headless browser saved itself | See below. |
 
@@ -47,7 +47,7 @@ For an HLS or DASH stream DLM reads the playlist, chooses one variant, downloads
 - The quality is **best** by default. Use the command line to ask for another: `dlm task add --format 720 URL` picks a 720p variant. See [dlm task add](../../reference/cli.md#dlm-task-add).
 - Encrypted HLS (AES-128) is decrypted for you. Streams with DRM (such as SAMPLE-AES) are refused. DASH streams must be static; live DASH is refused.
 - The size is an estimate while the download runs, so the card shows it with a `≈`. The final size appears when it finishes.
-- A stream that is live (an HLS playlist with no end) is recorded until it ends or stops sending for a while. There is no button yet to end a recording of a stream that never stops except pausing, which keeps what was recorded.
+- A stream that is live (an HLS playlist with no end) is recorded until it ends or stops sending for a while. There is no way yet to end the recording of a stream that never stops: it ends when the stream stops sending. Pausing keeps what was recorded but does not finish the file.
 - **Max connections per host** (**Settings > Speed**) limits how many requests go to one host across all stream downloads.
 - Pausing keeps the finished pieces. If the link expires during the download, DLM reloads the playlist once and carries on with the new addresses.
 

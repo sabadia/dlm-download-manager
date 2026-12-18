@@ -114,7 +114,7 @@ PASSWORD SET  LOGIN REQUIRED  AUTO LOGIN  WEB UI  LOCAL  TLS
 true          false           false       true    true   true
 ```
 
-Once a password is set, signing in is needed from this machine too. Setting a new password signs every other
+Once a password is set, signing in is needed from this machine too (the CLI signs in with a token, so LOGIN REQUIRED shows `false` there; a browser is asked to sign in). Setting a new password signs every other
 browser out. If you do not need the web UI at all, switch it off: `dlm config set server.web_ui false`.
 
 ## 4. Use named tokens with the smallest scope
@@ -124,7 +124,6 @@ only watches:
 
 ```sh
 dlm token add dashboard --scope read
-dlm token add phone --scope admin
 dlm token list
 ```
 
@@ -138,8 +137,8 @@ ID                                    NAME       SCOPE  CLIENT  CREATED         
 ```
 
 The secret is shown once. Revoke a token with `dlm token rm`, and replace the primary token with
-`dlm token rotate`; everything that uses the old primary token (browser extension host, scripts) must be given
-the new one. See [Security model](../concepts/security.md#bearer-tokens-and-scopes) for what each scope may do. A read-only token
+`dlm token rotate`; everything that uses the old primary token from another machine (scripts, remote CLI or app connections) must be
+given the new one; clients on the daemon's own machine, including the browser-extension host, read the token file. See [Security model](../concepts/security.md#bearer-tokens-and-scopes) for what each scope may do. A read-only token
 also keeps an AI assistant from changing anything, because it cannot use `/mcp` at all.
 
 Check from any client which token it is using:
@@ -172,7 +171,7 @@ certificate on a shared port, say):
 Allow the daemon's port only from the networks that need it, and do not forward it from the internet to a
 machine you have not hardened. The daemon's torrent client uses a **second** port for peers (`torrent.listen_port`,
 random unless you set it; ed2k has `ed2k.listen_port`). If you want peers to reach you, forward that port; if you
-do not, you can leave it closed. Port forwarding by UPnP is on by default (`torrent.port_forwarding`); turn it off
+do not, you can leave it closed. Port forwarding (UPnP or NAT-PMP) is on by default for torrents (`torrent.port_forwarding`; `ed2k.upnp` is off by default); turn it off
 if you do not want the daemon to ask your router to open ports.
 
 Example for a Linux host using `ufw`, allowing only your LAN:

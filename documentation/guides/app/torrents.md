@@ -7,16 +7,16 @@ DLM downloads torrents from magnet links and `.torrent` files, lets you pick whi
 Any of these work in the Add downloads dialog (see [Adding downloads](adding-downloads.md)):
 
 - Paste a `magnet:` link.
-- Paste the address of a `.torrent` file.
+- Paste an address that ends in `.torrent` (any other `http` address is downloaded as a plain file).
 - Choose **Torrent file…** and pick a `.torrent` from disk (up to 16 MiB), or drop one on the window.
 
-A magnet link has no file list at first, so DLM asks other peers for the torrent's metadata before anything downloads. This can take a moment, or never finish if no peer has it. Once the file list is known the dialog and the **Files** tab show a tree, and you can untick files you do not want.
+A magnet link has no file list at first, so DLM asks other peers for the torrent's metadata before anything downloads. This can take a moment; if no peer has it, the download fails after `torrent.metadata_timeout` (2 minutes by default) with a network error. Once the file list is known the dialog and the **Files** tab show a tree, and you can untick files you do not want.
 
 A torrent uses the `bt` engine. You can see this in the engine chip on its card, and filter on it under **View > Engine**.
 
 ## Choose files
 
-Open the download and its **Files** tab. While the download is paused, **Choose files** lets you tick and untick files, then **Save selection**. Skipped files are marked "not downloaded". The tab says **Pause the download to change which files are downloaded.** when it is running. Files still in progress carry a `.part` suffix on disk until they finish.
+Open the download and its **Files** tab. While the download is not running (paused, queued or failed), **Choose files** lets you tick and untick files, then **Save selection**. Skipped files are marked "not downloaded". The tab says **Pause the download to change which files are downloaded.** when it is running. Files still in progress carry a `.part` suffix on disk until they finish.
 
 ## The Torrent tab
 
@@ -42,7 +42,7 @@ When a torrent finishes, DLM keeps uploading only if you asked it to. These sett
 | Setting | Default | What it does |
 |---|---|---|
 | **Torrent: seed keep** (`torrent.seedKeep`) | off | Keep seeding with no end, until you stop it. |
-| **Torrent: seed ratio** (`torrent.seedRatio`) | 1.0 | Stop when uploaded divided by downloaded reaches this. 0 means no ratio limit. |
+| **Torrent: seed ratio** (`torrent.seedRatio`) | 1.0 | Stop when the bytes uploaded reach this multiple of the size of the chosen files. 0 means no ratio limit. |
 | **Torrent: seed time** (`torrent.seedTime`) | 2h | Stop after this long. 0 means no time limit. |
 | **Torrent: trackers** (`torrent.trackers`) | empty | Extra announce addresses (http, https, udp or wss) added to public torrents. |
 

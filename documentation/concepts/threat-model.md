@@ -65,7 +65,7 @@ bundled fonts shows as empty boxes in the browser (no CDN).
   existed and said it had none). Use `https://`, where the app pins the certificate.
 - **The macOS app is not sandboxed** (`com.apple.security.app-sandbox` is false) because it runs a
   bundled daemon that writes where the user chooses. Hardened runtime and notarisation come with
-  packaging: the release scripts sign with the hardened runtime and notarise when signing credentials exist, and the published builds are not signed (see [Known limitations](../project/roadmap.md)); Flatpak confines the Linux app (F7.3).
+  packaging: the release scripts sign with the hardened runtime and notarise when signing credentials exist, and the published builds have no Developer ID signature (an ad-hoc signature only) and are not notarised (see [Known limitations](../project/roadmap.md)); Flatpak confines the Linux app (F7.3).
 - **Update authenticity** (signed appcasts, EdDSA key) is part of F7.1, F7.2 and F7.4; the update
   check in the app only reads GitHub release metadata over HTTPS and installs nothing.
 - **The instance port** accepts any local process (and on a shared machine any local user). The
