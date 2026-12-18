@@ -27,7 +27,7 @@ The engine behind most downloads.
 
 - **Multiple connections.** It starts with one connection and doubles the number every 500 ms while data arrives, up to `maxConnections` (default 16). A new connection takes an unowned part of the file, or splits the largest remaining part in half when at least 1 MiB is left. A connection that finishes steals work from the others. You can see the parts with `dlm task segments ID`.
 - **Resume.** The file is written as `name.part` and renamed when complete. Segment state is saved about once a second, so a crash or restart continues where it stopped. Resume needs a server that supports byte ranges and reports the size; otherwise the download is sequential from the start on every attempt.
-- **Strict validation.** A `206` must carry the exact `Content-Range` that was asked for. `If-Range` with the strong ETag (or `Last-Modified`) guards against the file changing; if the server answers `200` instead, `refresh.onMismatch` decides ([Link refresh](link-refresh.md)).
+- **Strict validation.** A `206` must start at the requested offset and stay within the requested range and the known total (a shorter range is accepted and the rest asked for again). `If-Range` with the strong ETag (or `Last-Modified`) guards against the file changing; if the server answers `200` instead, `refresh.onMismatch` decides ([Link refresh](link-refresh.md)).
 - **No overwrite.** The engine itself never overwrites; the [file-exists policy](settings-and-limits.md#general) is applied before it starts.
 - **Disk space.** If the size is known, free space is checked first and a shortage fails the task with `disk_full`. A fresh file is preallocated.
 - **Stalls.** If no data arrives for 30 seconds the request is aborted and retried as a transient error.
@@ -67,7 +67,7 @@ See [Video and streams](../app/video-and-streams.md) for how the app presents th
 
 Magnet links, `.torrent` links and `.torrent` files. `dlm task add ./file.torrent` uploads a local file to the daemon (files above 512 KiB are sent as they are).
 
-- One BitTorrent client is shared by all torrent tasks and starts when the first torrent needs it. It is configured in the boot configuration (`torrent.*`: `enabled`, `listen_port`, `listen_host`, `dht`, `pex`, `port_forwarding`, `upload_limit`, `metadata_timeout`); see [Configuration](../../reference/configuration.md). When `torrent.enabled` is false, magnet links and torrent files are refused.
+- One BitTorrent client is shared by all torrent tasks and starts when the first torrent needs it. It is configured in the boot configuration (`torrent.*`: `enabled`, `listen_port`, `listen_host`, `dht`, `pex`, `port_forwarding`, `upload_limit`, `metadata_timeout`); see [Configuration](../../reference/configuration.md). When `torrent.enabled` is false, magnet links and uploaded torrent files are refused, and an `http(s)` link to a `.torrent` file is downloaded as a plain file.
 - A magnet link first fetches its metadata from peers; `torrent.metadata_timeout` bounds that (default 2 minutes).
 - Files are written into their final place right away; unfinished files carry a `.part` suffix. After a restart, finished files are trusted and only partial ones are verified.
 - **Choose files** of a multi-file torrent with `dlm task files ID --select 0,3` while the task is paused or not started.
@@ -106,7 +106,7 @@ dlm task add --ytdlp 'https://video.example/watch?v=abc' --format 'bv*[height<=7
 
 - **Playlists are not supported.** Pass the URL of one video.
 - The task's `speedLimit` is passed to yt-dlp as `--limit-rate`; queue and global limits do not apply.
-- Where yt-dlp comes from: `ytdlp.path`, else `yt-dlp` on `PATH`, else a pinned build downloaded into the cache directory when `ytdlp.auto_download` is true (the default). Sites change often, so keeping your own yt-dlp up to date is better than the pinned one. See [Tools](#tools-ffmpeg-and-yt-dlp).
+- Where yt-dlp comes from: `ytdlp.path`, else `yt-dlp` on `PATH`, else a build already in the cache directory, else a pinned build downloaded into the cache directory when `ytdlp.auto_download` is true (the default). Sites change often, so keeping your own yt-dlp up to date is better than the pinned one. See [Tools](#tools-ffmpeg-and-yt-dlp).
 
 ## The browser engine
 
@@ -119,7 +119,7 @@ The stream engines and yt-dlp need helper programs. Each has a path setting and 
 | Tool | Setting | Resolution order |
 |---|---|---|
 | ffmpeg | `ffmpeg.path`, `ffmpeg.auto_download` (default true) | The configured path (one that does not work is an error, not skipped); else `ffmpeg` on `PATH`; else a build already in the cache directory; else, with auto-download, a pinned static build downloaded there. |
-| yt-dlp | `ytdlp.path`, `ytdlp.auto_download` (default true) | The configured path; else `yt-dlp` on `PATH`; else a pinned build downloaded into the cache directory. |
+| yt-dlp | `ytdlp.path`, `ytdlp.auto_download` (default true) | The configured path; else `yt-dlp` on `PATH`; else a build already in the cache directory; else a pinned build downloaded there. |
 | Browser | `browser.path`, `browser.auto_download` (default true) | See [Browser and cookies](browser-and-cookies.md). |
 
 `dlm system info` shows which ffmpeg, yt-dlp and browser the daemon found, with versions and paths. Set `auto_download: false` for a machine that must not fetch binaries.

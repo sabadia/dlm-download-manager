@@ -29,8 +29,9 @@ Every path under `/v1` needs a credential except `GET /v1/health` and the three 
 | Export cookies, manage tokens, use MCP | yes | no | no |
 
 A `read` token may send only `GET` and `HEAD` requests, and not to `/v1/cookies/export`, `/v1/auth/tokens`,
-`/v1/tasks/{id}/content` or `/mcp`. Proxy passwords, custom headers and captured request headers are hidden
-from scopes other than `admin`.
+`/v1/tasks/{id}/content` or `/mcp`. Captured request headers and bodies are hidden from scopes other than `admin` in tasks and events, and proxy
+passwords and custom headers are hidden in the global settings and a task's effective settings. Queue settings and
+a task's own overrides are not masked, so keep secrets out of them.
 
 ## Extension tokens
 

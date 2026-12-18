@@ -70,7 +70,7 @@ error: client: GET /v1/health: Get "https://127.0.0.1:38172/v1/health": client: 
 
 A local daemon's fingerprint is found automatically from `runtime.json` in the config directory; for a remote one you pass it. If your certificate is signed by a CA your system trusts, no fingerprint is needed.
 
-The token is in the `token` file in the daemon's configuration directory. `dlm token show` prints the path (and `--reveal` the token). Copy it to the other machine over a channel you trust. Create a read-only token for a dashboard with `dlm token add dashboard --scope read`; it can read everything except cookie exports and the token list, and change nothing. The full token commands are in the [CLI reference](../../reference/cli.md#dlm-token).
+The token is in the `token` file in the daemon's configuration directory. `dlm token show` prints the path (and `--reveal` the token). Copy it to the other machine over a channel you trust. Create a read-only token for a dashboard with `dlm token add dashboard --scope read`; it can read everything except cookie exports, the token list, the task file contents and the MCP endpoint, and change nothing. The full token commands are in the [CLI reference](../../reference/cli.md#dlm-token).
 
 ### Desktop app and extension
 

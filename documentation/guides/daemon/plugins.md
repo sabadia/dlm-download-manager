@@ -21,7 +21,7 @@ local-watch  1.0.0    true     resolve,done       ok
 | `dlm plugin rm NAME` | Uninstall it and delete its files and stored data. |
 | `dlm plugin install SOURCE --replace` | Upgrade a plugin of the same name. Without `--replace`, installing an existing name fails with `plugin "NAME" already exists`. |
 
-Install copies the directory (links and `.git` are not copied; at most 200 files and 5 MiB in total), checks the manifest, **runs the script once**, and refuses a plugin that registers no handler. With `--replace`, a broken new version leaves the working one in place.
+Install copies the directory (`.git` is not copied; a directory that contains a link or any other file that is not a regular file is refused; at most 200 files and 5 MiB in total), checks the manifest, **runs the script once**, and refuses a plugin that registers no handler. With `--replace`, a broken new version leaves the working one in place.
 
 Git sources must be `https://`; a repository cannot redirect the clone to a local path or another protocol.
 

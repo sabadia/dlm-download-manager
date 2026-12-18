@@ -16,7 +16,7 @@ helper, MCP settings and the web password. See [Settings](../guides/app/settings
 site, written as full origins (a wildcard is refused). See [Security model](security.md).
 
 **Archive.** In the app, finished downloads can be moved to an archive. It needs a daemon of version 0.8.0 or
-later, and only finished downloads can be archived. See [Managing downloads](../guides/app/managing-downloads.md).
+later, and only completed or failed downloads can be archived. See [Managing downloads](../guides/app/managing-downloads.md).
 
 **Awaiting link.** The task status `awaiting_link`: the link expired and the task is waiting for a new one, from the
 extension or a manual update. See [Expired links](../guides/app/expired-links.md).
@@ -51,7 +51,7 @@ and the web UI. See [Daemon](../guides/daemon/index.md).
 ## E
 
 **Engine.** The part of the daemon that downloads one kind of link, such as `http`, `hls`, `dash`, `bt` (BitTorrent),
-`ed2k`, `ftp` and `ytdlp`. A task's `engine` is empty until it is resolved. See [Protocols](../guides/daemon/protocols.md).
+`ed2k`, `ftp`, `ytdlp` and `browser` (files found by the headless browser). A task's `engine` is empty until it is resolved. See [Protocols](../guides/daemon/protocols.md).
 
 **Error (status).** The task status `error`: failed; the task's error has a code, a message and whether it can be
 retried. See [Errors](../reference/errors.md).
@@ -64,8 +64,7 @@ retried. See [Errors](../reference/errors.md).
 
 ## F
 
-**Fingerprint (file).** What identifies the file behind a link (size, strong ETag, last-modified time, file name,
-content type), so a refreshed link can be checked to point at the same file. See
+**Fingerprint (file).** What identifies the file behind a link (size, strong ETag and file name: two fingerprints match unless one of these differs), so a refreshed link can be checked to point at the same file. See
 [Link refresh](../guides/daemon/link-refresh.md).
 
 **Fingerprint (TLS).** `sha256:` followed by 64 hex digits: the SHA-256 of a certificate. Clients pin a self-signed

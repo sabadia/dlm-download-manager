@@ -146,7 +146,7 @@ The log directory is `data/logs` and holds `dlm.log` (rotated; see [Troubleshoot
 ```sh
 dlm service install     # start at login (and now, on macOS and Linux)
 dlm service status
-dlm service uninstall   # remove the login item and stop the daemon it started
+dlm service uninstall   # remove the login item (macOS, Linux: also stop the daemon it started)
 ```
 
 `dlm service install` creates a per-user login item that runs **this `dlm` binary** with `serve` (and `--home DIR` if you gave one to the command). It needs no administrator rights. A daemon you started yourself is not touched by `uninstall`.

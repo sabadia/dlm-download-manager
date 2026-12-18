@@ -2,7 +2,7 @@
 
 Every event type the daemon publishes, what its payload holds, how the server-sent events (SSE) stream is framed, and what a webhook delivery looks like.
 
-The daemon has one internal event bus. The same events reach three kinds of listener: SSE clients (`GET /v1/events`, which is what the desktop app, the web version and `dlm watch` use), [webhooks](../guides/daemon/webhooks.md) you register, and plugins. Event names are part of the public API.
+The daemon has one internal event bus. The same events reach three kinds of listener: SSE clients (`GET /v1/events`, which is what the desktop app, the web version and `dlm watch` use), [webhooks](../guides/daemon/webhooks.md) you register, and plugins (which are told only when a task starts, fails or completes). Event names are part of the public API.
 
 ## The event envelope
 
