@@ -21,7 +21,7 @@ Every event has the same outer shape; only `data` differs by type.
 
 | Field | Meaning |
 |---|---|
-| `id` | A number that grows by one for every event, counted from zero each time the daemon starts. |
+| `id` | A number that grows by one for every event, counted from 1 each time the daemon starts. |
 | `type` | The event type, such as `task.status`. |
 | `time` | When the bus delivered it (RFC 3339, UTC). |
 | `taskId`, `queueId` | Set when the event belongs to a task or a queue. Used by the stream filters. |

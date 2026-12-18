@@ -35,7 +35,7 @@ Logs hold file names and addresses of downloads. Look at a log before you share 
 
 The app could not connect to its daemon. Choose **Try again**. If you use your own computer's daemon, open **File > Setup and health check…** or **Manage > Daemon** and look at the log. If you use a remote server, check that it is running and that the address and port are open. See [Remote daemons](../app/remote-daemons.md).
 
-If a remote server is down and you want to carry on, open **Manage > Daemon > Servers** (or the command palette) and choose **Use this computer**.
+If a remote server is down and you want to carry on, open **Manage > Daemon > Servers** (or use the button on the connection-error screen) and choose **Use this computer**.
 
 ### "The download service stopped unexpectedly" or "keeps stopping"
 
@@ -100,7 +100,7 @@ If the daemon rejects a value, the message is shown beside the field. If you see
 
 ### The app does not find the bundled daemon
 
-The app looks for `bin/dlm` inside itself, then at `DLM_DAEMON`, then `dlm` on your `PATH`. A broken installation can be repaired by reinstalling. See [Install](../../install.md).
+The app uses the first it finds of: the file named by `DLM_DAEMON`, a newer server it downloaded earlier, the copy bundled inside the app (`bin/dlm`), and `dlm` on your `PATH`. A broken installation can be repaired by reinstalling. See [Install](../../install.md).
 
 ## Web version
 

@@ -7,7 +7,7 @@ This page explains how the extension finds videos, audio and streaming playlists
 Open the [Files panel](using.md#the-files-panel) on a page. It lists:
 
 - **Files** the page links to (by extension, the `download` attribute or download wording) and `<video>`, `<audio>` and `<source>` addresses, plus Open Graph video addresses.
-- **Media the page loads**, seen in the network responses of the tab: video and audio files, and HLS (`.m3u8`) and DASH (`.mpd`) playlists. The extension watches navigations and "other" requests only (not images, scripts or XHR). Segments of a stream (`.ts`, `.m4s` and similar) are not listed: you see the playlist that owns them.
+- **Media the page loads**, seen in the network responses of the tab: video and audio files, and HLS (`.m3u8`) and DASH (`.mpd`) playlists. Responses of every request type on http and https pages are checked (the download hand-off itself watches only navigations and "other" requests). Segments of a stream (`.ts`, `.m4s` and similar) are not listed: you see the playlist that owns them.
 - **Streams**, marked with the **Stream** badge, with the kind **HLS** or **DASH**. A stream has no size shown because it is made of parts.
 
 Left out on purpose: files under 100,000 bytes that are not playlists, and requests to well-known ad and tracking hosts.
@@ -16,7 +16,7 @@ A stream with an address that does not end in `.m3u8` or `.mpd` is still handled
 
 ## Choose a quality
 
-For an HLS master playlist or a DASH manifest, open the row's menu and choose **Choose quality…**. The extension fetches the playlist itself, with your browser's cookies for that site, and shows a chip per quality, such as `1080p` or `720p`, and `audio` for an audio-only variant, largest bandwidth first. Press a chip to send that quality. If the playlist has one quality, the row says **This stream has one quality.**
+For an HLS master playlist or a DASH manifest, open the row's menu and choose **Choose quality…**. The extension fetches the playlist itself, with your browser's cookies for that site, and shows a chip per quality, such as `1080p` or `720p`, and `audio` for an audio-only variant, largest bandwidth first. Press a chip to send that quality. If no qualities can be read (for example a plain media playlist), the row says **This stream has one quality.**
 
 The chip is sent to DLM as a hint with the playlist's own address; DLM reads the master playlist itself, picks the variant and adds separate audio. Pressing the row's **Download** button instead sends the stream without choosing, and DLM decides.
 
@@ -49,7 +49,7 @@ A row's own menu also offers **Download with DLM's browser**.
 
 ## Protected video
 
-A page that plays DRM-protected media shows the notice **This page uses protected video. It cannot be downloaded.** (in the panel: *This page plays protected (DRM) media. DLM cannot download it.*). That cannot be changed.
+A page that plays DRM-protected media shows the notice *This page plays protected (DRM) media. DLM cannot download it.* in the panel. That cannot be changed.
 
 ## Cookies and privacy
 

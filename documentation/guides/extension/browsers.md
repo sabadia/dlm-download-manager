@@ -38,7 +38,7 @@ The same list in every browser, except the notes. The reason for each is in [Pri
 - Same hand-off, with a difference: for a download that is an **attachment** (`Content-Disposition: attachment`) that your rules take, the extension captures it while the response headers arrive and cancels the request, so no download entry appears in the browser at all. This is why the Firefox build asks for `webRequestBlocking`.
 - Firefox does not give the final address or referrer on the download item, so the extension takes them from the request instead. The file name Firefox reports is a full path; only the last part is used.
 - Cookies are read from the **container** or private store of the request, and a download restarted in the browser stays in that window or container.
-- The Files list is a **sidebar** and the toolbar button toggles it. With **Popup** it is a popup.
+- The Files list is a **sidebar** and the toolbar button opens it. With **Popup** it is a popup.
 - Host access is not granted at install: use **Allow access to every site** in setup, or the state line reads `Allow this extension to talk to DLM at …` with an **Allow access** button.
 - Firefox needs 140 or newer. The add-on declares that it collects no data.
 

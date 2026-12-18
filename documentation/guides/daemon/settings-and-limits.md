@@ -58,7 +58,7 @@ Numbers that are sizes accept units on the CLI where a flag says so (`--speed-li
 | Setting | Default | Levels | Notes |
 |---|---|---|---|
 | `downloadDir` | the user's Downloads folder | all | Absolute path. |
-| `filenameTemplate` | unset | all | Non-empty, no path separators. |
+| `filenameTemplate` | unset | all | Accepted and validated (non-empty, no path separators), but no engine uses it in v0.9.1: it has no effect. |
 | `fileExistsPolicy` | `rename` | all | `rename`, `overwrite`, `skip`, `resume`, `ask`. See below. |
 | `autoCategorize` | `false` | all | Sort downloads into [category](categories-and-post-processing.md) folders. |
 | `retentionDays` | `0` | global | Remove completed tasks from the list after this many days (0 keeps them, at most 36500). Files are never touched. |

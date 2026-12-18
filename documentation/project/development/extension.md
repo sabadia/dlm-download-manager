@@ -16,8 +16,8 @@ For using the extension, see [Browser extension](../../guides/extension/index.md
 ```text
 entrypoints/
   background.ts           the background: registers every listener synchronously
-  gesture.content.ts      content script: magnet-link clicks and gestures
-  page.content.ts         content script: links, <video>, page hints
+  gesture.content.ts      content script: Alt/Shift state
+  page.content.ts         content script: links, <video>, page hints, magnet and ed2k clicks
   popup/ sidepanel/ options/ ask/ links/    Preact pages
 src/background/           register.ts (listener wiring), services.ts (builds the services), handlers.ts, surface.ts
 src/lib/
@@ -50,7 +50,7 @@ From `docs/CONVENTIONS.md`:
 - **Pages are untrusted.** Content scripts only report what they saw. The background validates the sender of every message (extension id, frame, tab).
 - **Least data.** Cookies are read only for the download's own domain, not in a private window unless the user allowed it, and are sent to a per-task jar. The headers sent are an allow-list.
 - **Smallest permission set**, each justified in `docs/PLAN.md`. A new permission is a plan change.
-- **No remote code, no `eval`, no analytics**, and no network except to the user's DLM targets.
+- **No remote code, no `eval`, no analytics**, and no network except to the user's DLM targets and the checks of files, playlists and torrents on the pages' own sites.
 - **Both browsers.** Use the `browser` namespace through WXT. Anything Chrome-only or Firefox-only is isolated in one adapter file and listed in `docs/browser-differences.md`.
 - **Pure logic is in plain functions** (rules, classifier, playlist parsing, redaction) with table tests and no browser API.
 

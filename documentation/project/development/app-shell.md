@@ -25,7 +25,7 @@ survives a reconnect.
 ## Pages
 
 `go_router` with one `ShellRoute`: `/downloads/<filter>` (all, active, queued, paused,
-completed, failed) and `/queues/<id>`. The sidebar (a translucent glass pane on
+completed, failed, archive), `/queues/<id>` and `/categories/<id>`. The sidebar (a translucent glass pane on
 macOS) lists the downloads filters, queues and categories; a gear button at its foot opens a menu
 (Tools, Manage, Settings) and each opens a large window with its own list of pages
 (`SettingsHub`). `/manage/<page>` and `/settings/<group>` are links into that window: it opens and
@@ -58,17 +58,13 @@ on disk unless the box is ticked) and has no Undo because a removed download can
 
 ## Details pane
 
-With one download selected the pane has four tabs (the choice stays when another download is
+With one download selected the pane has seven tabs (the choice stays when another download is
 picked): **Overview** (progress, speed, time left, connections, queue, engine, folder, priority,
 times and the last error), **Files** (a folder tree of the files; files that were not chosen are
 marked), **Speed** (a live graph of the last 120 progress events, kept only while the pane is
 open) and **Link** (current, first, page and referrer links, Renew now, Wait for a new link,
 Replace link, and the renewal history). Replacing the link needs the download paused and asks the
 daemon to start again if the file does not match.
-
-Not there yet: the segments map (P13.4), changing the chosen files after the download exists
-(P13.4), per-download setting overrides (they come with the settings form engine, F4.1) and a
-per-download event log (the daemon has none).
 
 ## Queues
 
@@ -168,9 +164,6 @@ declares the `magnet`, `ed2k` and `dlm` schemes plus the torrent document type.
 Linux and Windows start a second process, which hands off the same way. The
 installer registers those schemes with the system (F7).
 
-## What is waiting for the daemon
+## What is not built
 
-These need backend phase 13 and are not worked around in the app: sorting by name or size,
-filters by engine/category/size/date and per-queue counts in the sidebar (P13.5); the segments
-map (P13.4); pattern preview and duplicate hints in the add flow (P13.6); the live speed and
-quota in the status bar (P13.7, P13.8).
+The sections above describe what the code does. An earlier version of this page listed sorting, filters, the segments map and the live speed and quota as waiting for the daemon; they all exist now (see `list_views.dart`, `inspector_pane.dart` and `status_bar.dart`).

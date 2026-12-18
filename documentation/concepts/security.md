@@ -97,7 +97,8 @@ works only from the machine the daemon runs on and only with an admin token. Pen
 restart drops them.
 
 The `extension` scope is deliberately narrow. It can add downloads, pause, resume and move them, read the task
-list, queues and categories, use link refresh and import cookies for a download. It cannot change settings, manage
+list, queues and categories, use link refresh, set or clear the temporary speed override, ask the headless browser
+to open a page, and import cookies for a download. It cannot change settings, manage
 tokens, export cookies, delete anything, install the native host, or use `/mcp`. On top of that, any download an
 extension token creates is held to extra rules:
 
@@ -166,12 +167,14 @@ origin.
 | Web password | argon2id hash in `config.yaml` (`server.web_auth.password_hash`). |
 | Cookie values, stored site passwords (HTTP Basic and Digest logins), webhook secrets | In the database, **sealed with AES-GCM** (AES-256). |
 | The sealing key | In the operating system's keyring (Keychain, Secret Service or Credential Manager). If no keyring is available, in a `cookies.key` file of mode `0600`. With `--home` (portable mode) it is always the file. |
+| Request headers and body captured from a browser (can include an `Authorization` header or form fields) | In the database as plain JSON, **not** sealed. Hidden from read-only and extension tokens, visible to admin. |
 | Remote server tokens in the desktop app | In the operating system's secure storage, never in the app's profile file. |
-| Extension token | In the extension's own storage. On Chrome the extension sets the storage access level `TRUSTED_CONTEXTS`, which keeps content scripts away from it. Firefox has no such setting, so there the protection is only that none of the extension's own content scripts read it. |
+| Extension token | In the extension's own storage, **unencrypted** in the browser profile: anyone who can read your profile can read it (revoke it under **Manage, Access**). On Chrome the extension sets the storage access level `TRUSTED_CONTEXTS`, which keeps content scripts away from it. Firefox has no such setting, so there the protection is only that none of the extension's own content scripts read it. |
 
-No API response contains a secret. A read-only or extension caller also gets tasks without the captured request
-headers and body (which may hold an `Authorization` header or form fields), and proxy URLs with the credentials
-masked.
+Secrets are returned only to an admin credential and only where you ask for them: token creation and rotation, the
+cookie export, and the request headers and body captured with a task. A read-only or extension caller gets tasks
+without the captured request headers and body, and proxy URLs with the credentials masked in the global and
+effective task settings (queue settings and a task's own overrides are not masked).
 
 !!! warning "Back up the key with the data"
     If the sealing key is lost, the sealed values cannot be read again. A key that exists but is corrupt stops the
@@ -197,7 +200,7 @@ install one from git, only `https://` repositories are cloned, and the install i
 A plugin still sees the links it resolves, so install only plugins you trust. See [Plugins](../guides/daemon/plugins.md).
 
 **MCP.** AI assistants connect to `/mcp` with a bearer token (read-only and extension tokens are refused there).
-What an assistant may change is narrower than the REST API: tasks cannot be given a directory, and settings
+An assistant can delete downloads and, with `deleteFiles`, their files. Otherwise what it may change is narrower than the REST API: tasks cannot be given a directory, and settings
 changes are limited to `speedLimit`, `maxConnections`, `retry`, `fileExistsPolicy` and `autoCategorize`. Post
 actions, proxies, headers and directories are read-only for MCP. See
 [MCP and AI agents](../guides/daemon/mcp-and-agents.md).
@@ -211,7 +214,7 @@ The three parts each have a written threat model:
 
 - The [daemon](https://github.com/sabadia/dlm-server/blob/v0.9.2/docs/ARCHITECTURE.md) (security model section),
   the [desktop app](https://github.com/sabadia/dlm-download-manager/blob/main/documentation/concepts/threat-model.md) and the
-  [extension](https://github.com/sabadia/dlm-extension/blob/main/documentation/concepts/threat-model.md).
+  [extension](https://github.com/sabadia/dlm-extension/blob/v0.4.0/docs/threat-model.md).
 
 They cover: stolen or leaked tokens, a man in the middle (certificate pinning in the app and CLI), hostile links
 and file names, hostile web pages talking to the extension, cross-site request forgery and password guessing
@@ -225,13 +228,13 @@ They explicitly **do not** cover, or accept:
 - **An admin who is already an admin.** An admin token can run any program through post actions, and can point a
   completed task at any file and download it. This is accepted: it adds nothing a holder of that token could not do.
 - **Certificate pinning in a browser.** The extension and the web UI rely on the browser's own TLS checks. The
-  extension warns before and after you add an `http://` address for another computer, but does not forbid it.
+  extension shows a warning while you type an `http://` address for another computer, but does not forbid it.
 - **Plain `http://` to a remote daemon from the desktop app.** The app accepts an `http://` address for a server
   you add and sends the token over it, without a warning. Use `https://`, where the app asks you to trust the
   certificate's fingerprint the first time and then refuses any other certificate.
 - **A login in flight while the password changes.** It can finish just after other sessions are ended and holds a
   session for the old password until it idles out. The window is the length of one password check.
-- **Safari.** There is no pairing for Safari yet, so it holds a token you paste, which is a full-access token.
+- **Safari.** There is no pairing for Safari yet, so it usually holds a token you paste, which is a full-access one (unless you pair by command line on the daemon's own machine).
   See [Known limitations](../project/roadmap.md).
 - **Update authenticity.** The app's update check only reads GitHub release metadata over HTTPS and installs
   nothing by itself. The release builds are not signed or notarised.

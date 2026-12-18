@@ -86,7 +86,7 @@ and the increase-contrast, reduce-motion and reduce-transparency options, and pu
 changes (macOS: `NSColor.controlAccentColor`, `NSWorkspace` accessibility options and
 the colour-change notifications). `dlm_platform` and the kit know nothing about each other,
 so the app merges `FlutterAppearanceSource` with this reader into one `AppearanceSource`
-(the gallery shows how). Other platforms report nothing until their readers land.
+(the gallery shows how). Windows (`windows_appearance.dart`), KDE (`kde_appearance.dart`) and the XDG settings portal on GNOME (`portal_appearance.dart`) have readers too, chosen by `system_appearance.dart`.
 
 ## Gallery and goldens (F2.10)
 

@@ -23,7 +23,7 @@ Nothing opens by itself. **Click the notification** to open the page in a new ta
 
 The extension keeps looking for that renewing download for up to an hour after it last saw the task waiting, then forgets it.
 
-Things that still win over a renewal: holding the bypass key (Alt by default), a private window when private windows are not allowed, addresses DLM cannot fetch (`blob:`, `data:`), and methods other than GET or a small POST.
+A renewal is taken even when **Take over browser downloads** is off, and whatever the size, type and site rules say. Things that still win over it: holding the bypass key (Alt by default), a private window when private windows are not allowed, addresses DLM cannot fetch (`blob:`, `data:`), and methods other than GET or a small POST.
 
 If the download you start is not the file DLM is waiting for, the extension does not create a new task. The task keeps waiting, the browser downloads the file, and you see `DLM could not take "name", so the browser is downloading it. It is not the download DLM is waiting for.`
 

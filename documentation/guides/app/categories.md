@@ -25,7 +25,7 @@ Without categories, or with **Auto categorize** off, downloads go to the downloa
 |---|---|
 | **Name** | A label, for example `Videos`. Shown in the sidebar and on download cards. |
 | **Folder** | Where its downloads go. An absolute path, or a path relative to the download folder (for example `Videos`). A relative path may not contain `..`. |
-| **Extensions** | File extensions, separated by commas or spaces, without the dot and case does not matter: `mp4, mkv, webm`. Multi-part extensions such as `tar.gz` work. |
+| **Extensions** | File extensions, separated by commas or spaces, without the dot and case does not matter: `mp4, mkv, webm`. The app's dialog accepts only letters, digits, `_`, `+` and `-`, so it rejects multi-part extensions such as `tar.gz`; the daemon accepts them, so add those with `dlm category add --ext tar.gz` or the API. |
 | **Content types** | Server-reported types, one per line: `video/mp4`, or a whole family with `video/*`. |
 
 A download matches when its file name ends with one of the extensions or its content type matches one of the types.

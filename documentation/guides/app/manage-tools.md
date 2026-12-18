@@ -48,12 +48,12 @@ Rules that choose a folder by file type. See [Categories](categories.md).
 
 Saved user names and passwords for sites that ask for them when downloading. Choose **Add a login** and fill in:
 
-- **Site host**: a host name such as `files.example.com`, or a pattern such as `*.example.com`.
+- **Site**: a host name such as `files.example.com`, or a pattern such as `*.example.com`.
 - **User name**.
 - **Password**. It is never shown again after you save it.
 - **Method**: **Let the site decide**, **Basic** or **Digest**.
 
-A login is used for downloads from hosts that match its **Site host**.
+A login is used for downloads from hosts that match its **Site**.
 
 ### Cookies
 
@@ -105,7 +105,7 @@ Who and what can talk to the daemon.
 | **Named tokens** | **Add a token** with a **Name** and **Can**: admin or read only (a read-only token can look at everything except cookies and change nothing). The secret shows once. **Revoke** ends one. |
 | **Browser extensions** | The paired extensions, each with **Revoke**. Only on the computer that runs the daemon. |
 | **Browser extension** | Installs or removes the native-messaging file the extension uses, per browser. Tick the browsers; ticking none means all. Only on the computer that runs the daemon. |
-| **Assistants (MCP)** | The address `<server>/mcp` and ready-to-copy lines to connect an AI assistant, such as `claude mcp add --transport http dlm <url> --header "Authorization: Bearer YOUR_TOKEN"`. |
+| **Assistants (MCP)** | The address `<server>/mcp` and ready-to-copy lines to connect an AI assistant, such as `claude mcp add --transport http dlm <url> --header "Authorization: Bearer <token>"`. |
 
 See [Pairing the extension](../extension/pairing.md), [MCP and agents](../daemon/mcp-and-agents.md) and [Remote access](../daemon/remote-access.md).
 
@@ -115,7 +115,7 @@ How the app looks and asks. See [Appearance and accessibility](appearance-and-ac
 
 ### About
 
-Versions of the app and the daemon, the daemon's address (**Listens on**), whether they work together, **Copy diagnostics**, **Updates** and **Open-source licences**. See [Troubleshooting](../troubleshooting/app.md#copy-diagnostics) for diagnostics. **Updates** has a **Channel** (**Stable** or **Beta**) and **Check for updates**. It is the only place the app contacts a server other than your daemon: it asks the GitHub releases list of the app's repository. On macOS with a Homebrew install it tells you to run `brew upgrade dlm-app`.
+Versions of the app and the daemon, the daemon's address (**Listens on**), whether they work together, **Copy diagnostics**, **Updates** and **Open-source licences**. See [Troubleshooting](../troubleshooting/app.md#copy-diagnostics) for diagnostics. **Updates** has a **Channel** (**Stable** or **Beta**) and **Check for updates**. It asks the GitHub releases list of the app's repository. (The app also contacts GitHub under **Manage > Daemon > Server version**, to look for and fetch a newer daemon, and to fetch helper programs on request.) On macOS with a Homebrew install it tells you to run `brew upgrade dlm-app`.
 
 ## The first-run setup
 

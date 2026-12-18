@@ -13,7 +13,7 @@ Open the gear button, then **Manage > Preferences**. Changes apply at once and a
 | **Look and feel** | **Match this system**, **macOS**, **Windows (Fluent)**, **GNOME (Adwaita)**, **KDE (Breeze)** | **Match this system** |
 | **Row height** | **Comfortable**, **Compact** | **Comfortable** |
 | **Sizes** | **Kibibytes (KiB)**, **Kilobytes (kB)** | **Kibibytes (KiB)** |
-| **Language** | **System**, English | **System** |
+| **Language** | **System** and `en` (the list shows bare language codes) | **System** |
 
 Row height can also be changed from the **Display** menu in the toolbar.
 
@@ -38,7 +38,7 @@ Only the looks change: the same features and menus are in each. The menu bar is 
 
 **Sizes** decides what "KB" means in the app. **Kibibytes (KiB)** shows 1024-based units (KiB, MiB, GiB). **Kilobytes (kB)** shows 1000-based units (kB, MB, GB). The numbers you type into settings follow their own rules; see [Settings](settings.md).
 
-DLM's text is English only today. The **Language** list offers **System** and English.
+DLM's text is English only today. The **Language** list offers **System** and `en`.
 
 ## Accessibility
 

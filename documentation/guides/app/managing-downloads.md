@@ -37,7 +37,7 @@ Each card shows the name, a status badge, a progress bar with a percentage, and 
 
 ## Selecting
 
-Click a card to select it. Use ++ctrl++ or ++cmd++ and click, ++shift++ and click or the arrow keys to select several. ++ctrl+a++ or ++cmd+a++ selects every download the page matches, including the ones not loaded yet (the list loads more as you scroll). A banner such as **All 240 downloads are selected** confirms it.
+Click a card to select it. Use ++ctrl++ or ++cmd++ and click, ++shift++ and click or the arrow keys to select several. ++ctrl+a++ or ++cmd+a++ selects every download the page matches, including the ones not loaded yet (the list loads more as you scroll). No banner says so: the selection count in the status bar is the only sign.
 
 ## Acting on downloads
 
@@ -51,7 +51,7 @@ The same actions are in three places: the toolbar (when something is selected), 
 | **Download again** | For completed or failed downloads: starts from the beginning. |
 | **Move to archive** / **Move out of archive** | Only finished downloads can be archived. See below. |
 | **Get a new link** | Asks for a fresh link for downloads that are not finished. See [Expired links](expired-links.md). |
-| **Move to queue** | A submenu of your queues. Appears when there is more than one. You can also drag selected cards onto a queue in the sidebar. |
+| **Move to queue** | A group of items listing your queues. Appears when there is more than one. You can also drag selected cards onto a queue in the sidebar. |
 | **Priority** | **High**, **Normal** or **Low**. |
 | **Copy link** | One download only. |
 | **Delete…** | Asks first; see below. ++delete++ or ++backspace++ does the same. |

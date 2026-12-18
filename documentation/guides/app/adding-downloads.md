@@ -38,7 +38,7 @@ The **Add** button stays disabled until the look-up has finished successfully. I
 A pattern in a link is expanded into many links. These forms are recognised by the dialog:
 
 - `http://example.com/photo[001-100].jpg` is a numbered range. Leading zeros are kept.
-- `http://example.com/{a,b,c}.zip` is a list of alternatives.
+- Only bracket ranges expand. A link with braces such as `http://example.com/{a,b,c}.zip` is flagged as a pattern by the dialog, but the daemon does not expand braces, so it would be added as one literal link.
 
 The daemon also understands letter ranges (`[a-c]`) and a step (`[1-10:4]`). The expansion is limited to 10 000 links at once. DLM shows the count before you add.
 
@@ -139,7 +139,7 @@ The dialog closes and a notice says **Added name** (or **Added N downloads**). T
 Everything the dialog does is also available from the CLI:
 
 ```sh
-dlm task add 'http://example.com/photo[001-100].jpg' --paused
+dlm task add 'http://example.com/photo[001-100].jpg' --expand --paused
 ```
 
 See [`dlm task add`](../../reference/cli.md#dlm-task-add) and the [CLI guide](../command-line.md).

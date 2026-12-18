@@ -36,7 +36,7 @@ Time values use the forms `30s`, `1m30s` or `2h`. Sizes use `500K`, `2 MB` and s
 | **Retention days** (`retentionDays`) | 0 | Remove completed downloads from the list after this many days (0 to 36500). 0 keeps them. Files are never deleted by this. |
 | **File exists policy** (`fileExistsPolicy`) | `rename` | What to do when the file already exists: `rename`, `overwrite`, `skip`, `resume` or `ask`. |
 
-A **Checksum** setting also exists, but only for a single download. It is on the **Settings** tab of that download; usually you set it from the Add dialog under **More options**.
+A **Checksum** setting also exists, but only for a single download, and the **Settings** tab does not show it (it has no editor there). Set it from the Add dialog under **More options**, or with `dlm task add --checksum` or the API.
 
 ## Speed
 
@@ -47,8 +47,8 @@ A **Checksum** setting also exists, but only for a single download. It is on the
 | **Max concurrent downloads** (`maxConcurrentDownloads`) | 4 | How many downloads a queue runs at once (1 to 100). Global and queue levels. |
 | **Max active downloads total** (`maxActiveDownloadsTotal`) | 0 | A cap across all queues (0 to 10 000). 0 means no cap. Global only. |
 | **Speed limit** (`speedLimit`) | 0 | Bytes per second for all downloads. 0 means unlimited. |
-| **Speed profiles** (`speedProfiles`) | none | Different limits at different hours of the week. Edited in the queue dialog; see [Queues and schedules](queues-and-schedules.md). |
-| **Quota** (`quota`) | none | A cap on bytes per period. Edited in the queue dialog; a global quota also shows in the status bar. |
+| **Speed profiles** (`speedProfiles`) | none | Different limits at different hours of the week. Edited here under **Speed** (global) and in the queue dialog (per queue); see [Queues and schedules](queues-and-schedules.md). |
+| **Quota** (`quota`) | none | A cap on bytes per period. Edited here under **Speed** (global) and in the queue dialog (per queue); a global quota also shows in the status bar. |
 
 Speed limits nest: a download's limit, its queue's limit and the global limit each apply.
 
@@ -93,7 +93,7 @@ An ordered list of actions that run after a download finishes. Choose **Add an a
 
 | Action | Fields |
 |---|---|
-| **Unpack archives** (`extract`) | **Folder** (empty: next to the file), **Delete the file afterwards**, **Password**. |
+| **Unpack archives** (`extract`) | **Folder** (empty: a folder named after the archive, next to it; `.`: the archive's own folder), **Delete the file afterwards**, **Password**. |
 | **Add a downloaded .torrent file** (`add-torrent`) | **Folder** and **Delete the file afterwards**. If the finished file is a `.torrent`, it is added as a new download. |
 | **Run a program** (`command`) | **Program** (full path), **Arguments** (one per line; `{path}`, `{dir}`, `{name}`, `{taskId}`, `{url}` and `{size}` are replaced by the file's details), **Time limit** (default 5m). Run directly, not through a shell. |
 | **Scan for viruses** (`av-scan`) | **Program**, **Arguments**, **Time limit**, **Infected exit code** (default 1) and **When infected**: **Delete the file** (default) or **Keep the file**. |

@@ -23,15 +23,16 @@ The extension needs to hand downloads over, so a **read only** token is not enou
 
 === "Restricted extension token"
 
-    The token a paired extension gets only hands downloads over and follows them. You can get one without the helper by pairing from the command line against the server. This was checked against a local daemon; it was not tried against a remote server over TLS.
+    The token a paired extension gets only hands downloads over and follows them. Pairing is refused from any other machine (`403 pairing.local_only`), so you cannot do it from your laptop against a remote server. Run the three commands on the machine that runs the daemon, then copy the token it prints.
 
     ```sh
-    dlm --server https://nas.example.com pairing start --browser other --name "Laptop browser"
-    dlm --server https://nas.example.com pairing approve PAIRING_ID
-    dlm --server https://nas.example.com pairing show PAIRING_ID    # prints the token, once
+    # on the NAS itself:
+    dlm pairing start --browser other --name "Laptop browser"
+    dlm pairing approve PAIRING_ID
+    dlm pairing show PAIRING_ID    # prints the token, once
     ```
 
-    The `--token` of an administrator is needed for these commands. Revoke it later with `dlm token rm` or **Manage, Access**.
+    These commands need the administrator token, which the `dlm` command finds by itself on that machine. Revoke it later with `dlm token rm` or **Manage, Access**.
 
 ## Add the server
 

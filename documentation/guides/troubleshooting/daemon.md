@@ -44,7 +44,7 @@ Only one daemon runs per configuration directory. Use the running one, stop it (
 {"type":"urn:dlm:problem:unauthorized","title":"Unauthorized","status":401,"detail":"missing or invalid bearer token or session","code":"unauthorized"}
 ```
 
-The request had no token, or the wrong one. Send `Authorization: Bearer TOKEN`. For the CLI, the token is read from the `token` file of the config directory; with `--server` for a remote daemon, pass `--token`. If you ran `dlm token rotate`, every client needs the new token. `GET /v1/health` is the only public API endpoint.
+The request had no token, or the wrong one. Send `Authorization: Bearer TOKEN`. For the CLI, the token is read from the `token` file of the config directory; with `--server` for a remote daemon, pass `--token`. If you ran `dlm token rotate`, every client needs the new token. `GET /v1/health` and the three web sign-in operations are the only public API operations.
 
 ### `403` with `auth.read_only`, `auth.extension_scope`, `auth.admin_required`
 
@@ -110,7 +110,7 @@ Start with `dlm task get ID -o json` and read `status` and `error`.
 | You see | Meaning and what to do |
 |---|---|
 | `queued` and not starting | The queue is **stopped** (`dlm queue list`), its concurrency is used up (`maxConcurrentDownloads`, default 4; `maxActiveDownloadsTotal`), it is **outside its schedule window**, or a **quota is exhausted** (`dlm limits` shows quotas; `dlm logs` shows `outside_window` / `queue_quota` / `global_quota`). Quotas reset when the daemon restarts. |
-| `paused` | You paused it, or `dlm queue stop` paused it, or it was paused by something else. It never starts by itself; `dlm task resume ID`. |
+| `paused` | You paused it, or it was paused by something else. (`dlm queue stop` does not pause tasks: running ones go back to `queued`.) It never starts by itself; `dlm task resume ID`. |
 | `error` with `retry` in the error object | An automatic retry is waiting (`error.retry.nextAt`). Controlled by `retry.taskAttempts` and `retry.taskBackoff`. |
 | `awaiting_link` | The link expired and no strategy found a new one. See below. |
 | `refreshing` for a long time | A refresh strategy is running (`page-reload` opens a browser). `dlm task refresh-history ID`. |

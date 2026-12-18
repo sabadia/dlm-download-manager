@@ -1,0 +1,140 @@
+schema_version: 1
+id: 01a28b50-d735-7ac6-a4eb-87d8f048b993
+status: draft
+created_at: '2026-12-18T22:41:00Z'
+updated_at: '2026-12-18T22:41:00Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: human
+  name: null
+  tool: null
+goal: Correct the documentation pages where an independent fact-check against the code found them wrong
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence: []
+links:
+- path: apps/dlm_app/macos/Flutter/GeneratedPluginRegistrant.swift
+  start_line: null
+  end_line: null
+- path: apps/dlm_gallery/macos/Flutter/GeneratedPluginRegistrant.swift
+  start_line: null
+  end_line: null
+- path: documentation/concepts/how-it-works.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/privacy.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/security.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/threat-model.md
+  start_line: null
+  end_line: null
+- path: documentation/faq.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/api.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/adding-downloads.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/appearance-and-accessibility.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/categories.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/expired-links.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/manage-tools.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/managing-downloads.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/settings.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/daemon/categories-and-post-processing.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/daemon/data-and-backup.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/daemon/install-and-run.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/daemon/link-refresh.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/daemon/settings-and-limits.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/browsers.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/expired-links.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/install.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/pairing.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/privacy.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/remote-targets.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/rules.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/using.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/video-and-streams.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/operating.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/troubleshooting/app.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/troubleshooting/daemon.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/troubleshooting/extension.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/app-shell.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/extension.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/ui-kit.md
+  start_line: null
+  end_line: null
+- path: documentation/project/roadmap.md
+  start_line: null
+  end_line: null
+- path: documentation/reference/errors.md
+  start_line: null
+  end_line: null
+- path: documentation/reference/events.md
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

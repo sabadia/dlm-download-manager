@@ -144,7 +144,7 @@ The log directory is `data/logs` and holds `dlm.log` (rotated; see [Troubleshoot
 ## Start it at login: `dlm service`
 
 ```sh
-dlm service install     # start at login, and start it now
+dlm service install     # start at login (and now, on macOS and Linux)
 dlm service status
 dlm service uninstall   # remove the login item and stop the daemon it started
 ```
@@ -155,7 +155,7 @@ dlm service uninstall   # remove the login item and stop the daemon it started
 |---|---|
 | macOS | A launchd agent, `~/Library/LaunchAgents/io.github.sabadia.dlm.plist`, with `RunAtLoad` on. It is loaded with `launchctl bootstrap`. |
 | Linux | A systemd user unit, `$XDG_CONFIG_HOME/systemd/user/dlm.service` (default `~/.config/systemd/user/`), enabled with `systemctl --user enable --now dlm.service`. It has `Restart=on-failure`. |
-| Windows | A value named `dlm` under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. |
+| Windows | A value named `dlm` under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. The daemon starts at your next sign-in; `install` does not start it now. |
 
 `dlm service status` prints a table with the columns `KIND` (`launchd`, `systemd` or `registry`), `INSTALLED`, `ACTIVE` and `PATH` (the plist, the unit file or the registry key). It is not shown here because running it would change the login items of the machine that wrote this page.
 

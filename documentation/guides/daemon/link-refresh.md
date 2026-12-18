@@ -85,7 +85,7 @@ That is a real run: a plain task whose file returned 404. The chain tried each s
 dlm task refresh TASK_ID
 ```
 
-The task must not be running (pause it first). A refreshed task is queued again and resumes. If only waiting strategies remain it goes to `awaiting_link`. If no strategy finds a usable link the command reports a `link_expired` error with the reasons.
+The task must not be running, refreshing, postprocessing or completed (pause a running one first). A refreshed task is queued again and resumes. If only waiting strategies remain it goes to `awaiting_link`. If no strategy finds a usable link the command reports a `link_expired` error with the reasons.
 
 ### Give it a link yourself
 
@@ -93,7 +93,7 @@ The task must not be running (pause it first). A refreshed task is queued again 
 dlm task set-url TASK_ID 'https://cdn.example.com/f.zip?token=fresh' --referrer https://example.com/
 ```
 
-The link is probed and checked against the partial download. Use `--on-mismatch restart` to accept a different file, `--page-url`, `--header` and `--user-agent` to change the request context. The task must be paused first.
+The link is probed and checked against the partial download. Use `--on-mismatch restart` to accept a different file, `--page-url`, `--header` and `--user-agent` to change the request context. The task must not be running, refreshing, postprocessing or completed (pause a running one first).
 
 ### Wait for the browser extension
 

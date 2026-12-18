@@ -18,7 +18,7 @@ server     0.9.1
 
 `GET /v1/health` answers without a token, so a monitor can poll it. `dlm system info` shows the version,
 directories, engines and which helper programs were found. `dlm logs` shows the log, and
-`dlm system shutdown` or `dlm system restart` stop or restart the daemon.
+`dlm system stop` or `dlm system restart` stop or restart the daemon.
 
 ## Upgrade
 

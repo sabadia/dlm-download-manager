@@ -5,7 +5,7 @@ Find your symptom below. The messages quoted are the extension's own words: hove
 First, two quick checks:
 
 - Open the options page. The **Set up DLM** card ticks what is done and shows what is not.
-- **Copy diagnostics** (bottom of the options page) gives text for a bug report: versions, connection state, settings and recent log lines. It holds no token, cookie or password.
+- **Copy diagnostics** (bottom of the options page) gives text for a bug report: versions, connection state, settings and recent log lines. It holds no token, cookie or password, but it does hold your server addresses, site rules and recent download addresses: read it before posting it.
 
 ## The extension cannot find the app
 
@@ -48,7 +48,7 @@ The browser has not yet let the extension reach this address (Firefox asks first
 - **Waiting for you to answer in the DLM app…** for a long time. The approval dialog (**Allow a browser extension?**) is in the app, not the browser. Bring the app to the front; a notification **A browser extension wants to connect** may have been dismissed. Or run `dlm pairing list` and `dlm pairing approve ID`. The request lives only 2 minutes.
 - **The request ran out of time. Choose Connect to try again.** You did not answer within 2 minutes. Press **Connect** again; each press makes a new code.
 - **DLM refused this browser. Choose Connect to try again.** You pressed **Deny**, or ran `dlm pairing deny`.
-- **Could not connect: …** The text says why. `origin_not_allowed` means the helper refuses this extension (see above). A message about "too many" pairings means 5 requests are already waiting in DLM; answer or let them expire.
+- **Could not connect: …** The text says why. `origin_not_allowed` means the helper refuses this extension (see above). A message that 5 pairings already wait for an answer means 5 requests are waiting in DLM; answer or let them expire.
 - **The pairing was approved but the token did not arrive. Pair again.** The one-time token had already been taken, or was not fetched within 5 minutes and was revoked. Pair again.
 - **The code in the app is different from the one in the browser.** Press **Deny**. Do not allow a request whose code you do not recognise.
 - The **Connect** button is missing: it is shown only while the state needs pairing. If the state is **DLM no longer accepts this browser. Connect again.**, the token was revoked; press **Connect**.
@@ -102,7 +102,7 @@ The daemon answered `cross-origin request rejected`. Add the address shown to `s
 
 ## A remote server will not connect
 
-- `The server did not accept this token.` The token is wrong, revoked, or a read-only one that cannot send downloads. Make a new one.
+- `The server did not accept this token.` The token is wrong or revoked. (A read-only token is accepted here but every download is then refused with `auth.read_only`: make an admin token.) Make a new one.
 - `The server cannot be reached: …` Check the address, the port, the firewall and whether the server runs over https.
 - `The browser did not allow access to this address, so the server was not added.` You declined the permission prompt. Press **Add server** again and allow it.
 - `Enter the token of this DLM server.` A server is in the list with **No token**. Add it again.

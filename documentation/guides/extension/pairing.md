@@ -38,7 +38,7 @@ Points worth knowing:
 4. Press **Connect** under **Connect to DLM**. The extension shows a six-digit code, for example `382 002`, and **Waiting for you to answer in the DLM app…**.
 5. In the DLM app a dialog **Allow a browser extension?** appears (and a notification, **A browser extension wants to connect**). It says which extension and browser, and shows a **Code**. **Check that the code is the same as in the browser**, then press **Allow**. Press **Deny** if it is not yours.
 6. The browser shows **Connected.** and the setup steps tick off. On Firefox, press **Allow access to every site** if the step asks for it.
-7. Press **Send a test download**. A task appears in DLM.
+7. Press **Send a test download**. With a daemon on this computer the daemon currently refuses it (see the [known bug](install.md#check-it-works)); download any file from a web page to check the connection.
 
 On a Mac the first connection may wait for a permission that the system asks for. Allow it.
 

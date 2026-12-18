@@ -60,7 +60,7 @@ resolve again.
 |---|---|
 | `task.not_found`, `queue.not_found`, `category.not_found` | A task, queue or category |
 | `webhook.not_found`, `credential.not_found`, `plugin.not_found`, `cookie.not_found` | A webhook, stored login, plugin or cookie |
-| `token.not_found`, `session.not_found` | A named token or web session |
+| `token.not_found`, `session.not_found` | A named token, or a web session (the API never returns `session.not_found`: revoking a session that does not exist answers `auth.session_not_found`) |
 | `browser_profile.not_found`, `browser_result.not_found`, `candidate.not_found` | A browser profile, a page result or one of its candidates |
 | `resolve_result.not_found`, `refresh_attempt.not_found` | A probe result, or a task's refresh history |
 | `engine.not_found`, `engine_state.not_found` | A protocol engine, or its saved state |
@@ -84,7 +84,7 @@ Other `404` codes:
 | `queue.name_taken`, `category.name_taken` | The name is used. | Pick another name. |
 | `queue.already_exists`, `category.already_exists`, `credential.already_exists`, `plugin.already_exists`, `task.already_exists`, `token.already_exists`, `webhook.already_exists`, `already_exists` | The ID or name is taken. | Use the existing one or choose another name. |
 | `queue.not_empty` | The queue still has tasks. | Move or delete its tasks first. |
-| `task.invalid_state` | The operation is not allowed in the task's status. `params`: `status`, `operation`. | Check the status; for example only completed or failed tasks can be restarted, and a link can be replaced only on a paused task. |
+| `task.invalid_state` | The operation is not allowed in the task's status. `params`: `status`, `operation`. | Check the status; for example only completed or failed tasks can be restarted, and a link cannot be replaced while the task is running, refreshing, postprocessing or completed. |
 | `task.invalid_transition` | A status change the state machine does not allow. | Pause, resume or restart through the proper operation. |
 | `task.state_changed` | The task changed while the operation was running (for example it was restarted while being stopped). | Read the task again and retry. |
 | `task.locked` | Another operation holds the task. | Wait a moment and retry. |
@@ -109,7 +109,7 @@ Other `404` codes:
 | `token.bad_name` | A token name is empty, longer than 64 characters or has control characters. | Choose a shorter name. |
 | `token.bad_scope` | The scope must be `admin` or `read`. | Extension tokens are made by pairing only. |
 | `pairing.bad_field`, `pairing.bad_browser` | A pairing request field is too long, has control characters, or the browser is unknown. | Update the extension. |
-| `auth.invalid_username`, `auth.weak_password`, `auth.password_required` | The web sign-in username or password is not acceptable or missing. | Choose a longer password and a valid user name. |
+| `auth.invalid_username`, `auth.weak_password` | The web sign-in user name or password is not acceptable. | Choose a longer password and a valid user name. |
 | `task.unknown_file`, `task.file_required`, `task.no_files`, `task.no_file_selected` | A file index is out of range, a multi-file task needs `file`, or the selection is empty. | List the files with `dlm task files ID`. |
 | `capture.bad_resolver`, `capture.body_too_large`, `capture.too_large` | A capture has an unknown `resolverKind`, a body above the cap, or more cookies, headers or candidates than an extension may send. | Send less; the caps are listed in [Rate limiting](../guides/api.md#rate-limiting). |
 | `batch.too_large` | A batch makes more tasks than allowed after patterns expand (200 for an extension token, 10 000 otherwise). | Split it. |
@@ -129,7 +129,8 @@ Other `404` codes:
 | `auth.read_only` | 403 | A read-only token tried to change something, or to read cookie exports, tokens, task content or MCP. | Use an admin token. |
 | `auth.extension_scope` | 403 | An extension token tried an operation outside its list. | Use an admin token. |
 | `auth.admin_required` | 403 | Token management needs an admin token. | Use the primary or an admin token. |
-| `auth.token_required` | 403 | Rotating the token or removing the web password needs a real token, not a browser session. | Use `dlm` or a token. |
+| `auth.token_required` | 403 | Rotating the token, creating or revoking tokens, or removing the web password needs a real token, not a browser session. | Use `dlm` or a token. |
+| `auth.password_required` | 403 | A web sign-in from another machine before a password is set. | Run `dlm web password set` on the daemon's machine. |
 | `auth.wrong_password` | 403 | The current web password you gave is wrong. | Retry. |
 | `auth.session_not_found` | 404 | No such browser session. | List sessions. |
 | `forbidden` | 403 | Also used for a refused cross-origin request or a preflight from an unlisted origin. | Add the origin to `server.allowed_origins`; see [CORS](../guides/api.md#cors-and-origin-rules). |
@@ -178,7 +179,7 @@ When a download fails, the task's `status` is `error` and its `error` object has
 | `disk_full` | Not enough free space at the destination. | Free space or change `downloadDir`, then resume. |
 | `checksum_mismatch` | The finished file does not match the expected checksum. | Download again (`dlm task restart`). |
 | `file_exists` | The destination exists and the file-exists policy is `ask`. | Choose what to do, or change `fileExistsPolicy`. |
-| `postprocess` | A step after the download (extraction, a command) failed; the downloaded file is in place. | Look at the message and the [post-processing](../guides/daemon/categories-and-post-processing.md) setup. |
+| `postprocess` | A step of the finishing pipeline itself broke, for example the file could not be read for the checksum; the downloaded file is in place. A failing post action (extraction, a command) does not fail the task: it is only noted on it. | Look at the message and the [post-processing](../guides/daemon/categories-and-post-processing.md) setup. |
 | `infected` | The virus scan flagged the file. Not retryable. | Do not open the file. |
 | `fatal` | Any other failure that retrying cannot fix. | Read `message`. |
 

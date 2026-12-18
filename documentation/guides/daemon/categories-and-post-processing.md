@@ -29,7 +29,7 @@ Rules:
 - MIME types are `type/subtype` or `type/*`. Parameters such as `; charset=utf-8` are ignored.
 - The directory is either absolute or relative to the task's download directory. A relative one may not contain `..`.
 - Names are unique, ignoring case.
-- `dlm category set ID --position 0` moves a category to the front. `--ext` and `--mime` on `set` replace the whole list.
+- `dlm category set ID --position N` sets the category's position; lower numbers are tried first and nothing else is shifted, so give every category its own number (a tie goes to the older category). `--ext` and `--mime` on `set` replace the whole list.
 - Deleting a category does not move files that were already sorted.
 
 ### When sorting happens

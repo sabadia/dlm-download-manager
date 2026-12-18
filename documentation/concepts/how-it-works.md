@@ -85,7 +85,7 @@ flowchart LR
     C --> D["Download<br/>(several connections)"]
     D -->|link expired| E["Refresh the link"]
     E --> D
-    D --> F["Post-process<br/>(checksum, extract, sort)"]
+    D --> F["Post-process<br/>(checksum, extract)"]
     F --> G["Done: notify, webhooks"]
 ```
 
@@ -95,8 +95,8 @@ flowchart LR
    browser) does the work, with the speed limits of the task, the queue and the whole program applied.
 4. **Refresh.** If the server says the link has expired, DLM gets a new one from the page it came from, then carries on
    from the same place. See [Expired links](../guides/daemon/link-refresh.md).
-5. **Post-process.** Verify a checksum, run actions such as extracting an archive, then move the file into the folder of its
-   category. See [Categories and post-processing](../guides/daemon/categories-and-post-processing.md).
+5. **Post-process.** Verify a checksum and run actions such as extracting an archive. (The category folder was already chosen when
+   the download started; the file is not moved afterwards.) See [Categories and post-processing](../guides/daemon/categories-and-post-processing.md).
 6. **Finish.** DLM sends notifications and calls webhooks and plugins.
 
 ## Settings that inherit

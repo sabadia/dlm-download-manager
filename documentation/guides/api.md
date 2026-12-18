@@ -23,7 +23,7 @@ A program that starts its own daemon should not fight over port 17171. Start it 
 
 `tlsFingerprint` is added when the daemon serves HTTPS. A file left behind by a crash is not trustworthy on its own: `dlm` checks that the daemon still holds `dlm.lock` before using the address.
 
-Check that a daemon is up (this is the only `/v1` operation that needs no token):
+Check that a daemon is up (one of four `/v1` operations that need no token: this and the three web sign-in operations):
 
 ```sh
 curl http://127.0.0.1:17171/v1/health
@@ -72,10 +72,10 @@ A token has a scope. The code defines three:
 | Scope | Who gets it | What it may do |
 |---|---|---|
 | `admin` | The primary token; tokens made with `dlm token add NAME --scope admin`; a signed-in web browser session | Everything the API offers. |
-| `read` | Tokens made with `dlm token add NAME --scope read` | `GET` and `HEAD` only (anything else is `403 auth.read_only`). Not allowed even to read the cookie export, the token list, the task file contents (`/v1/tasks/{id}/content`) or the MCP endpoint. Secrets are masked in what it reads: captured request headers and bodies, proxy credentials and the extra request headers setting. |
-| `extension` | Issued only by [pairing](extension/pairing.md) a browser extension; you cannot create it with `dlm token add` | A fixed list of operations: hand downloads to the daemon, follow them, pause, resume and move tasks, read queues, categories and limits. It cannot change settings, manage tokens, export cookies or delete anything (`403 auth.extension_scope`). It is rate limited (below). |
+| `read` | Tokens made with `dlm token add NAME --scope read` | `GET` and `HEAD` only (anything else is `403 auth.read_only`). Not allowed even to read the cookie export, the token list, the task file contents (`/v1/tasks/{id}/content`) or the MCP endpoint. Some secrets are masked in what it reads: captured request headers and bodies of tasks, and proxy credentials and the extra request headers in the global and the effective task settings. Queue settings and a task's own setting overrides are not masked, so keep proxy credentials and secret headers out of them. |
+| `extension` | Issued only by [pairing](extension/pairing.md) a browser extension; you cannot create it with `dlm token add` | A fixed list of operations: hand downloads to the daemon, follow them, pause, resume and move tasks, read queues, categories and limits, and set or clear the temporary speed override. It cannot change settings, manage tokens, export cookies or delete anything (`403 auth.extension_scope`). It is rate limited (below). |
 
-Named tokens (`dlm token add NAME`) show their secret once, when they are created, and are stored only as a hash. They start with `dlmt_`. Managing tokens needs an admin token (`403 auth.admin_required`), and rotating or removing the web password needs a real token rather than a browser session (`403 auth.token_required`).
+Named tokens (`dlm token add NAME`) show their secret once, when they are created, and are stored only as a hash. They start with `dlmt_`. Managing tokens needs an admin token (`403 auth.admin_required`), and creating, rotating or revoking tokens and removing the web password need a real token rather than a browser session (`403 auth.token_required`).
 
 === "CLI"
 
@@ -113,7 +113,7 @@ A session has the `admin` scope. Scripts should use a token; the cookie is for b
 
 - **JSON.** Request and response bodies are JSON with `camelCase` field names. Send `Content-Type: application/json`. Enums are lower-case strings (`"running"`, `"awaiting_link"`). Settings updates also accept `application/merge-patch+json`.
 - **Timestamps** are RFC 3339 in UTC (`2026-12-11T14:06:37.733251Z`). Sizes are bytes; `-1` means unknown. Speeds are bytes per second.
-- **IDs** are UUIDv7 strings (time-ordered, lower case), for example `01a2656d-64a5-73d0-b951-15544c2dcf66`. The default queue has the fixed ID `main`. The CLI shows the last eight characters in tables and accepts a unique suffix.
+- **IDs** are UUIDv7 strings (time-ordered, lower case), for example `01a2656d-64a5-73d0-b951-15544c2dcf66`. The default queue has the fixed ID `main`. The CLI shows the last eight characters in tables; no command accepts them, so use the full ID.
 - **`$schema`.** Responses carry a `$schema` property pointing to the JSON Schema of the body (`/schemas/Task.json`). Ignore it or use it.
 - **Request size.** Bodies larger than 1 MiB are refused with `413`, except imports and `.torrent` uploads, which have larger limits.
 - **Idempotency.** There is no `Idempotency-Key` header. Creating a download is protected another way: a link that another task already has is refused with `409 task.duplicate` unless you send `"allowDuplicate": true`. `PATCH` and `PUT` of settings are naturally repeatable; pausing a task that is already paused answers `ok`.
@@ -461,7 +461,7 @@ HTTP/1.1 403 Forbidden
 {"type":"urn:dlm:problem:forbidden","title":"Forbidden","status":403,"detail":"cross-origin request rejected","code":"forbidden"}
 ```
 
-Add an origin with `dlm config set server.allowed_origins https://app.example.com` and restart the daemon. The paired extension's own origin is built in.
+Add an origin with `dlm config set server.allowed_origins https://app.example.com` and restart the daemon. (The paired extension's origin is built in only for the native-host check, not for CORS.)
 
 ## Rate limiting
 

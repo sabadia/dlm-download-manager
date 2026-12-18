@@ -60,10 +60,9 @@ bundled fonts shows as empty boxes in the browser (no CDN).
 
 ## Open or accepted
 
-- **Remote profiles have no editor in the app yet.** The model and the pinned client exist, and a
-  profile is stored without its token, but the screen that creates one does not. When it is built it
-  must refuse plain `http://` to a non-loopback address (or warn and require a second confirmation)
-  and require a pin for `https://` with a self-signed certificate.
+- **Plain `http://` to a remote daemon.** The Servers screen (**Manage**, **Daemon**) creates profiles and
+  accepts `http://` to a non-loopback address without a warning (this page was written before that screen
+  existed and said it had none). Use `https://`, where the app pins the certificate.
 - **The macOS app is not sandboxed** (`com.apple.security.app-sandbox` is false) because it runs a
   bundled daemon that writes where the user chooses. Hardened runtime and notarisation come with
   packaging (F7.1); Flatpak confines the Linux app (F7.3).

@@ -51,7 +51,7 @@ In the download's details pane, open the **Link** tab.
 | **Current link**, **First link**, **Page**, **Referrer**, **Mirrors** | What DLM has on record. |
 | **Renew link now** | Start the refresh chain at once. Disabled when the download is **Completed**. |
 | **Wait for a new link** | Put the download in **Waiting for a link**. Enabled when it is **Failed** or already waiting. |
-| **Replace link…** | Paste a new address under **New link**. Enabled when the download is queued, paused, waiting for a link or failed. The daemon checks that it matches the file; if not it follows **on mismatch**. |
+| **Replace link…** | Paste a new address under **New link**. Enabled when the download is queued, paused, waiting for a link or failed. The daemon checks that it matches the file; if it is not the same file, the download starts again from the beginning. |
 
 The same first action is available from the toolbar and right-click menu as **Get a new link** for any unfinished downloads you have selected. The toast says **Asking for a new link**.
 

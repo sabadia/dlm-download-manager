@@ -22,7 +22,7 @@ Every daemon has four directories: **config**, **data**, **cache** and **logs** 
 | Browser staging, downloaded ffmpeg, yt-dlp, headless browser | cache | Re-creatable | No |
 | `name.part`, `name.hls` | next to the download | Partial downloads; the matching resume state is in the database | With the database |
 
-Your downloaded files are where `downloadDir` and categories put them. They are not in any of the above and dlm never deletes them when you remove a task (only `--files` on `task cleanup` or `deleteFiles` on delete does, when you ask).
+Your downloaded files are where `downloadDir` and categories put them. They are not in any of the above and dlm never deletes them when you remove a task (only `--files` on `task cleanup` or `task rm`, or `files` in the API, does, when you ask).
 
 ### Secrets
 

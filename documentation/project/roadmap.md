@@ -55,6 +55,8 @@ version**).
 
 ## The browser extension
 
+- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token any address on its own machine, so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported to the extension project; pairing and real downloads are not affected by it.
+
 - **Chromium browsers: manual install.** The extension is not in the Chrome Web Store or any other store. You load
   the unzipped folder with **Load unpacked** in developer mode, and the browser shows a developer-mode notice. The
   daemon's installer notes that Chrome 137 and later ignore command-line loading of extensions, so even the
@@ -78,7 +80,7 @@ version**).
 ## The web version
 
 - **Text in scripts the web app does not bundle shows as empty boxes.** The web app draws its own text and loads
-  fonts from the internet. Text in a script that the bundled Roboto and Noto Sans Symbols do not cover, such as
+  fonts bundled with it (it loads none from the internet). Text in a script that the bundled Roboto and Noto Sans Symbols do not cover, such as
   CJK file names and emoji, appears as boxes. The desktop app uses system fonts and is not affected.
 - **Missing compared with the desktop app:** the tray, global shortcuts, starting with the computer, updating
   itself, and switching between servers. A finished file is saved through the browser (**Download to this

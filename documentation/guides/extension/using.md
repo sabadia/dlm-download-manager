@@ -67,7 +67,7 @@ Top row: the connection (**Connected**, **DLM is not running**, or **Set up**), 
 
 Below: a search box, type chips (**All**, **Video**, **Audio**, **Archive**, **Document**, **App**, **Stream**, **Other**; only types present are shown, each with a count), **Sort by** and **Name files after**.
 
-Each row has a tick box, a type icon, the name, then size, extension and host. Click the name to rename it before sending. The arrow button **Download** sends that file; the row's menu has **Download with DLM's browser**, **Choose quality…** (streams and videos) and **Copy link**.
+Each row has a tick box, a type icon, the name, then size, extension and host. Click the name to rename it before sending. The arrow button **Download** sends that file; the row's menu has **Download with DLM's browser**, **Choose quality…** (streams and YouTube pages) and **Copy link**.
 
 Tick several rows and a bar appears: **Download N · size**, a **Queue** picker (when DLM has more than one queue) and **Add paused**. When something fails the panel says `Could not send: reason`.
 
@@ -96,7 +96,7 @@ A real click on a `magnet:` or `ed2k:` link is sent to DLM, so the browser does 
 
 ## Notifications
 
-Notifications (turn off with **Show notifications**) tell you: a download was sent, failed or is a duplicate; a link expired; and what the interception switch is now. Clicking an **already in DLM** or **Link expired** notification acts on it, as described above and in [Expired links](expired-links.md).
+Notifications tell you: a download was sent, failed or is a duplicate; a link expired; and what the interception switch is now. **Show notifications** silences the first four; the interception-switch notice and the right-click menu's *Sent 1 to DLM* notice are always shown. Clicking an **already in DLM** or **Link expired** notification acts on it, as described above and in [Expired links](expired-links.md).
 
 ## Keyboard shortcuts
 

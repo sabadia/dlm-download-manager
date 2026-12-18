@@ -66,7 +66,7 @@ Not with the yt-dlp engine: give the address of one video. You can add many link
 ### Does DLM send my data anywhere?
 
 No telemetry, no analytics and no accounts. It talks to the sites you download from, to peers if you use torrents,
-and to GitHub only when you press **Check for updates** (and to fetch helper programs such as ffmpeg when a download
+and to GitHub when you press **Check for updates** or look for a new server version under **Manage > Daemon** (and to fetch helper programs such as ffmpeg when a download
 needs one and none is installed). The full list is on [Privacy and data](concepts/privacy.md).
 
 ### Is it safe to open DLM to the network?

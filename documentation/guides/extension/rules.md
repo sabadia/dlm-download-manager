@@ -115,7 +115,7 @@ The first matching rule wins, in this fixed order:
 The **Notifications and extras** card:
 
 - **Show the badge**: the toolbar badge, see [Using](using.md#the-toolbar-button).
-- **Show notifications**: sent, failed and duplicate downloads, expired links, the switch shortcut.
+- **Show notifications**: sent, failed and duplicate downloads, expired links. (The switch-shortcut notice and the right-click menu notice are always shown.)
 - **Send mirror links from download pages**: off by default. When a download page lists mirrors of the file you started, they are sent along so DLM can use them. A checksum printed next to a link (SHA-256, SHA-1 or MD5) is also noticed; you review it before it is sent. The review window reads `Expected sha256 …` and `Also from these mirrors: host, host.`, with **Send with this** and **Send without it**. A hint is used only for a download that started on the page that showed it.
 - **Look for expired links and tell me**: on by default. Every half minute the extension asks DLM for downloads **Waiting for a new link**. See [Expired links](expired-links.md).
 
@@ -128,7 +128,7 @@ The **Notifications and extras** card:
 **Advanced and diagnostics**:
 
 - **Export settings** saves `dlm-settings.json`. **Import settings** reads one. *The file has no token. Remote servers need their token again.* An import cannot redirect a server you already trust to another address: a changed or new server gets a new identity and no token and is not active, and servers not in the file are removed along with their tokens. An import from a newer extension is refused (`That file was saved by a newer version of the extension.`).
-- **Diagnostics** (a separate card at the foot of the page): **Copy diagnostics** copies a report for a bug report: versions, connection state, settings and recent log lines (up to 200, kept for the browser session). It contains no token, cookie or password; tokens, authorization and cookie headers and secret parts of addresses are removed before it is built.
+- **Diagnostics** (a separate card at the foot of the page): **Copy diagnostics** copies a report for a bug report: versions, connection state, settings and recent log lines (up to 200, kept for the browser session). It contains no token, cookie or password (tokens, authorization and cookie headers and secret parts of addresses are removed), but it does contain your server addresses, site rules and the addresses of recent downloads: read it before posting it publicly.
 
 ## Next steps
 

@@ -13,7 +13,7 @@ analytics, no telemetry, no accounts and no server of its own.
 | Data | Kept by | Where |
 |---|---|---|
 | Downloads: link, page the link came from, file name, folder, size, progress, status, history of link refreshes, settings | Daemon | SQLite database in the daemon's data directory |
-| Request headers and body captured from a browser (for links that need them, which can include an `Authorization` header or form fields) | Daemon | The same database. Hidden from read-only and extension tokens. |
+| Request headers and body captured from a browser (for links that need them, which can include an `Authorization` header or form fields) | Daemon | The same database, **not encrypted**. Hidden from read-only and extension tokens. |
 | Cookies | Daemon | The database; cookie **values** are encrypted (AES-GCM) |
 | Stored site logins (HTTP Basic and Digest), webhook secrets | Daemon | The database, encrypted the same way |
 | The encryption key | Daemon | The operating system's keyring, or a `cookies.key` file (mode `0600`) when there is none, or always the file in portable mode (`--home`) |
@@ -24,14 +24,14 @@ analytics, no telemetry, no accounts and no server of its own.
 | Connection profiles of remote servers (name, address, certificate fingerprint) | Desktop app | A profile file. The token is **not** in it: it goes to the system's secure storage. |
 | App preferences, window position | Desktop app | The app's own folder |
 | App log and crash files | Desktop app | Next to the app's log. They stay on this machine. |
-| Rules, settings, the token for your server | Extension | The browser's extension storage |
+| Rules, settings, the token for your server | Extension | The browser's extension storage; the token is not encrypted there |
 
 The daemon creates its config, data, cache and log directories readable by their owner only (mode `0700`).
 Exact folder names per operating system are on [Files and paths](../reference/files.md); how to copy or
 delete the data is on [Data and backup](../guides/daemon/data-and-backup.md).
 
-Cookies that were sent with one particular task are removed by the daemon when that task finishes (the code logs
-"removed a finished task's cookies"). Cookies in the shared store stay until they expire or you delete them
+Cookies that were sent with one particular task are removed by the daemon when that task completes or is deleted. A task that fails keeps them (so a restart
+still works), for at most 7 days. Cookies in the shared store stay until they expire or you delete them
 (**Manage**, **Cookies**, or `dlm cookies clear`).
 
 ## What leaves your machine
@@ -95,7 +95,7 @@ page. DLM does not load them itself.
 - It does not load fonts, scripts or images from the internet. The web version loads nothing from outside the
   daemon that served it (the page's security policy would refuse it anyway).
 - It has no account, no sign-in to any DLM service and no licence check.
-- The extension sends your browsing information nowhere but to the DLM server you chose. The
+- The extension sends your browsing information nowhere but to the DLM server you chose (apart from the size checks your browser makes of the files a page links to). The
   [extension's privacy page](../guides/extension/privacy.md) lists its permissions and why each is needed, and Firefox's
   manifest declares `data_collection_permissions: none`.
 - It does not read the clipboard unless you turn on the clipboard watcher (**off** by default). Even then it
