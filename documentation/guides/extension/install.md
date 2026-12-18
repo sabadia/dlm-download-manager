@@ -98,7 +98,7 @@ Your settings stay. They are kept by the browser, and the extension migrates the
 ## Uninstall
 
 1. Remove the extension on the browser's extensions page. A script cannot do that for you.
-2. Revoke its access in the DLM app: **Manage, Access**, under **Browser extensions**, press **Revoke** beside the browser. Removing the extension deletes its copy of the token from the browser but does not tell DLM; revoking does. Or from a terminal: `dlm token list` then `dlm token rm ID` (see [the CLI reference](../../reference/cli.md#dlm-token-rm)).
+2. Revoke its access in the DLM app: **Manage, Access**, under **Browser extensions** (shown only when the app is connected to the daemon on this computer), press the trash-can button beside the browser (its screen-reader label is "Revoke {name}"). Removing the extension deletes its copy of the token from the browser but does not tell DLM; revoking does. Or from a terminal: `dlm token list` then `dlm token rm ID` (see [the CLI reference](../../reference/cli.md#dlm-token-rm)).
 3. Optional: remove the browser helper registration. In the app, **Manage, Access**, **Browser extension** card, choose the browsers and press **Remove** (with none ticked it acts on all of them). Or run `dlm native-host uninstall`; `dlm native-host status` shows what is registered ([CLI reference](../../reference/cli.md#dlm-native-host-uninstall)). Do not do this if you use the extension in another browser.
 
 ## Next steps

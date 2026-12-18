@@ -25,7 +25,7 @@ flowchart LR
     A["DLM app"] -. "you approve the pairing here" .-> D
 ```
 
-The extension finds DLM on your computer through a small helper that browsers start (`dlm native-host`), pairs once with a code you approve in the app, and then talks to DLM's REST API with a token of its own that can only hand over and follow downloads. Details: [Pairing](pairing.md).
+The extension finds DLM on your computer through a small helper that browsers start (`dlm native-host`), pairs once with a code you approve in the app, and then talks to DLM's REST API with a token of its own that can hand downloads over, follow, pause and resume them, and import cookies, but cannot change settings or delete anything. Details: [Pairing](pairing.md).
 
 ## Get going
 

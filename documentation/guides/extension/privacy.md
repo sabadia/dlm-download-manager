@@ -14,7 +14,7 @@ The extension's source was read for every network call. The only places that con
 | The Files panel's size check | The server of a file that the open page links to | Read the file's size and name: a `HEAD` request, or a request for one byte |
 | Playlist and torrent fetches | The server of a stream playlist you ask to choose a quality for, or of a `.torrent` file | Read the qualities; upload a torrent that needs your cookies to DLM |
 
-There is no analytics or telemetry library in the code and no hard-coded address of the makers (the only built-in web address is a link to the project's releases page that you can click on the setup card; it is opened only when you click). The Firefox add-on declares that it collects no data. The manifest has no `web_accessible_resources`, no `externally_connectable` and no custom content security policy, and the extension answers no message from another extension.
+There is no analytics or telemetry library in the code and no hard-coded address of the makers (the setup card's **Get the app** link opens the DLM app's releases page on GitHub, and only when you click it). The Firefox add-on declares that it collects no data. The manifest has no `web_accessible_resources`, no `externally_connectable` and no custom content security policy, and the extension answers no message from another extension.
 
 !!! note "The browser contacts file servers directly"
     "Nothing leaves your computer except to your DLM" is true for your data, but not word for word: when the Files panel measures a file, your browser itself asks that file's server, from your own address, and a stream playlist is fetched the same way. These are the same servers the page you are looking at already links to. Cookies go with the size check only to the page's own site (the host, its parent or sub domains), never from a private window, and addresses on this computer or the local network are checked only when the page itself is there. The answers are not sent anywhere unless you press **Download**.
@@ -54,7 +54,7 @@ Host access to `http://127.0.0.1/*` and `http://localhost/*` is also listed so t
 
 ## What DLM does with it
 
-Data that reaches DLM is covered by [DLM's privacy statement](../../concepts/privacy.md). The extension's token has the **extension** scope: it may hand downloads over and follow them, and nothing else. A leaked token is rate-limited and you can revoke it ([Pairing](pairing.md#see-and-revoke-access)).
+Data that reaches DLM is covered by [DLM's privacy statement](../../concepts/privacy.md). The extension's token has the **extension** scope: it may hand downloads over, follow, pause and resume them and import cookies, and nothing else. A leaked token is rate-limited and you can revoke it ([Pairing](pairing.md#see-and-revoke-access)).
 
 ## Questions or a concern
 

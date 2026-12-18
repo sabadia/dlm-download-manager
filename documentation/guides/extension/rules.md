@@ -4,7 +4,7 @@ This page documents the extension's options page section by section, with every 
 
 Open the options with right-click on the toolbar button then **Options**, ++alt+shift+o++, or **More** then **Settings** in the Files panel. The page is titled **DLM options**: *Choose where downloads go, which ones DLM takes, and how the Files panel works.* A side list jumps to **Get started**, **Servers**, **Files panel**, **When to take downloads**, **Sites and routing** and **Advanced**.
 
-Settings are kept in the browser's local storage and are never synced between devices. Press **Save** after changing the rules, notification and routing sections; the Files panel's sort and naming also save as you change them in the panel.
+Settings are kept in the browser's local storage and are never synced between devices. Press **Save** after changing the Files panel, rules, notification and routing sections of the options page; the Files panel's sort and naming also save as you change them in the panel.
 
 ## Defaults at a glance
 
@@ -116,7 +116,7 @@ The **Notifications and extras** card:
 
 - **Show the badge**: the toolbar badge, see [Using](using.md#the-toolbar-button).
 - **Show notifications**: sent, failed and duplicate downloads, expired links. (The switch-shortcut notice and the right-click menu notice are always shown.)
-- **Send mirror links from download pages**: off by default. When a download page lists mirrors of the file you started, they are sent along so DLM can use them. A checksum printed next to a link (SHA-256, SHA-1 or MD5) is also noticed; you review it before it is sent. The review window reads `Expected sha256 …` and `Also from these mirrors: host, host.`, with **Send with this** and **Send without it**. A hint is used only for a download that started on the page that showed it.
+- **Send mirror links from download pages**: off by default. When a download page lists mirrors of the file you started, they are sent along so DLM can use them. Mirror links are sent only when this option is on. A checksum printed next to a link, which is noticed even with this option off (SHA-256, SHA-1 or MD5) is also noticed; you review it before it is sent. The review window reads `Expected sha256 …` and `Also from these mirrors: host, host.`, with **Send with this** and **Send without it**. A hint is used only for a download that started on the page that showed it.
 - **Look for expired links and tell me**: on by default. Every half minute the extension asks DLM for downloads **Waiting for a new link**. See [Expired links](expired-links.md).
 
 ## Sites and routing

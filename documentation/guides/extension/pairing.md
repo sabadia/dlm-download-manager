@@ -26,14 +26,14 @@ sequenceDiagram
 Points worth knowing:
 
 - The helper reads the daemon's real address on every call, so it finds a daemon that restarted on another port.
-- The helper never hands the extension your main token. The extension gets a token of its own, with the **extension** scope, which can hand downloads to DLM and follow them and nothing else (it cannot change settings, manage access, export cookies or delete data). The scope is enforced by the daemon, which also rate-limits it.
+- The helper never hands the extension your main token. The extension gets a token of its own, with the **extension** scope, which can hand downloads to DLM, follow, pause and resume them, and import cookies, and nothing else (it cannot change settings, manage access, export cookies or delete data). The scope is enforced by the daemon, which also rate-limits it.
 - Which extension may talk to the helper is decided by the browser from the helper's registration: the published extension's id is built in. Another build (for example one you made yourself) must be added with `dlm native-host install --extension-id ID` and to `server.allowed_origins`.
 - The token is stored in the extension's own storage in your browser. It is never shown again, and never written to the extension's log, a notification or the diagnostics text.
 
 ## Pair, step by step
 
 1. **Install and open the DLM app** (or run `dlm serve`). See [Install DLM](../../install.md).
-2. **Register the helper with your browser.** In the app open **Manage**, then **Access**. In the **Browser extension** card, tick your browser under **Register the extension with** and press **Install**. It says how many browsers it did. With no browser ticked, **Install** acts on all of them. Without the app you can run `dlm native-host install` (see [CLI reference](../../reference/cli.md#dlm-native-host-install)).
+2. **Register the helper with your browser.** In the app open **Manage**, then **Access**. In the **Browser extension** card, tick your browser's row and press **Install**. It says how many browsers it did. With no browser ticked, **Install** acts on all of them. Without the app you can run `dlm native-host install` (see [CLI reference](../../reference/cli.md#dlm-native-host-install)).
 3. **Open the extension's options** (right-click the toolbar button, then **Options**, or ++alt+shift+o++). The **Set up DLM** card shows the steps.
 4. Press **Connect** under **Connect to DLM**. The extension shows a six-digit code, for example `382 002`, and **Waiting for you to answer in the DLM app…**.
 5. In the DLM app a dialog **Allow a browser extension?** appears (and a notification, **A browser extension wants to connect**). It says which extension and browser, and shows a **Code**. **Check that the code is the same as in the browser**, then press **Allow**. Press **Deny** if it is not yours.
@@ -70,7 +70,7 @@ Compare the `CODE` with what the browser shows before you approve. See [`dlm pai
 
 Each paired browser is a token with the scope `extension`.
 
-- In the app: **Manage, Access**, **Browser extensions**. Each entry shows the browser and version; **Revoke** ends its access at once and touches nothing else.
+- In the app: **Manage, Access**, **Browser extensions**. Each entry shows the browser and version; the trash-can button beside it (screen-reader label "Revoke {name}") ends its access at once and touches nothing else.
 - In a terminal:
 
 ```text

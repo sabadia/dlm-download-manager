@@ -19,7 +19,7 @@ Safari cannot take over browser downloads (it has no API for it). Use the menu a
 3. If DLM takes it, the extension cancels and erases the browser's own download and sends it to DLM. A notification says `Sent "name" to DLM.`
 4. If DLM cannot take it (not connected, refused), the browser downloads the file after all, and the notification says `DLM could not take "name", so the browser is downloading it.` with a reason: `DLM is not connected.`, `DLM did not accept it.`, `It was started in a private window; start it again there.` or `The browser could not start it again; open the link once more.`
 
-If DLM cannot be reached at all when the download starts, the extension leaves the download alone, so nothing is lost.
+If DLM cannot be reached at all when the download starts, the extension leaves the download alone, so nothing is lost, and shows no notification. (The **DLM is not connected.** notification is for a routed or remote target, or a renewal, that cannot be reached.)
 
 If DLM already has the file, the notification reads `"name" is already in DLM. Click to add it again.` Click it to add a second copy on purpose (it stays clickable for 5 minutes).
 
@@ -43,7 +43,7 @@ Click it to open the **Files on this page** list. By default this is a side pane
 
 | Badge | Meaning |
 |---|---|
-| A number | On a page with files: how many files the page offers. Otherwise: how many downloads this browser session has sent to DLM (up to `99+`) |
+| A number | On a page with files: how many candidate files the page offers (the panel may list fewer once their sizes are checked). Otherwise: how many downloads this browser session has sent to DLM (up to `99+`) |
 | `…` | Waiting for you (pairing, or access to be allowed) |
 | `!` (amber) | DLM is not running, or cannot be reached |
 | `!` (red) | A problem to fix: no host installed, token refused, version mismatch |

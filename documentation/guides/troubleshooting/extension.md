@@ -13,12 +13,14 @@ The state line shows one of these.
 
 ### `DLM is not set up for this browser. Install DLM and choose Install under Manage ▸ Access.`
 
-No browser helper is registered for this browser. In the DLM app open **Manage, Access**, tick your browser under **Register the extension with** and press **Install**. Or run `dlm native-host install`, then `dlm native-host status` to confirm:
+No browser helper is registered for this browser. In the DLM app open **Manage, Access**, in the **Browser extension** card tick your browser's row and press **Install**. Or run `dlm native-host install`, then `dlm native-host status` to confirm:
 
 ```text
-BROWSER   STATUS     MANIFEST
+BROWSER   STATUS     MANIFEST                                                        REGISTRY
 chrome    installed  .../Google/Chrome/NativeMessagingHosts/dev.sabadia.dlm.json
 chromium  absent     ...
+
+The REGISTRY column is filled on Windows only.
 ```
 
 The helper is registered only for Chrome, Chromium, Edge, Brave and Firefox, and only for the user the daemon runs as. Opera and Vivaldi are not covered: use [Remote targets](../extension/remote-targets.md). After registering, restart the browser if it still does not see it.
@@ -85,7 +87,7 @@ If it is taken but then the browser downloads it anyway, read the notification: 
 ## The side panel or Files list is empty
 
 - **DLM cannot see files on this page.** Browser pages (`chrome://`, `about:`), the extension store and other closed pages cannot be read by extensions. Open an ordinary web page.
-- **No files found on this page.** Files appear when the page offers downloads, videos or audio. Press **Check again** (the refresh button) after the page has loaded; the list updates every two seconds.
+- **No files found on this page** Files appear when the page offers downloads, videos or audio. Press **Check again** (the refresh button) after the page has loaded; the list updates every two seconds.
 - **A file you expect is missing.** The panel lists a file only when its size is known. It asks the file's server for the size, but only for links that look like downloads (a file extension, a `download` attribute, download wording), at most 60 per page. A server that needs a sign-in the extension cannot use, or one on another site that needs cookies, is not listed. Images are not listed unless they have a `download` attribute.
 - **Streams:** see [Videos and streams](../extension/video-and-streams.md). Segments are folded into their playlist.
 - **A protected-video notice** means DRM: DLM cannot download it.

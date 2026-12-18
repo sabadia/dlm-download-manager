@@ -1,0 +1,47 @@
+schema_version: 1
+id: 01a28b84-1f77-7fe9-aacf-4525634f1429
+status: draft
+created_at: '2026-12-18T23:37:01Z'
+updated_at: '2026-12-18T23:37:01Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: human
+  name: null
+  tool: null
+goal: Correct extension documentation pages where a third independent fact-check found them wrong
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence: []
+links:
+- path: documentation/guides/extension/index.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/install.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/pairing.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/privacy.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/rules.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/using.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/troubleshooting/extension.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/extension.md
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null
