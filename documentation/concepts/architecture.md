@@ -7,39 +7,36 @@ This page shows how the daemon, the desktop app, the web app, the browser extens
 One program does the downloading: the **daemon** (`dlm serve`). Everything else is a client of its REST API, and each client has its own way of finding the daemon and proving who it is.
 
 ```mermaid
-flowchart LR
-  subgraph clients["Clients"]
-    APP["Desktop app<br/>Flutter"]
-    WEB["Web app<br/>same Flutter code, in a browser"]
-    EXT["Browser extension<br/>WXT, TypeScript"]
-    CLI["dlm CLI<br/>every command except serve"]
-    AGENT["Script or AI agent"]
-  end
+flowchart TD
+  APP["Desktop app"]
+  WEB["Web app<br/>(in a browser)"]
+  EXT["Browser extension"]
+  CLI["dlm CLI"]
+  AGENT["Script or<br/>AI agent"]
   NH["Native host<br/>dlm native-host"]
   subgraph daemon["Daemon: dlm serve"]
-    API["REST /v1 and SSE events"]
+    API["REST /v1<br/>and events"]
     MCP["MCP /mcp"]
-    UI["Web UI host /"]
     CORE["Services, scheduler,<br/>engines, SQLite"]
   end
-  NET["Sites, trackers,<br/>FTP and ed2k servers"]
-  HOOK["Webhook endpoints"]
+  NET["Sites, trackers,<br/>FTP, ed2k"]
+  HOOK["Webhook<br/>endpoints"]
 
-  APP -->|"REST and SSE, bearer token"| API
-  APP -.->|"starts and supervises"| daemon
-  WEB -->|"REST and SSE, session cookie"| API
-  UI -->|"serves the static web app"| WEB
-  EXT -->|"REST and SSE, scoped token"| API
-  EXT -->|"framed JSON on stdin and stdout"| NH
-  NH -->|"asks for a pairing"| API
-  CLI -->|"REST, bearer token"| API
+  APP -->|token| API
+  WEB -->|cookie| API
+  EXT -->|scoped token| API
+  EXT --> NH
+  NH -->|pairing| API
+  CLI -->|token| API
   AGENT --> CLI
-  AGENT -->|"MCP over HTTP"| MCP
+  AGENT --> MCP
   API --> CORE
   MCP --> CORE
   CORE --> NET
   CORE --> HOOK
 ```
+
+The app also starts and supervises the daemon, and the daemon serves the web app's files at `/`.
 
 What each arrow means in code:
 

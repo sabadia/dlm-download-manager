@@ -321,6 +321,8 @@ List<(String, String, String)> appPreferences(Directory root) {
 String _value(Object? value) => switch (value) {
   null || '' => '*(empty)*',
   final List<Object?> l => l.isEmpty ? '*(empty)*' : _code(l.join(', ')),
+  // A stand-in the pin wrote for a value that differs per machine.
+  final String t when t.startsWith('<') => '*${t.substring(1, t.length - 1)}*',
   _ => _code(value),
 };
 
