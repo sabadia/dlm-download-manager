@@ -1,4 +1,4 @@
-# Strict analysis for every package in the workspace (docs/CONVENTIONS.md).
+# Strict analysis for every package in the workspace (documentation/internal/CONVENTIONS.md).
 # Self-contained on purpose: no dependency on a lint package that could go stale.
 analyzer:
   language:

@@ -7,13 +7,15 @@
 **A download manager that feels at home on your desktop.**<br />
 Fast, tidy and quiet. Paste a link, go and make a coffee, come back to your file.
 
-[![Latest release](https://img.shields.io/github/v/release/sabadia/dlm-app?label=download&color=4F5BD5)](https://github.com/sabadia/dlm-app/releases/latest)
+**[Documentation](https://dlm-download-manager.slog.cloud/)**
+
+[![Latest release](https://img.shields.io/github/v/release/sabadia/dlm-download-manager?label=download&color=4F5BD5)](https://github.com/sabadia/dlm-download-manager/releases/latest)
 [![macOS · Windows · Linux](https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-supported-4F5BD5)](#install)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-4F5BD5)](LICENSE)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/macos/downloads_dark.png">
-  <img src="docs/images/macos/downloads_light.png" alt="DLM showing a list of downloads with the details pane open" width="860">
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/macos/downloads_dark.png">
+  <img src="documentation/images/macos/downloads_light.png" alt="DLM showing a list of downloads with the details pane open" width="860">
 </picture>
 
 </div>
@@ -40,9 +42,9 @@ Pick your system. It takes about a minute.
 
 | | |
 |---|---|
-| 🍎 **macOS** | `brew install --cask sabadia/tap/dlm-app`<br />or download the **`.dmg`** from the [latest release](https://github.com/sabadia/dlm-app/releases/latest) and drag DLM to Applications. |
-| 🪟 **Windows** | Download the **`…_setup.exe`** from the [latest release](https://github.com/sabadia/dlm-app/releases/latest). It installs just for you; no administrator needed. Prefer no installer? Use the portable **`.zip`**. |
-| 🐧 **Linux** | Download the **`.deb`**, **`.rpm`** or **`.tar.gz`** from the [latest release](https://github.com/sabadia/dlm-app/releases/latest). |
+| 🍎 **macOS** | `brew install --cask sabadia/tap/dlm-app`<br />or download the **`.dmg`** from the [latest release](https://github.com/sabadia/dlm-download-manager/releases/latest) and drag DLM to Applications. |
+| 🪟 **Windows** | Download the **`…_setup.exe`** from the [latest release](https://github.com/sabadia/dlm-download-manager/releases/latest). It installs just for you; no administrator needed. Prefer no installer? Use the portable **`.zip`**. |
+| 🐧 **Linux** | Download the **`.deb`**, **`.rpm`** or **`.tar.gz`** from the [latest release](https://github.com/sabadia/dlm-download-manager/releases/latest). |
 
 **Prefer one command?** The installer sets up (and later updates or removes) the app, the command-line
 tool and the browser extension for you, and checks every download:
@@ -52,7 +54,7 @@ curl -fsSL https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/ins
 irm https://raw.githubusercontent.com/sabadia/dlm-server/main/scripts/install.ps1 | iex                           # Windows: opens a menu
 ```
 
-More options in the [install guide](https://github.com/sabadia/dlm-server/blob/main/docs/INSTALL.md).
+More options in the [install guide](https://dlm-download-manager.slog.cloud/install/).
 
 Every file comes with a checksum (and `SHA256SUMS` lists them all) so you can check your download.
 
@@ -79,8 +81,8 @@ command-line tool. Homebrew 7 may ask you to run `brew trust --tap sabadia/tap` 
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/macos/add_dialog_dark.png">
-  <img src="docs/images/macos/add_dialog_light.png" alt="The Add downloads dialog" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/macos/add_dialog_dark.png">
+  <img src="documentation/images/macos/add_dialog_light.png" alt="The Add downloads dialog" width="640">
 </picture>
 </div>
 
@@ -112,8 +114,8 @@ keeps going quietly from the menu bar or tray.
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/macos/settings_dark.png">
-  <img src="docs/images/macos/settings_light.png" alt="The settings window" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/macos/settings_dark.png">
+  <img src="documentation/images/macos/settings_light.png" alt="The settings window" width="640">
 </picture>
 </div>
 
@@ -190,7 +192,7 @@ on your own computer (or a DLM service you add yourself).
 
 More detail, including updating and troubleshooting, is in the
 [extension install guide](https://github.com/sabadia/dlm-extension/blob/main/docs/install.md) and the
-[app's extension guide](docs/user/browser-extension.md).
+[extension guide](https://dlm-download-manager.slog.cloud/guides/extension/).
 
 ### Use it
 
@@ -210,12 +212,12 @@ One app, four looks. Each one follows its desktop's own style.
 
 | macOS | Windows |
 |:---:|:---:|
-| <img src="docs/images/macos/downloads_light.png" alt="DLM on macOS" width="400"> | <img src="docs/images/fluent/downloads_light.png" alt="DLM on Windows" width="400"> |
+| <img src="documentation/images/macos/downloads_light.png" alt="DLM on macOS" width="400"> | <img src="documentation/images/fluent/downloads_light.png" alt="DLM on Windows" width="400"> |
 | **GNOME** | **KDE Plasma** |
-| <img src="docs/images/adwaita/downloads_light.png" alt="DLM on GNOME" width="400"> | <img src="docs/images/breeze/downloads_light.png" alt="DLM on KDE Plasma" width="400"> |
+| <img src="documentation/images/adwaita/downloads_light.png" alt="DLM on GNOME" width="400"> | <img src="documentation/images/breeze/downloads_light.png" alt="DLM on KDE Plasma" width="400"> |
 
 <sub>These pictures are drawn by our automated tests with sample data, so they always match the app.
-<a href="docs/images/README.md">See them all, in light and dark.</a></sub>
+<a href="documentation/images/README.md">See them all, in light and dark.</a></sub>
 
 </div>
 
@@ -260,11 +262,11 @@ the sites you download from, and to GitHub if you ask it to check for updates.
 **Can I use a download service on another computer?** Yes. Point DLM at a remote `dlm` service and trust its
 certificate the first time.
 
-**Something went wrong.** See the [troubleshooting guide](docs/user/troubleshooting.md), or
-[open an issue](https://github.com/sabadia/dlm-app/issues/new/choose) and paste the diagnostics from the
+**Something went wrong.** See the [troubleshooting guide](https://dlm-download-manager.slog.cloud/guides/troubleshooting/), or
+[open an issue](https://github.com/sabadia/dlm-download-manager/issues/new/choose) and paste the diagnostics from the
 **About** page (they contain no secrets).
 
-**Want to try newer builds?** Join the [beta](docs/beta.md).
+**Want to try newer builds?** Join the [beta](https://dlm-download-manager.slog.cloud/project/beta/).
 
 ---
 
@@ -272,10 +274,10 @@ certificate the first time.
 
 | | |
 |---|---|
-| 📖 [User guide](docs/user/README.md) | Getting started, every feature, shortcuts, troubleshooting |
-| 🧪 [Beta programme](docs/beta.md) | Help us check it on real machines |
+| 📖 [Documentation](https://dlm-download-manager.slog.cloud/) | Getting started, every feature, the command line, the API, troubleshooting |
+| 🧪 [Beta programme](https://dlm-download-manager.slog.cloud/project/beta/) | Help us check it on real machines |
 | 🛠️ [Contributing](CONTRIBUTING.md) | Set up, add a component, a skin or a language |
-| 🗺️ [Plan](docs/PLAN.md) | What is built and what is next |
+| 🗺️ [Plan](documentation/internal/PLAN.md) | What is built and what is next |
 | 🧩 [dlm](https://github.com/sabadia/dlm-server) | The download service and command-line tool behind DLM |
 
 ---
@@ -287,7 +289,7 @@ daemon, which does the downloading and exposes a REST API. The app bundles the d
 connects to a remote one.
 
 ```sh
-git clone https://github.com/sabadia/dlm-app && cd dlm-app
+git clone https://github.com/sabadia/dlm-download-manager && cd dlm-download-manager
 fvm install                      # Flutter and Dart are pinned in .fvmrc
 dart pub get                     # one pub workspace for every package
 cd apps/dlm_app && flutter run -d macos     # or windows, linux
@@ -318,12 +320,12 @@ apps/dlm_gallery/  every UI component in every skin, for development
 packages/          dlm_api, dlm_core, dlm_ui_kit, dlm_skin_*, dlm_platform, dlm_l10n
 tools/             checks and release scripts
 packaging/         per-OS installers, Homebrew cask
-docs/              plan, guides, architecture decisions
+documentation/     sources of the documentation site, the plan, architecture decisions
 ```
 
 The look of each desktop is a *skin* on a shared UI kit, so features never care which OS they run on.
-Read [the UI kit notes](docs/ui-kit.md) and [the app shell](docs/app-shell.md) to see how it fits together,
-and [the engineering conventions](docs/CONVENTIONS.md) before sending a change.
+Read [the UI kit notes](documentation/project/development/ui-kit.md) and [the app shell](documentation/project/development/app-shell.md) to see how it fits together,
+and [the engineering conventions](documentation/internal/CONVENTIONS.md) before sending a change.
 
 ---
 

@@ -1,13 +1,13 @@
 # Contributing
 
-The plan in [docs/PLAN.md](docs/PLAN.md) is the authoritative specification; every
+The plan in [documentation/internal/PLAN.md](documentation/internal/PLAN.md) is the authoritative specification; every
 piece of work is a task in it with an issue on the
 [project board](https://github.com/users/sabadia/projects). Rules of engagement:
 
 1. **One task, one issue, one pull request.** Branch `feat/<issue>-<slug>` (or
    `fix/`, `docs/`, `chore/`), squash-merged with the pull request title as the
    commit message (Conventional Commits: `feat(ui-kit): ...`).
-2. **Tick the task's checkbox in `docs/PLAN.md` in the same pull request.** Never
+2. **Tick the task's checkbox in `documentation/internal/PLAN.md` in the same pull request.** Never
    change the plan to fit an implementation: if the plan is wrong or incomplete,
    open an issue saying why and wait for a revised plan.
 3. **Definition of done:** `dart format` and `flutter analyze` clean; tests pass;
@@ -29,7 +29,7 @@ skin; skins depend only on `dlm_ui_kit`; the API client is generated.
 ## Setting up
 
 ```
-git clone https://github.com/sabadia/dlm-app && cd dlm-app
+git clone https://github.com/sabadia/dlm-download-manager && cd dlm-download-manager
 fvm install          # the Flutter and Dart versions are pinned in .fvmrc
 dart pub get         # one pub workspace for every package
 dart run dlm_tools:test_all --exclude-tags golden
@@ -45,12 +45,17 @@ The tools in `tools/dlm_tools` are the checks CI runs; run the same before you p
 
 ## Guides
 
-- [Engineering conventions](docs/CONVENTIONS.md): how code is written. Mandatory.
-- [Add a component to the UI kit](docs/contributing/add-a-component.md)
-- [Add a skin](docs/contributing/add-a-skin.md), and how to add a language
-- [The UI kit](docs/ui-kit.md) and [the app shell](docs/app-shell.md): how the pieces fit
-- [Packaging and releases](docs/packaging.md)
-- [Manual test checklist](docs/manual-tests.md): what only a person on that OS can check
+- [Engineering conventions](documentation/internal/CONVENTIONS.md): how code is written. Mandatory.
+- [Add a component to the UI kit](documentation/project/development/add-a-component.md)
+- [Add a skin](documentation/project/development/add-a-skin.md), and how to add a language
+- [The UI kit](documentation/project/development/ui-kit.md) and [the app shell](documentation/project/development/app-shell.md): how the pieces fit
+- [Packaging and releases](documentation/internal/packaging.md)
+- [Manual test checklist](documentation/internal/manual-tests.md): what only a person on that OS can check
+
+## Documentation
+
+The site at <https://dlm-download-manager.slog.cloud/> is built from `documentation/`; see
+[documentation/README.md](documentation/README.md) for how to build it and the writing rules.
 
 ## Intent records
 

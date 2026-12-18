@@ -1,0 +1,538 @@
+{
+  "fields": [
+    {
+      "path": "downloadDir",
+      "type": "string",
+      "group": "general",
+      "description": "Directory files are saved to",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "filenameTemplate",
+      "type": "string",
+      "group": "general",
+      "description": "Template for generated file names",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "maxConnections",
+      "type": "integer",
+      "group": "speed",
+      "description": "Parallel connections per task",
+      "min": 1,
+      "max": 128,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "maxConnectionsPerHost",
+      "type": "integer",
+      "group": "speed",
+      "description": "Requests in flight to one host across all HLS/DASH downloads (0 = no cap)",
+      "min": 0,
+      "max": 128,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "maxConcurrentDownloads",
+      "type": "integer",
+      "group": "speed",
+      "description": "Tasks a queue runs at once",
+      "min": 1,
+      "max": 100,
+      "levels": [
+        "default",
+        "global",
+        "queue"
+      ]
+    },
+    {
+      "path": "maxActiveDownloadsTotal",
+      "type": "integer",
+      "group": "speed",
+      "description": "Running tasks across all queues; 0 means no cap",
+      "min": 0,
+      "max": 10000,
+      "levels": [
+        "default",
+        "global"
+      ]
+    },
+    {
+      "path": "retentionDays",
+      "type": "integer",
+      "group": "general",
+      "description": "Remove completed downloads from the list after this many days; 0 keeps them (files are never deleted)",
+      "unit": "days",
+      "min": 0,
+      "max": 36500,
+      "levels": [
+        "default",
+        "global"
+      ]
+    },
+    {
+      "path": "speedLimit",
+      "type": "integer",
+      "group": "speed",
+      "description": "Speed limit; 0 means unlimited",
+      "unit": "bytes/s",
+      "min": 0,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "speedProfiles",
+      "type": "array",
+      "group": "speed",
+      "description": "Time-of-day speed limits",
+      "levels": [
+        "default",
+        "global",
+        "queue"
+      ]
+    },
+    {
+      "path": "quota",
+      "type": "object",
+      "group": "speed",
+      "description": "Bytes allowed per period",
+      "levels": [
+        "default",
+        "global",
+        "queue"
+      ]
+    },
+    {
+      "path": "retry.maxAttempts",
+      "type": "integer",
+      "group": "retry",
+      "description": "Retries after the first failure",
+      "min": 0,
+      "max": 100,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "retry.initialBackoff",
+      "type": "duration",
+      "group": "retry",
+      "description": "Delay before the first retry",
+      "unit": "duration",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "retry.maxBackoff",
+      "type": "duration",
+      "group": "retry",
+      "description": "Upper bound of the retry delay",
+      "unit": "duration",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "retry.respectRetryAfter",
+      "type": "boolean",
+      "group": "retry",
+      "description": "Honour the server's Retry-After header",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "retry.taskAttempts",
+      "type": "integer",
+      "group": "retry",
+      "description": "Times a task that failed on the network starts again by itself (0 = off)",
+      "min": 0,
+      "max": 100,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "retry.taskBackoff",
+      "type": "duration",
+      "group": "retry",
+      "description": "Wait before a task's first automatic retry; it doubles each time",
+      "unit": "duration",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "proxy",
+      "type": "object",
+      "group": "network",
+      "description": "Outbound proxy",
+      "enum": [
+        "none",
+        "system",
+        "custom"
+      ],
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "proxyRules",
+      "type": "array",
+      "group": "network",
+      "description": "Route matching hosts through a specific proxy",
+      "levels": [
+        "default",
+        "global"
+      ]
+    },
+    {
+      "path": "userAgent",
+      "type": "string",
+      "group": "network",
+      "description": "User-Agent request header",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "headers",
+      "type": "object",
+      "group": "network",
+      "description": "Extra request headers (may carry credentials)",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ],
+      "secret": true
+    },
+    {
+      "path": "tlsVerify",
+      "type": "boolean",
+      "group": "network",
+      "description": "Verify TLS certificates",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "fileExistsPolicy",
+      "type": "string",
+      "group": "general",
+      "description": "What to do when the target file exists",
+      "enum": [
+        "rename",
+        "overwrite",
+        "skip",
+        "resume",
+        "ask"
+      ],
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "checksum",
+      "type": "object",
+      "group": "general",
+      "description": "Expected hash of the downloaded file",
+      "levels": [
+        "default",
+        "task"
+      ]
+    },
+    {
+      "path": "refresh.auto",
+      "type": "boolean",
+      "group": "refresh",
+      "description": "Refresh expired links automatically",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "refresh.strategies",
+      "type": "array",
+      "group": "refresh",
+      "description": "Strategies tried in order",
+      "enum": [
+        "origin-redirect",
+        "page-reload",
+        "extension-capture",
+        "plugin",
+        "manual"
+      ],
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "refresh.maxAttempts",
+      "type": "integer",
+      "group": "refresh",
+      "description": "Refresh attempts per failure",
+      "min": 0,
+      "max": 20,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "refresh.awaitTimeout",
+      "type": "duration",
+      "group": "refresh",
+      "description": "How long to wait for a captured link",
+      "unit": "duration",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "refresh.onMismatch",
+      "type": "string",
+      "group": "refresh",
+      "description": "What to do when the refreshed link is a different file",
+      "enum": [
+        "restart",
+        "fail",
+        "ask"
+      ],
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "torrent.seedKeep",
+      "type": "boolean",
+      "group": "torrent",
+      "description": "Keep seeding until paused or deleted",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "torrent.seedRatio",
+      "type": "number",
+      "group": "torrent",
+      "description": "Stop seeding at this upload/download ratio; 0 means no limit",
+      "min": 0,
+      "max": 1000,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "torrent.seedTime",
+      "type": "duration",
+      "group": "torrent",
+      "description": "Stop seeding this long after completion; 0 means no limit",
+      "unit": "duration",
+      "min": 0,
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "torrent.trackers",
+      "type": "array",
+      "group": "torrent",
+      "description": "Extra tracker announce URLs",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "browserUsage",
+      "type": "string",
+      "group": "browser",
+      "description": "When the internal headless browser is used",
+      "enum": [
+        "never",
+        "auto",
+        "always"
+      ],
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "postActions",
+      "type": "array",
+      "group": "post-processing",
+      "description": "Actions run after a download completes (a command runs a program)",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "autoCategorize",
+      "type": "boolean",
+      "group": "general",
+      "description": "Sort finished downloads into category folders",
+      "levels": [
+        "default",
+        "global",
+        "queue",
+        "task"
+      ]
+    },
+    {
+      "path": "schedule",
+      "type": "object",
+      "group": "queue",
+      "description": "When the queue runs",
+      "levels": [
+        "default",
+        "queue"
+      ]
+    },
+    {
+      "path": "onQueueComplete",
+      "type": "object",
+      "group": "queue",
+      "description": "Action run when the queue runs out of work",
+      "enum": [
+        "none",
+        "stop",
+        "sleep",
+        "shutdown",
+        "command"
+      ],
+      "levels": [
+        "default",
+        "queue"
+      ]
+    }
+  ],
+  "defaults": {
+    "downloadDir": "<the user's Downloads folder>",
+    "maxConnections": 16,
+    "maxConnectionsPerHost": 8,
+    "maxConcurrentDownloads": 4,
+    "maxActiveDownloadsTotal": 0,
+    "retentionDays": 0,
+    "speedLimit": 0,
+    "retry": {
+      "maxAttempts": 5,
+      "initialBackoff": "1s",
+      "maxBackoff": "1m0s",
+      "respectRetryAfter": true,
+      "taskAttempts": 3,
+      "taskBackoff": "1m0s"
+    },
+    "proxy": {
+      "mode": "system"
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "tlsVerify": true,
+    "fileExistsPolicy": "rename",
+    "refresh": {
+      "auto": true,
+      "strategies": [
+        "origin-redirect",
+        "page-reload",
+        "extension-capture"
+      ],
+      "maxAttempts": 3,
+      "awaitTimeout": "10m0s",
+      "onMismatch": "fail"
+    },
+    "torrent": {
+      "seedKeep": false,
+      "seedRatio": 1,
+      "seedTime": "2h0m0s"
+    },
+    "browserUsage": "auto",
+    "autoCategorize": false
+  }
+}

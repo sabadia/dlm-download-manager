@@ -1,0 +1,168 @@
+# The documentation site, https://dlm-download-manager.slog.cloud/.
+# docs/ is assembled from documentation/ and the code: never edit it.
+#   dart run dlm_tools:build_docs && zensical build --clean --strict
+[project]
+site_name = "DLM"
+site_description = "Documentation for DLM, an open source download manager: desktop app, web version, browser extension, the dlm daemon and its command line and REST API."
+site_url = "https://dlm-download-manager.slog.cloud/"
+repo_url = "https://github.com/sabadia/dlm-download-manager"
+repo_name = "sabadia/dlm-download-manager"
+edit_uri = "edit/main/documentation/"
+copyright = "Copyright &copy; The DLM contributors. Apache-2.0 licence."
+docs_dir = "docs"
+nav = [
+  "index.md",
+  "getting-started.md",
+  "install.md",
+  "guides/choosing.md",
+  { "Guides" = [
+    { "Desktop app" = [
+      "guides/app/index.md",
+      "guides/app/adding-downloads.md",
+      "guides/app/managing-downloads.md",
+      "guides/app/queues-and-schedules.md",
+      "guides/app/categories.md",
+      "guides/app/torrents.md",
+      "guides/app/video-and-streams.md",
+      "guides/app/expired-links.md",
+      "guides/app/settings.md",
+      "guides/app/manage-tools.md",
+      "guides/app/system-integration.md",
+      "guides/app/shortcuts.md",
+      "guides/app/remote-daemons.md",
+      "guides/app/appearance-and-accessibility.md",
+    ] },
+    { "Web version" = [
+      "guides/web/index.md",
+      "guides/web/remote-access.md",
+    ] },
+    { "Browser extension" = [
+      "guides/extension/index.md",
+      "guides/extension/install.md",
+      "guides/extension/pairing.md",
+      "guides/extension/using.md",
+      "guides/extension/rules.md",
+      "guides/extension/video-and-streams.md",
+      "guides/extension/expired-links.md",
+      "guides/extension/remote-targets.md",
+      "guides/extension/browsers.md",
+      "guides/extension/privacy.md",
+    ] },
+    { "Daemon" = [
+      "guides/daemon/index.md",
+      "guides/daemon/install-and-run.md",
+      "guides/daemon/tasks-and-queues.md",
+      "guides/daemon/settings-and-limits.md",
+      "guides/daemon/protocols.md",
+      "guides/daemon/categories-and-post-processing.md",
+      "guides/daemon/link-refresh.md",
+      "guides/daemon/browser-and-cookies.md",
+      "guides/daemon/webhooks.md",
+      "guides/daemon/plugins.md",
+      "guides/daemon/mcp-and-agents.md",
+      "guides/daemon/remote-access.md",
+    ] },
+    "guides/command-line.md",
+    "guides/api.md",
+    "guides/cookbook.md",
+    { "Operating and upgrading" = [
+      "guides/operating.md",
+      "guides/daemon/data-and-backup.md",
+      "guides/hardening.md",
+    ] },
+    { "Troubleshooting" = [
+      "guides/troubleshooting/index.md",
+      "guides/troubleshooting/app.md",
+      "guides/troubleshooting/daemon.md",
+      "guides/troubleshooting/extension.md",
+    ] },
+  ] },
+  { "Concepts" = [
+    "concepts/how-it-works.md",
+    "concepts/data-model.md",
+    "concepts/glossary.md",
+    "concepts/architecture.md",
+    "concepts/security.md",
+    "concepts/privacy.md",
+    "concepts/threat-model.md",
+  ] },
+  { "Reference" = [
+    "reference/cli.md",
+    "reference/api.md",
+    "reference/configuration.md",
+    "reference/errors.md",
+    "reference/events.md",
+    "reference/limits.md",
+    "reference/roles.md",
+    "reference/files.md",
+  ] },
+  "faq.md",
+  "releases.md",
+  { "Project" = [
+    "project/quality.md",
+    "project/quality/performance.md",
+    "project/quality/accessibility.md",
+    "project/quality/resilience.md",
+    "project/roadmap.md",
+    { "Development" = [
+      "project/development/index.md",
+      "project/development/building-and-testing.md",
+      "project/development/app.md",
+      "project/development/app-shell.md",
+      "project/development/ui-kit.md",
+      "project/development/add-a-component.md",
+      "project/development/add-a-skin.md",
+      "project/development/web-build.md",
+      "project/development/daemon.md",
+      "project/development/extending-the-daemon.md",
+      "project/development/extension.md",
+      "project/development/releasing.md",
+    ] },
+    "project/contributing.md",
+    "project/security.md",
+    "project/beta.md",
+    "project/about.md",
+  ] },
+  { "Decisions" = [
+    "adr/index.md",
+    "adr/0001-skin-architecture.md",
+    "adr/0002-state-and-models.md",
+    "adr/0003-api-client-generation.md",
+    "adr/0004-web-app.md",
+  ] },
+]
+
+[project.theme]
+features = [
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.indexes",
+  "content.code.copy",
+  "content.action.edit",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc = { permalink = true }
+pymdownx.details = {}
+pymdownx.keys = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.superfences = { custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+] }

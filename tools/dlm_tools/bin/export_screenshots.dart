@@ -2,7 +2,7 @@ import 'dart:io';
 
 /// Usage: dart run dlm_tools:export_screenshots
 ///
-/// Copies the golden images of the app screens to docs/images, so the guide's
+/// Copies the golden images of the app screens to documentation/images, so the guide's
 /// screenshots are the ones the tests check and cannot drift from the app.
 /// Goldens are only valid when produced on the pinned CI image; the images in
 /// the repository are those, so this is a plain copy.
@@ -12,7 +12,7 @@ void main() {
     stderr.writeln('run from the repository root');
     exit(2);
   }
-  final target = Directory('docs/images');
+  final target = Directory('documentation/images');
   if (target.existsSync()) target.deleteSync(recursive: true);
   target.createSync(recursive: true);
 
@@ -35,7 +35,7 @@ void main() {
       '(GNOME) and `breeze` (KDE).',
     );
   for (final skin in skins) {
-    Directory('docs/images/$skin').createSync();
+    Directory('documentation/images/$skin').createSync();
     readme
       ..writeln()
       ..writeln('## $skin');
@@ -51,11 +51,11 @@ void main() {
           stderr.writeln('missing golden: ${file.path}');
           exit(1);
         }
-        file.copySync('docs/images/$skin/$name');
+        file.copySync('documentation/images/$skin/$name');
         readme.writeln('![${entry.value}, $skin, $theme]($skin/$name)');
       }
     }
   }
-  File('docs/images/README.md').writeAsStringSync(readme.toString());
-  stdout.writeln('${skins.length} skins exported to docs/images');
+  File('documentation/images/README.md').writeAsStringSync(readme.toString());
+  stdout.writeln('${skins.length} skins exported to documentation/images');
 }

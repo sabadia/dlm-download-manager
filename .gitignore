@@ -38,3 +38,9 @@ pubspec_overrides.yaml
 /.claude/worktrees/
 # Test-only self-signed certificate for the TLS pinning tests (it protects nothing).
 !packages/dlm_api/test/fixtures/*.pem
+
+# Documentation site: docs/ is assembled from documentation/ and the code
+# (dart run dlm_tools:build_docs), site/ is what Zensical builds from it.
+/docs/
+/site/
+/.cache/

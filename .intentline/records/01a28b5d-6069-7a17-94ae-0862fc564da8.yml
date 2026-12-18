@@ -1,0 +1,68 @@
+schema_version: 1
+id: 01a28b5d-6069-7a17-94ae-0862fc564da8
+status: draft
+created_at: '2026-12-18T22:54:42Z'
+updated_at: '2026-12-18T22:54:42Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: human
+  name: null
+  tool: null
+goal: Correct the documentation pages where a second independent fact-check against the code found them wrong
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence: []
+links:
+- path: documentation/concepts/architecture.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/privacy.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/security.md
+  start_line: null
+  end_line: null
+- path: documentation/concepts/threat-model.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/adding-downloads.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/manage-tools.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/shortcuts.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/system-integration.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/app/video-and-streams.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/install.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/troubleshooting/app.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/web/index.md
+  start_line: null
+  end_line: null
+- path: documentation/install.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/app-shell.md
+  start_line: null
+  end_line: null
+- path: documentation/project/roadmap.md
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

@@ -28,10 +28,10 @@ class _HighContrast implements SystemAppearanceReader {
   void dispose() {}
 }
 
-/// The automated part of the accessibility pass (docs/accessibility.md): what
+/// The automated part of the accessibility pass (documentation/project/quality/accessibility.md): what
 /// a screen reader and a keyboard need, checked on the real screens in every
 /// skin and both colour schemes. Screen readers themselves are tried by hand
-/// (docs/manual-tests.md).
+/// (documentation/internal/manual-tests.md).
 void main() {
   for (final id in skinIds) {
     for (final dark in [false, true]) {
