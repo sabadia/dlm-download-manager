@@ -31,7 +31,7 @@ are the same everywhere (ADR-001).
    not in the skin. If your desktop needs one, that is a separate task.
 8. **Real machines.** Goldens show layout, colour and shape (they all use one bundled font), not how it
    feels. A skin needs a look from someone on that desktop before it ships; add its checks to
-   `docs/manual-tests.md`.
+   `documentation/internal/manual-tests.md`.
 
 ## Adding a language instead
 

@@ -3,7 +3,7 @@
 A component belongs in `packages/dlm_ui_kit` when more than one screen needs it, or when it must look
 different in each skin. A one-off arrangement of existing components stays in the app.
 
-The split (ADR-001, `docs/ui-kit.md`): **the widget owns behaviour** (focus, keyboard, hit target,
+The split (ADR-001, `documentation/project/development/ui-kit.md`): **the widget owns behaviour** (focus, keyboard, hit target,
 semantics, state, layout of the content); **the skin draws the surface**. A skin never decides how
 something behaves, and a screen never decides how something looks.
 
@@ -21,7 +21,7 @@ something behaves, and a screen never decides how something looks.
    `DlmComponents` in `src/components/components.dart` and draw the default in `DlmBaseComponents`
    (`base_components.dart`) from the tokens. Then only the skins that must differ override it
    (`fluent_components.dart`, the Adwaita and Breeze files). A glyph is a new `DlmIconName` with a case in
-   `components/icon_painter.dart` and an entry in `docs/icons.md`.
+   `components/icon_painter.dart` and an entry in `documentation/internal/icons.md`.
 3. **Export** it from `packages/dlm_ui_kit/lib/dlm_ui_kit.dart`.
 4. **Tests** next to the kit: behaviour (keyboard, focus, callbacks) **and semantics** (assert the
    labels and roles, not only that a callback fires).
@@ -30,7 +30,7 @@ something behaves, and a screen never decides how something looks.
    light, dark and high contrast, so a new component is reviewed in all of them.
 6. **Goldens.** Run the *Update goldens* workflow on your branch (Actions tab). Goldens are only valid
    on the pinned CI image; never commit images made on your own machine.
-7. **Docs.** Add a row to the component table in `docs/ui-kit.md`.
+7. **Docs.** Add a row to the component table in `documentation/project/development/ui-kit.md`.
 
 ## Before you open the pull request
 

@@ -70,4 +70,4 @@ large text (they shorten with an ellipsis); and the test harness did not see the
 at all, which hid all of this until it read it from the binding.
 
 Not automated: a screen reader reading the screens. VoiceOver, Narrator, NVDA and Orca are tried by
-hand with the steps in `docs/manual-tests.md`.
+hand with the steps in `documentation/internal/manual-tests.md`.

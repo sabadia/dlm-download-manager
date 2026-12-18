@@ -11,14 +11,14 @@ especially people with unusual setups: high-DPI or mixed displays, 200 % text si
 a screen reader, dark mode that follows the sun, a remote `dlm` daemon.
 
 Please use it for real downloads for a few days, and try what is in the [manual test
-checklist](manual-tests.md) for your system.
+checklist](../internal/manual-tests.md) for your system.
 
 ## Getting a beta
 
-Beta builds are **prereleases** on the [releases page](https://github.com/sabadia/dlm-app/releases),
+Beta builds are **prereleases** on the [releases page](https://github.com/sabadia/dlm-download-manager/releases),
 tagged like `v0.2.0-beta.1`. Download the file for your system (they are not signed yet; see the
-[guide](user/getting-started.md#install)). Homebrew carries stable releases only. Choose **Beta** under
-**Preferences, Update channel** and About will offer the next beta.
+[first-run warnings](../install.md#first-run-warnings-on-macos-and-windows)). Homebrew carries stable releases only. To be offered the next beta, choose **Beta** under
+**Manage**, **About**, **Updates**, **Channel**.
 
 ## Giving feedback
 
@@ -40,4 +40,4 @@ that owns them. Each beta's release notes list what changed so you can check you
 
 ## When the beta ends
 
-The beta ends when every item of the [release checklist](release-checklist.md) is met.
+The beta ends when every item of the [release checklist](../internal/release-checklist.md) is met.

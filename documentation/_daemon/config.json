@@ -1,0 +1,395 @@
+{
+  "entries": [
+    {
+      "key": "browser.auto_download",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "AutoDownload lets dlm download chrome-headless-shell (from the Chrome for Testing endpoints, into the cache directory) when no browser is installed."
+    },
+    {
+      "key": "browser.idle_timeout",
+      "type": "duration",
+      "default": "2m0s",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "IdleTimeout is how long a browser without open pages stays alive."
+    },
+    {
+      "key": "browser.max_browsers",
+      "type": "int",
+      "default": 2,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "MaxBrowsers bounds the browser processes running at once; there is one per site group, each with its own profile."
+    },
+    {
+      "key": "browser.no_sandbox",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "NoSandbox starts browsers with --no-sandbox, for containers that run as root."
+    },
+    {
+      "key": "browser.path",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Path is the browser executable. Empty means: the first of Chrome, Chromium, Edge or Brave found on the machine, else a downloaded chrome-headless-shell."
+    },
+    {
+      "key": "ed2k.enabled",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Enabled turns the ed2k engine on; ed2k links are refused when it is off."
+    },
+    {
+      "key": "ed2k.kad",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Kad turns on the Kad network for finding sources without a server."
+    },
+    {
+      "key": "ed2k.listen_port",
+      "type": "int",
+      "default": 0,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ListenPort is the TCP port for incoming connections (UDP uses the next one); 0 picks free ports."
+    },
+    {
+      "key": "ed2k.server_met",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ServerMet is the path of a server.met file whose servers are used too."
+    },
+    {
+      "key": "ed2k.servers",
+      "type": "list",
+      "default": null,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Servers are ed2k servers (host:port) used to find sources."
+    },
+    {
+      "key": "ed2k.upload_limit_kb",
+      "type": "int",
+      "default": 0,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "UploadLimitKB caps the upload in kilobytes per second; 0 is unlimited."
+    },
+    {
+      "key": "ed2k.upnp",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "UPnP asks the router to forward the listen port."
+    },
+    {
+      "key": "ffmpeg.auto_download",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "AutoDownload lets dlm download a pinned static ffmpeg build into the cache directory when none is installed."
+    },
+    {
+      "key": "ffmpeg.path",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Path is the ffmpeg executable. Empty means: ffmpeg on PATH, else a downloaded static build."
+    },
+    {
+      "key": "home",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": true,
+      "meaning": "Home, when set, places every directory below it (portable mode)."
+    },
+    {
+      "key": "http.impersonation_ttl",
+      "type": "duration",
+      "default": "1h0m0s",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ImpersonationTTL is how long a host that needed impersonation is remembered before the normal fingerprint is tried again."
+    },
+    {
+      "key": "http.tls_impersonation",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "TLSImpersonation retries a request through a Chrome-like TLS fingerprint when a site refuses Go's (a handshake failure, or a Cloudflare challenge page), and remembers which hosts needed it. Off by default: it opens an extra connection to such sites, and some sites would rather see an honest client. JavaScript challenges are not solved either way."
+    },
+    {
+      "key": "log.file",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "log to a rotating file in Paths.LogDir"
+    },
+    {
+      "key": "log.format",
+      "type": "string",
+      "default": "json",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "json, text"
+    },
+    {
+      "key": "log.level",
+      "type": "string",
+      "default": "info",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "debug, info, warn, error"
+    },
+    {
+      "key": "log.max_age_days",
+      "type": "int",
+      "default": 30,
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "log.max_backups",
+      "type": "int",
+      "default": 5,
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "log.max_size_mb",
+      "type": "int",
+      "default": 20,
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "log.stderr",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "also log to stderr"
+    },
+    {
+      "key": "paths.cache_dir",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "paths.config_dir",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": true,
+      "meaning": ""
+    },
+    {
+      "key": "paths.data_dir",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "paths.log_dir",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "server.address",
+      "type": "string",
+      "default": "127.0.0.1:17171",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Address is the host:port to listen on."
+    },
+    {
+      "key": "server.allow_remote",
+      "type": "bool",
+      "default": false,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "AllowRemote must be true to bind a non-loopback address. Remote mode additionally requires TLSCert and TLSKey."
+    },
+    {
+      "key": "server.allowed_origins",
+      "type": "list",
+      "default": null,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "AllowedOrigins lists browser origins (e.g. extension origins such as chrome-extension://<id>) permitted to call the API cross-origin."
+    },
+    {
+      "key": "server.fs_roots",
+      "type": "list",
+      "default": null,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "FSRoots are the absolute directories clients may browse through GET /v1/fs/browse (and read the free space of). Empty turns browsing off, which is the safe default for a daemon others can reach."
+    },
+    {
+      "key": "server.shutdown_timeout",
+      "type": "duration",
+      "default": "10s",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ShutdownTimeout bounds graceful shutdown."
+    },
+    {
+      "key": "server.tls_cert",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "server.tls_key",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "server.web_auth.password_hash",
+      "type": "string",
+      "secret": true,
+      "readOnly": true,
+      "meaning": "PasswordHash is an argon2id hash (PHC string), never the password."
+    },
+    {
+      "key": "server.web_auth.username",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": true,
+      "meaning": ""
+    },
+    {
+      "key": "server.web_dir",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "WebDir, when set, serves the browser UI from this directory instead of the copy built into the binary (for developing the UI)."
+    },
+    {
+      "key": "server.web_ui",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "WebUI serves the browser UI at \"/\". On by default; the UI itself only needs a password once the daemon is reachable from other machines."
+    },
+    {
+      "key": "torrent.dht",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "DHT enables the distributed hash table for finding peers without a tracker; PEX enables peer exchange between connected peers."
+    },
+    {
+      "key": "torrent.enabled",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Enabled turns the BitTorrent engine on; magnet links and .torrent files are refused when it is off."
+    },
+    {
+      "key": "torrent.listen_host",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ListenHost binds the client to one local address; empty listens on all addresses."
+    },
+    {
+      "key": "torrent.listen_port",
+      "type": "int",
+      "default": 0,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "ListenPort is the port for incoming peer connections (TCP and uTP, and the DHT's UDP). 0 picks a random free port; set a fixed one to forward it on the router."
+    },
+    {
+      "key": "torrent.metadata_timeout",
+      "type": "duration",
+      "default": "2m0s",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "MetadataTimeout bounds how long a magnet link may take to deliver its torrent metadata."
+    },
+    {
+      "key": "torrent.pex",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": ""
+    },
+    {
+      "key": "torrent.port_forwarding",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "PortForwarding lets the client ask the router (UPnP, NAT-PMP) to forward the listen port."
+    },
+    {
+      "key": "torrent.upload_limit",
+      "type": "int",
+      "default": 0,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "UploadLimit caps the upload speed of all torrents together, in bytes per second; 0 means unlimited."
+    },
+    {
+      "key": "ytdlp.auto_download",
+      "type": "bool",
+      "default": true,
+      "secret": false,
+      "readOnly": false,
+      "meaning": "AutoDownload lets dlm download a pinned yt-dlp build into the cache directory when none is installed."
+    },
+    {
+      "key": "ytdlp.path",
+      "type": "string",
+      "default": "",
+      "secret": false,
+      "readOnly": false,
+      "meaning": "Path is the yt-dlp executable. Empty means: yt-dlp on PATH, else a downloaded build. Sites change often, so a yt-dlp you keep up to date is better than the pinned download."
+    }
+  ]
+}

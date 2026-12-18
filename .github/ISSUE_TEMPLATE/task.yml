@@ -1,12 +1,12 @@
 name: Task
-description: A planned piece of work from docs/PLAN.md
+description: A planned piece of work from documentation/internal/PLAN.md
 labels: ["type/feature"]
 body:
   - type: input
     id: plan
     attributes:
       label: Plan task
-      description: The id in docs/PLAN.md (for example F3.2)
+      description: The id in documentation/internal/PLAN.md (for example F3.2)
   - type: textarea
     id: goal
     attributes:

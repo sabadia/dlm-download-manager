@@ -1,7 +1,7 @@
 # Engineering conventions
 
-These rules apply to every package. `docs/PLAN.md` is the authoritative spec;
-this file covers *how* code is written. Architecture decisions are in `docs/adr/`.
+These rules apply to every package. `documentation/internal/PLAN.md` is the authoritative spec;
+this file covers *how* code is written. Architecture decisions are in `documentation/adr/`.
 
 ## Toolchain
 - Flutter and Dart are pinned in `.fvmrc`; use `fvm flutter ...` (or the pinned SDK on

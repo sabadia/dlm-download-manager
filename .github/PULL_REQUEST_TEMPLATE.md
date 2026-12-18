@@ -7,5 +7,5 @@
 - [ ] `dart format` and `flutter analyze` are clean
 - [ ] Tests added or updated; goldens updated for all four skins (light and dark) when the UI changed
 - [ ] Keyboard and screen-reader behaviour checked for UI changes
-- [ ] The task is ticked in `docs/PLAN.md`
+- [ ] The task is ticked in `documentation/internal/PLAN.md`
 - [ ] Docs / CHANGELOG updated

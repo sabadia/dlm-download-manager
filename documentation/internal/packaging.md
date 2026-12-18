@@ -26,7 +26,7 @@ identity the app is signed with the hardened runtime (`flags=runtime`, one team 
 and launches from the DMG's copy, and it starts the **bundled** daemon
 (`…/DLM.app/Contents/Resources/bin/dlm serve`), not one from the PATH. **Not verified yet:** a
 Developer ID certificate and notarisation (no certificate exists yet; see the list of what the
-maintainer provides in `docs/PLAN.md`), and Sparkle updates.
+maintainer provides in `documentation/internal/PLAN.md`), and Sparkle updates.
 
 ## Homebrew (F7.6)
 

@@ -7,9 +7,9 @@ true. Lines that cannot be checked by a machine name who checks them.
 
 ### Product
 
-- [ ] Every screen in `docs/PLAN.md` M3 and M4 works against the pinned `dlm` release (the end-to-end tests
+- [ ] Every screen in `documentation/internal/PLAN.md` M3 and M4 works against the pinned `dlm` release (the end-to-end tests
   and the nightly contract job are green).
-- [ ] Nothing in "What is waiting for the daemon" (`docs/app-shell.md`) is still waiting, or the gap is
+- [ ] Nothing in "What is waiting for the daemon" (`documentation/project/development/app-shell.md`) is still waiting, or the gap is
   stated in the release notes.
 - [ ] A first-time user can install, add a download and finish it without help (a person who has not seen
   the app tries it, on each OS).
@@ -19,7 +19,7 @@ true. Lines that cannot be checked by a machine name who checks them.
 - [ ] Skins: macOS, Windows (Fluent), GNOME (Adwaita) and KDE (Breeze) are each reviewed **on a real
   machine** by a person on that desktop, light and dark, and their reports in `area/native-look` are
   closed (PLAN F2.4 to F2.7).
-- [ ] The manual checklist (`docs/manual-tests.md`) is done on each OS for the release candidate.
+- [ ] The manual checklist (`documentation/internal/manual-tests.md`) is done on each OS for the release candidate.
 - [ ] Screen reader pass on VoiceOver, Narrator or NVDA, and Orca (PLAN F6.2).
 - [ ] Languages: the first extra languages chosen and translated (PLAN F6.3).
 
@@ -27,9 +27,9 @@ true. Lines that cannot be checked by a machine name who checks them.
 
 - [ ] CI is green on the release commit: analyze, tests on three OSes, golden images, build, end-to-end on
   three OSes, licences and SBOM, intent records.
-- [ ] Performance budgets hold (`docs/performance.md`) on the release candidate.
+- [ ] Performance budgets hold (`documentation/project/quality/performance.md`) on the release candidate.
 - [ ] No open issue labelled `bug` with data loss, a leaked secret, a crash on start, or no workaround.
-- [ ] The threat model (`docs/threat-model.md`) has been re-read against what changed since it was
+- [ ] The threat model (`documentation/concepts/threat-model.md`) has been re-read against what changed since it was
   written, and its "stays open" list is accepted.
 
 ### Packaging
@@ -43,7 +43,7 @@ true. Lines that cannot be checked by a machine name who checks them.
 
 ### Documents
 
-- [ ] User guide matches the release (`docs/user`); its screenshots are current (CI checks this).
+- [ ] User guide matches the release (`documentation/guides/`); its screenshots are current (CI checks this).
 - [ ] The changelog or release notes say what changed and what is known to be missing.
 
 ## Cutting a release

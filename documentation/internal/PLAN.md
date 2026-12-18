@@ -237,7 +237,7 @@ The app in a browser, served by the daemon it talks to (decisions: `docs/adr/000
 
 ## Working rules (same discipline as the backend)
 
-One task at a time; branch `feat/<issue>-<slug>`, PR, squash-merge, card moved on the board; tick the box in `docs/PLAN.md` in the same PR. Definition of done: `dart format`, `flutter analyze` clean, tests pass, **goldens updated for all four skins × light/dark** when UI changes, accessibility checks pass, perf budget unaffected, docs/CHANGELOG updated, intentline record captured (never affirmed by an agent), CI matrix green. Only merge with *all* checks green (lesson from the backend release). A plan change is requested, never silently made.
+One task at a time; branch `feat/<issue>-<slug>`, PR, squash-merge, card moved on the board; tick the box in `documentation/internal/PLAN.md` in the same PR. Definition of done: `dart format`, `flutter analyze` clean, tests pass, **goldens updated for all four skins × light/dark** when UI changes, accessibility checks pass, perf budget unaffected, docs/CHANGELOG updated, intentline record captured (never affirmed by an agent), CI matrix green. Only merge with *all* checks green (lesson from the backend release). A plan change is requested, never silently made.
 
 ## What I need from you (none blocks M0–M2)
 

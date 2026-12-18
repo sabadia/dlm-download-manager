@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security problems privately through GitHub's
-[private vulnerability reporting](https://github.com/sabadia/dlm-app/security/advisories/new)
+[private vulnerability reporting](https://github.com/sabadia/dlm-download-manager/security/advisories/new)
 rather than a public issue. Include the app and daemon versions, the operating
 system, and steps to reproduce. You can expect an answer within a week.
 

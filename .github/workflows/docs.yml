@@ -1,0 +1,87 @@
+name: Docs
+
+# Builds https://dlm-download-manager.slog.cloud/ from documentation/ and the code
+# (documentation/README.md). Pull requests build and check it; a push to main
+# also publishes it to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: &sources
+      - "documentation/**"
+      - "zensical.toml"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      # Pages are generated from, or checked against, these.
+      - "packaging/daemon-version"
+      - "packages/dlm_api/spec/**"
+      - "packages/dlm_core/lib/**"
+      - "packages/dlm_platform/lib/**"
+      - "apps/dlm_app/lib/**"
+      - "tools/dlm_tools/**"
+      - "tools/fetch_daemon.sh"
+      - ".github/actions/setup-flutter/**"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths: *sources
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-flutter
+      - name: The daemon release the app bundles
+        id: daemon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(cat packaging/daemon-version)"
+          bin="$(bash tools/fetch_daemon.sh "$version" "$RUNNER_TEMP/dlm")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "bin=$bin" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: sabadia/dlm-server
+          ref: ${{ steps.daemon.outputs.version }}
+          path: .daemon-source
+          fetch-depth: 0
+      - name: The pinned daemon facts match that release
+        run: dart run dlm_tools:pin_docs_data --dlm "${{ steps.daemon.outputs.bin }}" --source .daemon-source --check
+      - name: Assemble docs/ and generate the reference pages
+        run: dart run dlm_tools:build_docs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build the site (strict)
+        run: |
+          pip install zensical==0.1.7
+          zensical build --clean --strict
+      - name: Every link and anchor of the built site resolves
+        run: dart run dlm_tools:check_docs_links
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

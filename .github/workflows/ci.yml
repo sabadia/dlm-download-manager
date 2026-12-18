@@ -33,7 +33,7 @@ jobs:
       - name: The guide's screenshots are the current golden images
         run: |
           dart run dlm_tools:export_screenshots
-          git diff --exit-code docs/images
+          git diff --exit-code documentation/images
 
   test:
     name: test (${{ matrix.os }})

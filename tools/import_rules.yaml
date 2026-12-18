@@ -1,4 +1,4 @@
-# The dependency rules of the workspace (docs/CONVENTIONS.md, ADR-001).
+# The dependency rules of the workspace (documentation/internal/CONVENTIONS.md, ADR-001).
 # Each package lists the dlm_* packages it may depend on and import. A dlm_*
 # package that is not listed here is an error: add it with its rule.
 # Checked by `dart run dlm_tools:check_imports` (CI).

@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 
 import '../support/fakes.dart';
 
-/// Performance budgets of the task cache (docs/performance.md). They are
+/// Performance budgets of the task cache (documentation/project/quality/performance.md). They are
 /// deliberately loose (about ten times the target) because CI machines vary;
 /// a failure means something got an order of magnitude slower.
 StreamEvent createdEvent(Task t) => StreamEvent.fromJson({
