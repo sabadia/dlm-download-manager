@@ -38,7 +38,7 @@ Two separate programs do the media work. DLM never builds them in.
 
 The daemon looks for each in this order: a path you configured, the program on your `PATH`, a copy it downloaded earlier, and, if it is allowed to, it downloads a pinned release (checking its SHA-256 before running it). The first-run setup (**File > Setup and health check…**) lists them as **ffmpeg**, **yt-dlp** and **Browser** with **Found · version**, **Not found**, or **Not found · installed automatically when needed**. Choose **Check again** after installing one.
 
-The bundled copy of yt-dlp is not kept current, because sites change quickly. If a site stops working, install a newer yt-dlp yourself and point the daemon to it. See [Browser and cookies](../daemon/browser-and-cookies.md) and [Protocols](../daemon/protocols.md).
+The pinned yt-dlp that the daemon downloads when it finds none is not kept current, because sites change quickly. If a site stops working, install a newer yt-dlp yourself and point the daemon to it. See [Browser and cookies](../daemon/browser-and-cookies.md) and [Protocols](../daemon/protocols.md).
 
 ## HLS and DASH streams
 

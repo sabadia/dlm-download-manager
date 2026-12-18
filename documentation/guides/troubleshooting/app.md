@@ -6,7 +6,7 @@ Problems with the DLM desktop app, listed by what you see. Each entry says what 
 
 ### Copy diagnostics
 
-Open **Manage > About** and choose **Copy diagnostics** in the **Diagnostics** group. The app puts on the clipboard, with secrets removed:
+Open **Manage > About** and choose **Copy diagnostics** in the **Support** group. The app puts on the clipboard, with secrets removed:
 
 - the app version and the system (OS and locale);
 - the connections it knows: name, kind, host and port, and whether a certificate is pinned, but no tokens;
@@ -65,7 +65,7 @@ The app and the daemon are too far apart in version. Update whichever is older. 
 | **Link expired**, **Waiting for a link** | See [Expired links](../app/expired-links.md). |
 | **Not enough disk space** | Free space in the download folder or change **Download dir**. |
 | **The server refused the request** | The site said no: it may need a login or cookies, a **Referrer**, or the right **User agent**. See [Manage tools](../app/manage-tools.md) and [Adding downloads](../app/adding-downloads.md). |
-| **File does not match its checksum** | The file differs from the checksum you gave. Download again, or check the checksum. |
+| **File does not match its checksum** | The file differed from the checksum you gave on every attempt (DLM deletes a mismatching file and downloads again before it gives up). Check the checksum, or the link. |
 | **A step after the download failed** | A post-processing action failed. The download's **Overview** tab shows the message. |
 | **Flagged by the virus scan** | Your scanner reported the file. The file is deleted unless you set the action to keep it. |
 | A download stays in **Queued** | Its queue is **Stopped**, outside its schedule, over its quota, or already running as many downloads as **Max concurrent downloads** allows. Open the queue page. |

@@ -42,7 +42,7 @@ What each arrow means in code:
 
 | Arrow | How it works | Where to read more |
 |---|---|---|
-| App starts the daemon | The app's supervisor runs `dlm serve --home <home> --address 127.0.0.1:0`, learns the real port from the daemon's `runtime.json`, restarts it after a crash with growing pauses, and replaces a running daemon of another version than the one the app ships. | [The desktop app](../project/development/app.md) |
+| App starts the daemon | The app's supervisor runs `dlm serve --home <home> --address 127.0.0.1:0` (without `--address` when `config.yaml` sets one), learns the real port from the daemon's `runtime.json`, restarts it after a crash with growing pauses, and replaces a running daemon of another version than the one the app ships. | [The desktop app](../project/development/app.md) |
 | App, CLI and native host find a local daemon | A running daemon holds a lock on `dlm.lock` and publishes `runtime.json` (process id, real address, version, TLS fingerprint) in its configuration directory. | `internal/instance` in the daemon |
 | Web app is served by the daemon | The release binary embeds a Flutter web build. The page talks only to the origin that served it. | [The web build](../project/development/web-build.md) |
 | Browser extension reaches the daemon | `dlm native-host` (host name `dev.sabadia.dlm`) is started by the browser. It tells the extension where the daemon listens and runs the pairing. After pairing, the extension calls REST directly with its own scoped token. | [The extension](../project/development/extension.md) |

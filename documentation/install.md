@@ -10,7 +10,7 @@ How to install, update and remove each part of DLM on macOS, Windows and Linux. 
 
 One script installs, updates and removes every part of DLM. It needs no Python or Node, checks every download
 against the release's published SHA-256 sums, and hands over to your package manager when you installed a part with
-one (Homebrew, Scoop, `.deb`, `.rpm`).
+one (Homebrew, Scoop, winget, `.deb`, `.rpm`).
 
 | Kind | What it installs |
 |---|---|
@@ -57,10 +57,10 @@ kind removes everything, and `status` shows each kind's version and how it was i
 | `--version V` | Install this release. One kind only, because each repository has its own version numbers. |
 | `--channel beta` | Take pre-releases. Uses the GitHub API; set `GITHUB_TOKEN` if you are rate-limited. |
 | `--method M` | `direct` (default), `brew`, `deb` or `rpm` (shell script); `scoop` or `winget` (PowerShell, `cli` only). |
-| `--system` | Machine-wide: `/usr/local`, and a `.deb` or `.rpm` for the app on Linux. Uses `sudo`. |
+| `--system` | `install.sh` only. Machine-wide, using `sudo`. On macOS the `cli` goes to `/usr/local`; on Linux the `cli` and the app are installed as `.deb` or `.rpm` packages. |
 | `--prefix DIR` | Where the `cli` goes (default `~/.local`; on Windows `%LOCALAPPDATA%\Programs\dlm`). |
-| `--browser B` | Extension: `chrome`, `edge`, `brave`, `chromium`, `firefox` or `safari`. Repeatable; default is every browser found. |
-| `--service` / `--no-service` | `cli`: also install the daemon as a login service. `web`: skip the login service. |
+| `--browser B` | Extension: `chrome`, `edge`, `brave`, `chromium`, `firefox` or `safari` (Safari on macOS only, with `install.sh`). Repeatable; default is every browser found. |
+| `--no-service` | With `web`: skip the login service (`web` installs it by default). `--service` is accepted but does nothing: `cli` never installs the service (run `dlm service install` for that). |
 | `--purge` | Uninstall: also delete config, data and cache. Downloaded files are never touched. |
 | `-y`, `--dry-run`, `-q` | Do not ask; show the plan only; print less. |
 
@@ -99,7 +99,7 @@ go through that tool instead.
     [latest release](https://github.com/sabadia/dlm-download-manager/releases/latest), open it and drag **DLM** to
     **Applications**.
 
-    Update with `brew upgrade dlm-app`. Plain `brew install sabadia/tap/dlm` installs the command-line daemon, not the app.
+    Update with `brew upgrade dlm-app`. `brew install --cask sabadia/tap/dlm` installs the command-line daemon, not the app.
     Homebrew 7 may ask you to run `brew trust --tap sabadia/tap` once.
 
 === "Windows"
@@ -173,7 +173,7 @@ because the app carries its own copy.
 === "Homebrew (macOS, Linux)"
 
     ```sh
-    brew install sabadia/tap/dlm
+    brew install --cask sabadia/tap/dlm
     ```
 
 === "Scoop (Windows)"
@@ -240,7 +240,7 @@ supported browser it finds).
 | `.deb` or `.rpm` | Install the newer package over the old one |
 | Archive, `.dmg`, setup `.exe` | Download the new release and install it the same way |
 
-The app can also look for a newer release itself; see [Settings](guides/app/settings.md).
+The app can also look for a newer release itself: **Manage > About > Updates** ([Manage tools](guides/app/manage-tools.md)).
 
 ## Uninstall
 
@@ -248,7 +248,7 @@ Downloaded files are never touched by any of these.
 
 - **Installer:** `install.sh uninstall app` (or any kind, or nothing for all of them). Add `--purge` to also delete
   DLM's own config, data and cache.
-- **Homebrew:** `brew uninstall --cask dlm-app` (add `--zap` to also remove the app's data) or `brew uninstall dlm`.
+- **Homebrew:** `brew uninstall --cask dlm-app` (add `--zap` to also remove the app's data) or `brew uninstall --cask dlm`.
 - **Scoop:** `scoop uninstall dlm`.
 - **Windows setup:** use **Settings, Apps** (the installer registers an uninstaller).
 - **Extension:** remove it on your browser's extensions page. A script cannot do that for you; the installer removes

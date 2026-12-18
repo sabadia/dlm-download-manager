@@ -91,7 +91,7 @@ The settings that the daemon reads when it starts, from `config.yaml`, grouped b
 **Restart now** asks **Restart the daemon?**: downloads that are running are requeued and start again afterwards. This page also has:
 
 - A **Log** viewer for the daemon's log with a level filter (**All**, **Info and above**, **Warnings and errors**, **Errors only**) and a search box.
-- **Server version**: check for a newer bundled daemon and update. This is only for the daemon the app starts itself.
+- **Server version**: check for a newer published server release and update. This is only for the daemon the app starts itself.
 - **Servers**: the computer's own daemon and any remote ones. See [Remote daemons](remote-daemons.md).
 
 ### Access
@@ -115,7 +115,7 @@ How the app looks and asks. See [Appearance and accessibility](appearance-and-ac
 
 ### About
 
-Versions of the app and the daemon, the daemon's address (**Listens on**), whether they work together, **Copy diagnostics**, **Updates** and **Open-source licences**. See [Troubleshooting](../troubleshooting/app.md#copy-diagnostics) for diagnostics. **Updates** has a **Channel** (**Stable** or **Beta**) and **Check for updates**. It asks the GitHub releases list of the app's repository. (The app also contacts GitHub under **Manage > Daemon > Server version**, to look for and fetch a newer daemon, and to fetch helper programs on request.) On macOS with a Homebrew install it tells you to run `brew upgrade dlm-app`.
+Versions of the app and the daemon, the daemon's address (**Listens on**), whether they work together, **Copy diagnostics**, **Updates** and **Open-source licences**. See [Troubleshooting](../troubleshooting/app.md#copy-diagnostics) for diagnostics. **Updates** has a **Channel** (**Stable** or **Beta**) and **Check for updates**. It asks the GitHub releases list of the app's repository. (The app also contacts GitHub under **Manage > Daemon > Server version**, to look for and fetch a newer daemon, and the daemon it runs can fetch helper programs: see [Privacy](../../concepts/privacy.md).) On macOS with a Homebrew install it tells you to run `brew upgrade dlm-app`.
 
 ## The first-run setup
 

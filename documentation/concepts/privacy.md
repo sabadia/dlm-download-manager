@@ -85,8 +85,8 @@ installer scripts (`install.sh`, `install.ps1`) also talk to GitHub, but only wh
 
 ### Links you click
 
-The app opens a few web addresses in your browser when you choose to: release pages and the extension download
-page. DLM does not load them itself.
+The app opens a few web addresses in your browser when you choose to: release pages, the extension download
+page and the source page of a download that is waiting for a new link. DLM does not load them itself.
 
 ## What DLM does not do
 

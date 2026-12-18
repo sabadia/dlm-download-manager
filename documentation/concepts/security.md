@@ -171,10 +171,11 @@ origin.
 | Remote server tokens in the desktop app | In the operating system's secure storage, never in the app's profile file. |
 | Extension token | In the extension's own storage, **unencrypted** in the browser profile: anyone who can read your profile can read it (revoke it under **Manage, Access**). On Chrome the extension sets the storage access level `TRUSTED_CONTEXTS`, which keeps content scripts away from it. Firefox has no such setting, so there the protection is only that none of the extension's own content scripts read it. |
 
-Secrets are returned only to an admin credential and only where you ask for them: token creation and rotation, the
-cookie export, and the request headers and body captured with a task. A read-only or extension caller gets tasks
-without the captured request headers and body, and proxy URLs with the credentials masked in the global and
-effective task settings (queue settings and a task's own overrides are not masked).
+Secrets go only to an admin credential: token creation and rotation return the token once, the cookie export
+returns cookie values, a task carries the request headers and body captured with it, and the global and effective
+settings include proxy credentials and the `headers` setting. A read-only or extension caller gets tasks without the
+captured headers and body, and in the global and effective task settings the `headers` setting is dropped and proxy
+credentials are masked (queue settings and a task's own overrides are not masked).
 
 !!! warning "Back up the key with the data"
     If the sealing key is lost, the sealed values cannot be read again. A key that exists but is corrupt stops the

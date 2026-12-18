@@ -9,7 +9,7 @@ This page lists the shortcuts in the DLM app, how to change the three you can ch
 | **Add downloads** | ++ctrl+n++ | ++cmd+n++ | Yes |
 | **Search downloads** | ++ctrl+f++ | ++cmd+f++ | Yes |
 | **Commands** (the command palette) | ++ctrl+k++ | ++cmd+k++ | Yes |
-| Delete the selected downloads | ++delete++ or ++backspace++ | ++delete++ | No |
+| Delete the selected downloads | ++delete++ or ++backspace++ | ++delete++ or ++backspace++ | No |
 | Select every download on the page | ++ctrl+a++ | ++cmd+a++ | No |
 | Quit, or close the window when DLM keeps running in the background | ++ctrl+q++ | ++cmd+q++ | No |
 | Clear the search box | ++esc++ | ++esc++ | No |
@@ -19,7 +19,7 @@ Delete asks first unless you switched off **Ask before deleting downloads** in *
 ## Change the app shortcuts
 
 1. Choose the gear button, then **Manage > Preferences**.
-2. In the **Shortcuts** group, choose the shortcut to change.
+2. In the **Shortcuts** group, choose **Change** beside the shortcut, then press the new keys.
 3. Press the new key combination. ++esc++ cancels.
 4. If another action already uses it, the app refuses with **Already used by** and the name of that action.
 

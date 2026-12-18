@@ -11,7 +11,7 @@ The app starts and supervises its own download service, the daemon. You do not h
 - If a daemon for the same data is already running, the app uses that one. If its version differs from the one bundled with the app, the app replaces it.
 - Quitting the app stops the daemon it started, unless you installed the daemon's own login item (see **Keep downloading without the app** below).
 
-The app looks for its bundled daemon inside itself: `DLM.app/Contents/Resources/bin/dlm` on macOS, and `bin/dlm` (or `bin\dlm.exe`) next to the app on Windows and Linux. The environment variable `DLM_DAEMON` overrides this with a path of your choice. If nothing is found there, the app looks for `dlm` on your `PATH`.
+The app looks for its bundled daemon inside itself: `DLM.app/Contents/Resources/bin/dlm` on macOS, and `bin/dlm` (or `bin\dlm.exe`) next to the app on Windows and Linux. The environment variable `DLM_DAEMON` overrides this with a path of your choice, and a newer server the app downloaded earlier is preferred to the bundled one (see [Troubleshooting](../troubleshooting/app.md)). If nothing is found there, the app looks for `dlm` on your `PATH`.
 
 ## The tray or menu-bar icon
 
@@ -80,7 +80,7 @@ DLM can be the program that opens `magnet:`, `ed2k:` and `dlm:` links and `.torr
 
 === "Windows"
 
-    The installer has a task, **Open magnet:, ed2k:, dlm: links and .torrent files with DLM**. Leave it ticked to register them for the current user.
+    The installer has a task, **Open magnet:, ed2k:, dlm: links and .torrent files with DLM**. Leave it ticked to register them for the current user (or for everyone, if you choose an all-users install).
 
 === "Linux"
 

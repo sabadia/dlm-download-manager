@@ -75,7 +75,7 @@ When one link holds several files (a torrent, for example), a tree appears with 
 | **Referrer** | The page the link came from. Some servers refuse a download without it. |
 | **Headers** | One `Name: value` per line. Every line needs a name, a colon and a value. |
 | **Mirrors** | Other places with the same file, one link per line. |
-| **Checksum** | An algorithm (`md5`, `sha1`, `sha256`, `blake3`) and the expected value in hex. The length must match the algorithm (32, 40, 64 and 64 characters). After the download, a mismatch fails it with **File does not match its checksum**. |
+| **Checksum** | An algorithm (`md5`, `sha1`, `sha256`, `blake3`) and the expected value in hex. The length must match the algorithm (32, 40, 64 and 64 characters). After the download DLM checks the hash. On a mismatch it deletes the file and downloads it again, up to **Retry: max attempts** times in a row; only then does it fail with **File does not match its checksum**. |
 
 Anything you set here is sent with the download. Headers can carry credentials, so treat them like a password.
 

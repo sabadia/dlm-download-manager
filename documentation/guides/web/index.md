@@ -42,14 +42,15 @@ The **Sign in** page asks for **Username** and **Password**. A successful sign-i
 
 ## What works the same
 
-The downloads list, adding downloads, queues, categories, settings, statistics, logins, cookies, webhooks, plugins, the daemon page and the access page are the same as in the desktop app. Read [Adding downloads](../app/adding-downloads.md), [Managing downloads](../app/managing-downloads.md), [Queues and schedules](../app/queues-and-schedules.md) and [Settings](../app/settings.md).
+The downloads list, adding downloads, queues, categories, settings, statistics, logins, cookies, webhooks, plugins, the daemon page and the access page are the same as in the desktop app (except as the table below says). Read [Adding downloads](../app/adding-downloads.md), [Managing downloads](../app/managing-downloads.md), [Queues and schedules](../app/queues-and-schedules.md) and [Settings](../app/settings.md).
 
 ## What is different
 
 | Feature | In the browser |
 |---|---|
+| Access page | No **Browser extensions** or **Browser extension** groups: they need the daemon on the same computer as the app. |
 | Connection | One fixed connection: the daemon that served the page. There is no server list and no **Servers** group. |
-| Getting a finished file | The file is on the daemon's computer. Choose **Download to this computer** (in the right-click menu and on the **Overview** tab for a finished single-file download, or **Download name** next to each file on the **Files** tab) and the browser saves it. |
+| Getting a finished file | The file is on the daemon's computer. Choose **Download to this computer** (in the right-click menu and on the **Overview** tab for a finished single-file download, or an arrow button labelled **Download** and the file name, next to each ticked file of a finished download on the **Files** tab) and the browser saves it. |
 | Notifications | Through the browser. The permission is asked when you switch **Tell me when a download finishes or fails** on. If the browser blocks it, the page says "The browser blocks notifications from this site. Allow them in the browser's site settings." |
 | Tray, start at login, background service | Not available. |
 | Watch the clipboard, global shortcuts | Not available. Pasting into the Add dialog works. |
