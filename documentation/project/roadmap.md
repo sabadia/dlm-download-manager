@@ -55,7 +55,7 @@ version**).
 
 ## The browser extension
 
-- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token any address on its own machine, so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported to the extension project; pairing and real downloads are not affected by it.
+- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token any address on its own machine, so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported as [dlm-extension#118](https://github.com/sabadia/dlm-extension/issues/118); pairing and real downloads are not affected by it.
 
 - **Chromium browsers: manual install.** The extension is not in the Chrome Web Store or any other store. You load
   the unzipped folder with **Load unpacked** in developer mode, and the browser shows a developer-mode notice. The
