@@ -50,7 +50,22 @@ else
   grep " ${asset}\$" "dlm_${version}_checksums.txt" | shasum -a 256 -c - >&2
 fi
 
-if [ "$ext" = zip ]; then unzip -oq "$asset"; else tar -xzf "$asset"; fi
+# Windows releases are zip files. Git Bash on a runner does not always ship
+# unzip, so use whichever tool can read a zip: unzip, then tar (bsdtar reads
+# zip files; it is what Windows' own tar.exe is), then PowerShell.
+unpack_zip() {
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -oq "$1"
+  elif tar -xf "$1" 2>/dev/null; then
+    :
+  elif command -v powershell.exe >/dev/null 2>&1; then
+    powershell.exe -NoProfile -Command "Expand-Archive -Force -LiteralPath '$1' -DestinationPath '.'"
+  else
+    echo "cannot unpack $1: install unzip, or use a tar that reads zip files" >&2
+    return 1
+  fi
+}
+if [ "$ext" = zip ]; then unpack_zip "$asset"; else tar -xzf "$asset"; fi
 bin="$(find . -type f \( -name dlm -o -name dlm.exe \) | head -n 1)"
 test -n "$bin" || { echo "no dlm binary in $asset" >&2; exit 1; }
 chmod +x "$bin"
