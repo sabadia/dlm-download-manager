@@ -50,7 +50,31 @@ else
   grep " ${asset}\$" "dlm_${version}_checksums.txt" | shasum -a 256 -c - >&2
 fi
 
-if [ "$ext" = zip ]; then unzip -oq "$asset"; else tar -xzf "$asset"; fi
+# Windows releases are zip files. Git Bash on a runner does not always ship
+# unzip, and its `tar` may be GNU tar, which cannot read a zip. Use whichever
+# tool can: unzip, 7-Zip, Windows' own bsdtar (System32\tar.exe, which reads
+# zip files), any tar that reads zips, then PowerShell.
+unpack_zip() {
+  windows_tar=""
+  if [ -n "${SYSTEMROOT:-}" ] && command -v cygpath >/dev/null 2>&1; then
+    windows_tar="$(cygpath -u "$SYSTEMROOT")/System32/tar.exe"
+  fi
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -oq "$1"
+  elif command -v 7z >/dev/null 2>&1; then
+    7z x -y -bso0 "$1"
+  elif [ -n "$windows_tar" ] && [ -x "$windows_tar" ]; then
+    "$windows_tar" -xf "$1"
+  elif tar -xf "$1"; then
+    :
+  elif command -v powershell.exe >/dev/null 2>&1; then
+    powershell.exe -NoProfile -Command "Expand-Archive -Force -LiteralPath '$1' -DestinationPath '.'"
+  else
+    echo "cannot unpack $1: install unzip or 7-Zip" >&2
+    return 1
+  fi
+}
+if [ "$ext" = zip ]; then unpack_zip "$asset"; else tar -xzf "$asset"; fi
 bin="$(find . -type f \( -name dlm -o -name dlm.exe \) | head -n 1)"
 test -n "$bin" || { echo "no dlm binary in $asset" >&2; exit 1; }
 chmod +x "$bin"
