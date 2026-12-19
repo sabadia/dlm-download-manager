@@ -21,7 +21,7 @@ flowchart LR
 
 There is a cycle in time, not in code: the daemon embeds a web build released from the app repository, and the app bundles a daemon released from the server repository. Each side pins a tag, so each release is reproducible and neither needs the other to be built at the same moment.
 
-At the tags used when this page was written: daemon v0.9.2 pins web app v0.6.0; app 0.6.1 pins daemon v0.9.1; extension 0.4.0 tests against daemon v0.7.0.
+At the tags used when this page was written: daemon v0.9.2 pins web app v0.6.0; app 0.6.1 pins daemon v0.9.1; extension 0.4.1 tests against daemon v0.9.1 in Chromium and v0.7.0 in Firefox.
 
 ## The daemon (dlm-server)
 

@@ -27,7 +27,7 @@ How they fit together is on [How it fits together](../concepts/how-it-works.md).
 |---|---|---|---|
 | Daemon and CLI | [sabadia/dlm-server](https://github.com/sabadia/dlm-server) | v0.9.2 | Apache-2.0 |
 | Desktop app and web app | [sabadia/dlm-download-manager](https://github.com/sabadia/dlm-download-manager) (formerly `dlm-app`, which redirects) | 0.6.1 | Apache-2.0 |
-| Browser extension | [sabadia/dlm-extension](https://github.com/sabadia/dlm-extension) | 0.4.0 | Apache-2.0 |
+| Browser extension | [sabadia/dlm-extension](https://github.com/sabadia/dlm-extension) | 0.4.1 | Apache-2.0 |
 
 Each repository carries the Apache License 2.0 in `LICENSE` and a `NOTICE` file that reads "Copyright 2026
 sabadia" and says third-party dependencies keep their own licences. The three version numbers are independent of

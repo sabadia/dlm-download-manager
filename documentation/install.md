@@ -4,7 +4,7 @@ How to install, update and remove each part of DLM on macOS, Windows and Linux. 
 [one-command installer](#the-one-command-installer); every part can also be installed by hand.
 
 !!! info "Which versions these pages describe"
-    Desktop app 0.6.1, daemon (`dlm`) 0.9.2, browser extension 0.4.0. Each part has its own release numbers.
+    Desktop app 0.6.1, daemon (`dlm`) 0.9.2, browser extension 0.4.1. Each part has its own release numbers.
 
 ## The one-command installer
 

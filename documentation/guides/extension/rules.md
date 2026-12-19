@@ -31,7 +31,7 @@ Settings are kept in the browser's local storage and are never synced between de
 
 ## Get started
 
-The **Set up DLM** card: the five steps (install the app, register the browser helper, connect, allow access, send a test download) and the **Connect** panel. See [Install](install.md) and [Pairing](pairing.md). It checks again by itself every few seconds while setup is unfinished.
+The **Set up DLM** card: the five steps (install the app, register the browser helper, connect, allow access, check the connection) and the **Connect** panel. See [Install](install.md) and [Pairing](pairing.md). It checks again by itself every few seconds while setup is unfinished.
 
 ## Servers
 

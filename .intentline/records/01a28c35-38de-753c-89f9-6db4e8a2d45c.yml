@@ -1,0 +1,53 @@
+schema_version: 1
+id: 01a28c35-38de-753c-89f9-6db4e8a2d45c
+status: draft
+created_at: '2026-12-19T02:50:27Z'
+updated_at: '2026-12-19T02:50:27Z'
+affirmed_at: null
+affirmed_by: null
+author:
+  kind: human
+  name: null
+  tool: null
+goal: 'Update the extension documentation for release 0.4.1: the setup check replaced the test download, and the known-bug notes are gone'
+constraints: []
+rejected: []
+assumptions: []
+falsifier: ''
+evidence: []
+links:
+- path: documentation/guides/extension/index.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/install.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/pairing.md
+  start_line: null
+  end_line: null
+- path: documentation/guides/extension/rules.md
+  start_line: null
+  end_line: null
+- path: documentation/index.md
+  start_line: null
+  end_line: null
+- path: documentation/install.md
+  start_line: null
+  end_line: null
+- path: documentation/project/about.md
+  start_line: null
+  end_line: null
+- path: documentation/project/development/releasing.md
+  start_line: null
+  end_line: null
+- path: documentation/project/roadmap.md
+  start_line: null
+  end_line: null
+- path: documentation/releases.md
+  start_line: null
+  end_line: null
+adr: null
+risks: []
+source:
+  kind: flags
+  ref: null

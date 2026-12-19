@@ -55,7 +55,7 @@ version**).
 
 ## The browser extension
 
-- **"Send a test download" fails with a daemon on the same computer.** The setup card's test asks DLM to download its own health report at the daemon's own address (`<address>/v1/health`). The daemon refuses an extension token links to `localhost` and to loopback, unspecified and link-local addresses, so with a daemon reached at `127.0.0.1` or `localhost`, so the test answers `403 auth.extension_scope` (checked on 18 December 2026 against dlm 0.9.1 with a paired token). This is a bug in the extension's test, reported as [dlm-extension#118](https://github.com/sabadia/dlm-extension/issues/118); pairing and real downloads are not affected by it.
+- **Firefox and addresses on the local network (unconfirmed).** In the project's automated tests, the Firefox extension's own requests to a file server on the machine's LAN address fail, while the same requests to `127.0.0.1` work and Chromium works with both (dlm-extension#123). It is not known whether a person using a normal Firefox window is affected (the Files panel's size checks would be). Treat downloads from a LAN file server in Firefox as unverified.
 
 - **Chromium browsers: manual install.** The extension is not in the Chrome Web Store or any other store. You load
   the unzipped folder with **Load unpacked** in developer mode, and the browser shows a developer-mode notice. The

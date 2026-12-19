@@ -24,7 +24,7 @@ It comes in four parts that work together:
 
 ## Status
 
-DLM is usable and released, and still young (app 0.6.1, daemon 0.9.x, extension 0.4.0). Before you rely on it:
+DLM is usable and released, and still young (app 0.6.1, daemon 0.9.x, extension 0.4.1). Before you rely on it:
 
 - the app is **not signed** yet, so macOS and Windows warn on first start;
 - the browser extension is **not in a browser store**: Chromium browsers load it by hand;
@@ -67,7 +67,7 @@ The full list is in [Roadmap and known limits](project/roadmap.md).
 
 ## About this documentation
 
-It describes app 0.6.1, daemon 0.9.1 (0.9.2 changes only the installer) and extension 0.4.0. The
+It describes app 0.6.1, daemon 0.9.1 (0.9.2 changes only the installer) and extension 0.4.1 (the pages were last checked against the code of extension 0.4.0; 0.4.1 changed only the setup check and the tests). The
 [command](reference/cli.md), [API](reference/api.md), [configuration](reference/configuration.md) and
 [limits](reference/limits.md) references are generated from the daemon release the app bundles, so they cannot
 drift from it. The source is on [GitHub](https://github.com/sabadia/dlm-download-manager); see

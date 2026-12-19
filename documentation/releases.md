@@ -6,7 +6,7 @@ DLM is three projects, each with its own version numbers and release page.
 |---|---|---|
 | App (desktop and web version) | 0.6.1 | [App releases](https://github.com/sabadia/dlm-download-manager/releases/latest) |
 | Daemon and command line, `dlm` | 0.9.2 (the app bundles 0.9.1) | [Daemon releases](https://github.com/sabadia/dlm-server/releases/latest) |
-| Browser extension | 0.4.0 | [Extension releases](https://github.com/sabadia/dlm-extension/releases/latest) |
+| Browser extension | 0.4.1 | [Extension releases](https://github.com/sabadia/dlm-extension/releases/latest) |
 
 Daemon 0.9.2 adds the one-command installer and its documentation to 0.9.1; the program itself is unchanged,
 so the reference pages of this site, generated from 0.9.1, describe it too.
