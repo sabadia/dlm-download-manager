@@ -2,7 +2,7 @@
 
 The DLM browser extension sends downloads, videos, magnet links and torrents from your browser to DLM, so they are managed in one place with queues, resuming and speed limits. This section is for anyone who browses and downloads; it assumes you have, or will install, DLM itself.
 
-Current version: **0.4.0**. Works with Chrome and other Chromium browsers (Edge, Brave, Chromium), Firefox, and, as a limited preview, Safari on macOS.
+Current version: **0.4.1**. Works with Chrome and other Chromium browsers (Edge, Brave, Chromium), Firefox, and, as a limited preview, Safari on macOS.
 
 ## What it does
 
