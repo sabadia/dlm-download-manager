@@ -82,6 +82,10 @@ Plugins are JavaScript programs that run inside the daemon. They can resolve lin
 
 To install one, choose **Install a plugin** and give a folder on the daemon's computer or a git address, with an optional **Version** (a branch, tag or commit). A new plugin is installed switched off. A review dialog, **What name may do**, lists the events it reacts to and the hosts it may contact. Choose **Switch it on** or **Keep it off**. Each plugin has a **Log**, a switch and a **Remove** button, which deletes its files and stored data.
 
+A plugin that has settings also has a **Configure** button. It opens a form made from what the plugin declares. Where the plugin finds files on web pages, a **Test** box saves the settings, looks a page up and shows the links or the reason there are none.
+
+The review dialog also says when a plugin may open web pages in the browser with your cookies.
+
 A plugin runs with access to what you allow it. Only install ones you trust. See [Plugins](../daemon/plugins.md).
 
 ### Daemon
