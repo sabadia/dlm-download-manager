@@ -88,6 +88,14 @@ const knownProblemCodes = <String>{
   'settings.invalid',
   'validation_failed',
   'invalid_argument',
+  // Plugins.
+  'plugin.config_invalid',
+  'plugin.resolve_failed',
+  'plugin.multiple_links',
+  'browser.script_failed',
+  'browser.script_timeout',
+  'browser.disabled',
+  'browser.local_address',
   // The daemon and its surroundings.
   'settings.changed',
   'browser.unavailable',

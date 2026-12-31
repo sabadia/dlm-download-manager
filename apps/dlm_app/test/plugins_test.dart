@@ -3,6 +3,7 @@ import 'package:dlm_app/src/app.dart';
 import 'package:dlm_app/src/manage/plugins_screen.dart';
 import 'package:dlm_core/dlm_core.dart';
 import 'package:dlm_ui_kit/dlm_ui_kit.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/app_harness.dart';
@@ -208,5 +209,72 @@ void main() {
     await tester.tap(find.text('Remove plugin'));
     await settle(tester);
     expect(fake(h).calls.single, 'remove mega');
+  });
+
+  appTest('a plugin with settings can be configured and tried', (tester) async {
+    final rules = Plugin(
+      enabled: true,
+      installedAt: DateTime.utc(2026),
+      name: 'scraper',
+      source: '/plugins/scraper',
+      updatedAt: DateTime.utc(2026),
+      version: '1.0.0',
+      title: 'Page scraper',
+      hooks: const ['resolve'],
+      configurable: true,
+      browser: true,
+    );
+    final h = await open(tester, plugins: [rules, _on]);
+    expect(find.widgetWithText(DlmButton, 'Configure'), findsOneWidget);
+    await tester.tap(find.text('Configure'));
+    await settle(tester);
+    expect(find.text('Settings of Page scraper'), findsOneWidget);
+    await tester.tap(find.text('Add to Rules'));
+    await settle(tester);
+    Finder field(String label) => find.descendant(
+      of: find.byWidgetPredicate(
+        (w) => w is DlmTextField && w.semanticLabel == label,
+      ),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(field('URL patterns'), 'https://a.test/*\n\n b ');
+    await tester.enterText(field('Function'), '() => []');
+    await tester.ensureVisible(find.widgetWithText(DlmButton, 'Save'));
+    await tester.tap(find.widgetWithText(DlmButton, 'Save'));
+    await settle(tester);
+    expect(fake(h).saved, {
+      'rules': [
+        {
+          'enabled': true,
+          'patterns': ['https://a.test/*', 'b'],
+          'script': '() => []',
+        },
+      ],
+    });
+    expect(find.text('Settings of Page scraper'), findsNothing);
+  });
+
+  appTest('the review says that a plugin opens web pages', (tester) async {
+    await open(
+      tester,
+      plugins: [
+        Plugin(
+          enabled: false,
+          installedAt: DateTime.utc(2026),
+          name: 'scraper',
+          source: '/plugins/scraper',
+          updatedAt: DateTime.utc(2026),
+          version: '1.0.0',
+          hooks: const ['resolve'],
+          browser: true,
+        ),
+      ],
+    );
+    await tester.tap(find.text('Permissions'));
+    await settle(tester);
+    expect(
+      find.text('May open web pages in the browser with your cookies'),
+      findsOneWidget,
+    );
   });
 }

@@ -17,6 +17,8 @@ class Plugin {
     required this.updatedAt,
     required this.version,
     this.schema,
+    this.browser,
+    this.configurable,
     this.description,
     this.error,
     this.net,
@@ -29,6 +31,8 @@ class Plugin {
   /// Incorrect name has been replaced. Original name: `$schema`.
   @JsonKey(name: '\$schema')
   final String? schema;
+  final bool? browser;
+  final bool? configurable;
   final String? description;
   final bool enabled;
   final String? error;

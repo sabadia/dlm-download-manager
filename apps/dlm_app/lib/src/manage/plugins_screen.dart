@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../add/path_picker.dart';
 import '../shell/feedback.dart';
 import 'log_view.dart';
+import 'plugin_config_screen.dart';
 
 /// The plugins: JavaScript extensions that run inside the daemon. A plugin is
 /// installed switched off; the user reviews what it may do (the events it
@@ -84,6 +85,27 @@ class PluginsScreen extends ConsumerWidget {
     if (!ok || !context.mounted) return;
     try {
       await ref.read(pluginsProvider.notifier).remove(plugin.name);
+    } on Object catch (e) {
+      if (context.mounted) showFailure(context, ref, e);
+    }
+  }
+
+  Future<void> _configure(
+    BuildContext context,
+    WidgetRef ref,
+    Plugin plugin,
+  ) async {
+    final l = AppLocalizations.of(context);
+    try {
+      final config = await ref
+          .read(pluginsProvider.notifier)
+          .config(plugin.name);
+      if (!context.mounted) return;
+      await showDlmDialog<void>(
+        context,
+        semanticLabel: l.pl_config_title(plugin.title ?? plugin.name),
+        builder: (_) => PluginConfigDialog(plugin: plugin, config: config),
+      );
     } on Object catch (e) {
       if (context.mounted) showFailure(context, ref, e);
     }
@@ -165,6 +187,9 @@ class PluginsScreen extends ConsumerWidget {
                             plugin: p,
                             onToggle: (v) =>
                                 unawaited(_toggle(context, ref, p, v)),
+                            onConfigure: p.configurable ?? false
+                                ? () => unawaited(_configure(context, ref, p))
+                                : null,
                             onPermissions: () => unawaited(
                               _review(context, ref, p, fresh: false),
                             ),
@@ -193,6 +218,7 @@ class _PluginRow extends StatelessWidget {
   const _PluginRow({
     required this.plugin,
     required this.onToggle,
+    required this.onConfigure,
     required this.onPermissions,
     required this.onLogs,
     required this.onRemove,
@@ -200,6 +226,7 @@ class _PluginRow extends StatelessWidget {
 
   final Plugin plugin;
   final ValueChanged<bool> onToggle;
+  final VoidCallback? onConfigure;
   final VoidCallback onPermissions;
   final VoidCallback onLogs;
   final VoidCallback onRemove;
@@ -245,6 +272,12 @@ class _PluginRow extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (onConfigure != null)
+                  DlmButton(
+                    label: l.pl_configure,
+                    variant: DlmButtonVariant.plain,
+                    onPressed: onConfigure,
+                  ),
                 DlmButton(
                   label: l.pl_permissions,
                   variant: DlmButtonVariant.plain,
@@ -453,6 +486,10 @@ class PluginReviewDialog extends StatelessWidget {
             section(l.pl_hooks, hooks, l.pl_hooks_none),
             SizedBox(height: theme.metrics.spacing.md),
             section(l.pl_hosts, hosts, l.pl_hosts_none),
+            SizedBox(height: theme.metrics.spacing.md),
+            section(l.pl_browser, [
+              if (plugin.browser ?? false) l.pl_browser_yes,
+            ], l.pl_browser_none),
             SizedBox(height: theme.metrics.spacing.md),
             DlmBanner(tone: DlmTone.warning, message: l.pl_trust_warning),
           ],

@@ -18,6 +18,7 @@ import '../shell/feedback.dart';
 import 'add_advanced.dart';
 import 'add_input.dart';
 import 'add_results.dart';
+import 'link_picker.dart';
 import 'path_picker.dart';
 
 /// How long the dialog waits after typing before it looks at the link.
@@ -167,6 +168,15 @@ class _One extends _Lookup {
   final Category? category;
 }
 
+/// One page on which a plugin found several files.
+class _Links extends _Lookup {
+  const _Links(this.result);
+  final ResolveResult result;
+
+  /// The plugin wants every file added: the list is not shown.
+  bool get all => result.addAll ?? false;
+}
+
 class _Many extends _Lookup {
   const _Many(this.count, this.sample);
   final int count;
@@ -226,6 +236,9 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
   /// until the user changes the choice (then the daemon's default applies).
   Set<int>? _pickedFiles;
   Set<Object>? _expandedFiles;
+
+  /// The files chosen on a page with several; nothing until the user ticks.
+  Set<int> _pickedLinks = const {};
 
   @override
   void initState() {
@@ -302,6 +315,7 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
       _lookup = const _Busy();
       _allowDuplicate = false;
       _pickedFiles = null;
+      _pickedLinks = const {};
     });
     _debounce = Timer(addLookupDelay, _look);
   }
@@ -317,6 +331,11 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
           !isPattern(links.single) &&
           !_isTorrentFile(links.single)) {
         final result = await repo.resolve(links.single, queueId: _queueId);
+        if ((result.links ?? const []).isNotEmpty) {
+          if (!mounted || mine != _generation) return;
+          setState(() => _lookup = _Links(result));
+          return;
+        }
         Category? category;
         try {
           category = await ref
@@ -384,6 +403,9 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
       _lookup is! _Idle &&
       _lookup is! _Busy &&
       _lookup is! _Bad &&
+      (_lookup is! _Links ||
+          (_lookup as _Links).all ||
+          _pickedLinks.isNotEmpty) &&
       !_duplicateBlocks;
 
   Future<void> _add() async {
@@ -438,6 +460,13 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
         Navigator.of(context).pop();
         return;
       }
+      if (lookup is _Links) {
+        final links = lookup.result.links!;
+        await _finish(
+          await _addLinks(links, lookup.all ? _every(links) : _pickedLinks),
+        );
+        return;
+      }
       final results = <BatchItem>[];
       final links = [
         for (final link in _typed)
@@ -447,6 +476,7 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
         results.addAll(
           await repo.createMany([for (final l in links) _body(l)]),
         );
+        await _chooseOnPages(repo, results);
       }
       for (final t in _torrents) {
         results.add(await _uploadTorrent(repo, t.name, t.bytes));
@@ -456,6 +486,59 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
       if (mounted) showFailure(context, ref, e);
     } finally {
       if (mounted) setState(() => _adding = false);
+    }
+  }
+
+  static Set<int> _every(List<PluginLink> links) => {
+    for (var i = 0; i < links.length; i++) i,
+  };
+
+  /// Adds the chosen files of a page. Each has its own source from the
+  /// daemon; a referrer or headers typed here win over it.
+  Future<List<BatchItem>> _addLinks(List<PluginLink> links, Set<int> picked) {
+    final dir = _dir.text.trim();
+    final typed = _adv.source('');
+    return ref.read(addRepositoryProvider).createMany([
+      for (final i in picked.toList()..sort())
+        CreateTaskBody(
+          source: SourceInput.fromJson({
+            ...links[i].source.toJson()..removeWhere((_, v) => v == null),
+            'referrer': ?typed.referrer,
+            if (typed.headers != null)
+              'headers': {...?links[i].source.headers, ...?typed.headers},
+          }),
+          name: links[i].name,
+          settings: _adv.settings,
+          queueId: _queueId,
+          dir: dir.isEmpty ? null : dir,
+          paused: _paused ? true : null,
+          allowDuplicate: _allowDuplicate ? true : null,
+        ),
+      // A link may hold [ ] that are not a pattern.
+    ], expandPatterns: false);
+  }
+
+  /// When several links were typed and one of them is a page with several
+  /// files, asks which to add, page by page.
+  Future<void> _chooseOnPages(
+    AddRepository repo,
+    List<BatchItem> results,
+  ) async {
+    for (var i = 0; i < results.length; i++) {
+      final r = results[i];
+      final url = r.url;
+      if (r.error?.code != 'plugin.multiple_links' || url == null) continue;
+      final found = await repo.resolve(url, queueId: _queueId);
+      final links = found.links ?? const <PluginLink>[];
+      if (links.isEmpty || !mounted) continue;
+      final picked = (found.addAll ?? false)
+          ? _every(links)
+          : await showLinkPicker(context, found.name, links);
+      if (!mounted) return;
+      if (picked == null) continue;
+      final added = await _addLinks(links, picked);
+      results.replaceRange(i, i + 1, added);
+      i += added.length - 1;
     }
   }
 
@@ -867,6 +950,25 @@ class _AddDownloadDialogState extends ConsumerState<AddDownloadDialog> {
                 onChanged: (v) => setState(
                   () => _allowDuplicate = v == DlmCheckState.checked,
                 ),
+              ),
+            ],
+          ],
+        );
+      case _Links(:final result, :final all):
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (result.name.isNotEmpty)
+              Text(result.name, style: theme.typography.subtitle),
+            Text(l.add_links_found(result.links!.length), style: caption),
+            if (all)
+              Text(l.add_links_all, style: caption)
+            else ...[
+              SizedBox(height: theme.metrics.spacing.sm),
+              LinkPicker(
+                links: result.links!,
+                picked: _pickedLinks,
+                onChanged: (v) => setState(() => _pickedLinks = v),
               ),
             ],
           ],

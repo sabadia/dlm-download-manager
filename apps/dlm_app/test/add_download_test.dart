@@ -2,6 +2,7 @@ import 'package:dlm_api/dlm_api.dart';
 import 'package:dlm_app/src/add/add_dialog.dart';
 import 'package:dlm_app/src/add/add_input.dart';
 import 'package:dlm_app/src/add/add_results.dart';
+import 'package:dlm_app/src/add/link_picker.dart';
 import 'package:dlm_app/src/manage/logins_screen.dart';
 import 'package:dlm_app/src/onboarding/folder_picker.dart';
 import 'package:dlm_core/dlm_core.dart';
@@ -17,7 +18,23 @@ import 'support/fakes.dart';
 /// The add service in memory: it records what is asked and answers from the
 /// given fixtures.
 class FakeAdd implements AddRepository {
-  FakeAdd({this.duplicate, this.patternCount = 20, this.failUrl, this.files});
+  FakeAdd({
+    this.duplicate,
+    this.patternCount = 20,
+    this.failUrl,
+    this.files,
+    this.links,
+    this.addAll,
+    this.multiPage,
+  });
+
+  /// What a plugin finds on a page.
+  final List<PluginLink>? links;
+  final bool? addAll;
+
+  /// A link of a batch that is refused as a page with several files.
+  final String? multiPage;
+  final List<bool> expanded = [];
 
   final List<File>? files;
 
@@ -36,6 +53,8 @@ class FakeAdd implements AddRepository {
   Future<ResolveResult> resolve(String url, {String? queueId}) async =>
       ResolveResult(
         duplicateOf: duplicate,
+        links: links,
+        addAll: addAll,
         engine: 'http',
         expiresAt: DateTime.utc(2030),
         name: 'ubuntu.iso',
@@ -137,9 +156,20 @@ class FakeAdd implements AddRepository {
     bool expandPatterns = true,
   }) async {
     batches.add(items);
+    expanded.add(expandPatterns);
     return [
       for (final (i, item) in items.indexed)
-        if (item.url == failUrl)
+        if (item.url != null && item.url == multiPage)
+          BatchItem(
+            ok: false,
+            url: item.url,
+            error: const Problem(
+              code: 'plugin.multiple_links',
+              type: 'urn:dlm:problem:plugin.multiple_links',
+              detail: 'several',
+            ),
+          )
+        else if (item.url == failUrl)
           BatchItem(
             ok: false,
             url: item.url,
@@ -231,6 +261,96 @@ void main() {
     expect(add.created.single.url, 'http://h/ubuntu.iso');
     expect(add.created.single.resolveId, 'r1');
     expect(find.text('Added ubuntu.iso'), findsOneWidget);
+  });
+
+  List<PluginLink> twoLinks() => [
+    for (final n in ['one', 'two'])
+      PluginLink(
+        name: '$n.mp4',
+        size: 2048,
+        source: LinkSource(
+          currentUrl: 'http://cdn/$n.mp4',
+          originalUrl: 'http://cdn/$n.mp4',
+          pageUrl: 'http://h/page',
+          referrer: 'http://h/page',
+          resolverKind: 'plugin',
+        ),
+      ),
+  ];
+
+  Finder tick(String label) => find.byWidgetPredicate(
+    (w) => w is DlmCheckbox && (w.semanticLabel ?? w.label) == label,
+  );
+
+  appTest('a page with several files asks which to add', (tester) async {
+    final add = FakeAdd(links: twoLinks());
+    await pump(tester, add);
+    await openDialog(tester);
+    await type(tester, 'http://h/page');
+    expect(find.text('2 files on this page'), findsOneWidget);
+    expect(find.text('0 of 2 selected'), findsOneWidget);
+    expect(enabled(tester), isFalse);
+    await tester.tap(tick('two.mp4'));
+    await settle(tester);
+    await tester.tap(addButton());
+    await settle(tester);
+    final item = add.batches.single.single;
+    expect(item.source!.currentUrl, 'http://cdn/two.mp4');
+    expect(item.source!.referrer, 'http://h/page');
+    expect(item.source!.resolverKind, SourceInputResolverKind.plugin);
+    expect(item.name, 'two.mp4');
+    expect(item.url, isNull);
+    expect(add.expanded.single, isFalse);
+  });
+
+  appTest('a rule that wants every file shows no list', (tester) async {
+    final add = FakeAdd(links: twoLinks(), addAll: true);
+    await pump(tester, add);
+    await openDialog(tester);
+    await type(tester, 'http://h/page');
+    expect(find.text('All of them will be added.'), findsOneWidget);
+    expect(find.byType(LinkPicker), findsNothing);
+    await tester.tap(addButton());
+    await settle(tester);
+    expect(add.batches.single.map((i) => i.name), ['one.mp4', 'two.mp4']);
+  });
+
+  appTest('select all takes what the filter shows', (tester) async {
+    final add = FakeAdd(links: twoLinks());
+    await pump(tester, add);
+    await openDialog(tester);
+    await type(tester, 'http://h/page');
+    await tester.enterText(
+      find.descendant(
+        of: find.byWidgetPredicate(
+          (w) => w is DlmTextField && w.semanticLabel == 'Filter',
+        ),
+        matching: find.byType(EditableText),
+      ),
+      'one',
+    );
+    await settle(tester);
+    await tester.tap(tick('Select all'));
+    await settle(tester);
+    expect(find.text('1 of 2 selected'), findsOneWidget);
+  });
+
+  appTest('a batch asks about each page with several files', (tester) async {
+    final add = FakeAdd(links: twoLinks(), multiPage: 'http://h/page');
+    await pump(tester, add);
+    await openDialog(tester);
+    await type(tester, 'http://h/a.bin\nhttp://h/page');
+    await tester.tap(addButton());
+    await settle(tester);
+    expect(find.text('Choose files'), findsOneWidget);
+    await tester.tap(tick('one.mp4'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(DlmButton, 'Add').last);
+    await settle(tester);
+    expect(add.batches, hasLength(2));
+    expect(add.batches.last.single.source!.currentUrl, 'http://cdn/one.mp4');
+    // Both went through: a short notice, no result sheet.
+    expect(find.text('Choose files'), findsNothing);
   });
 
   appTest('a duplicate needs "add it anyway"', (tester) async {

@@ -15,6 +15,8 @@ Plugin _$PluginFromJson(Map<String, dynamic> json) => Plugin(
   updatedAt: DateTime.parse(json['updatedAt'] as String),
   version: json['version'] as String,
   schema: json[r'$schema'] as String?,
+  browser: json['browser'] as bool?,
+  configurable: json['configurable'] as bool?,
   description: json['description'] as String?,
   error: json['error'] as String?,
   net: (json['net'] as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -23,6 +25,8 @@ Plugin _$PluginFromJson(Map<String, dynamic> json) => Plugin(
 
 Map<String, dynamic> _$PluginToJson(Plugin instance) => <String, dynamic>{
   r'$schema': ?instance.schema,
+  'browser': ?instance.browser,
+  'configurable': ?instance.configurable,
   'description': ?instance.description,
   'enabled': instance.enabled,
   'error': ?instance.error,

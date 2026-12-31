@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'duplicate_hint.dart';
 import 'format.dart';
+import 'plugin_link.dart';
 import 'resource.dart';
 import 'source.dart';
 
@@ -21,8 +22,10 @@ class ResolveResult {
     required this.resource,
     required this.source,
     this.schema,
+    this.addAll,
     this.duplicateOf,
     this.formats,
+    this.links,
   });
 
   factory ResolveResult.fromJson(Map<String, Object?> json) =>
@@ -32,10 +35,12 @@ class ResolveResult {
   /// Incorrect name has been replaced. Original name: `$schema`.
   @JsonKey(name: '\$schema')
   final String? schema;
+  final bool? addAll;
   final DuplicateHint? duplicateOf;
   final String engine;
   final DateTime expiresAt;
   final List<Format>? formats;
+  final List<PluginLink>? links;
   final String name;
   final String resolveId;
   final Resource resource;

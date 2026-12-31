@@ -18,7 +18,7 @@ abstract class AuthClient {
 
   /// Replace the primary token.
   ///
-  /// Generates a new primary token, writes it to the daemon's token file and stops accepting the old one at once. The new token is in the answer and nowhere else in the API; a client keeps using it from now on. Named tokens are not affected. Needs an admin token.
+  /// Generates a new primary token, writes it to the daemon's token file and stops accepting the old one at once. The new token is in the answer and nowhere else in the API; a client keeps using it from now on. Named tokens are not affected. Needs an admin token, not a browser session (403 auth.token_required).
   @POST('/v1/auth/token/rotate')
   Future<CreatedToken> rotateToken();
 
@@ -30,13 +30,13 @@ abstract class AuthClient {
 
   /// Create a named token.
   ///
-  /// Creates a token with the scope admin or read (read-only) for a dashboard, a script or another device, and returns its secret once. Needs an admin token.
+  /// Creates a token with the scope admin or read (read-only) for a dashboard, a script or another device, and returns its secret once. Needs an admin token, not a browser session (403 auth.token_required).
   @POST('/v1/auth/tokens')
   Future<CreatedToken> createToken({@Body() required CreateTokenBody body});
 
   /// Revoke a named token.
   ///
-  /// Revokes the token at once. Needs an admin token.
+  /// Revokes the token at once. Needs an admin token, not a browser session (403 auth.token_required).
   ///
   /// [id] - Token ID.
   @DELETE('/v1/auth/tokens/{id}')
