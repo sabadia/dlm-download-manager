@@ -217,11 +217,27 @@ class PluginsController extends ResourceList<Plugin> {
             hooks: p.hooks,
             net: p.net,
             title: p.title,
+            browser: p.browser,
+            configurable: p.configurable,
           )
         else
           p,
     ],
   );
+
+  /// The settings a plugin declares, with their current values.
+  Future<PluginConfig> config(String name) => guard(
+    () => ref.read(apiProvider).rest.plugins.getPluginConfig(name: name),
+  );
+
+  /// Replaces a plugin's settings; the daemon restarts it.
+  Future<PluginConfig> setConfig(String name, Map<String, dynamic> values) =>
+      mutate(
+        (api) => api.rest.plugins.setPluginConfig(
+          name: name,
+          body: SetPluginConfigBody(values: values),
+        ),
+      );
 
   /// The latest log records of a plugin (at least [level]; containing [q]).
   Future<LogList> logs(String name, {Level? level, String? q}) => guard(

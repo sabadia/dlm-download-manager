@@ -119,6 +119,13 @@ Other `404` codes:
 | `cleanup.bad_age` | `olderThanDays` must not be negative. | Use 0 or more. |
 | `fs.outside_roots`, `fs.not_absolute`, `fs.not_directory`, `fs.unreadable` | The folder is outside `server.fs_roots`, is not an absolute path or a directory, or cannot be read. | Use an absolute folder below a configured root. |
 | `browser.not_a_page` | The browser resolver was given something that is not a web page. | Give the page's address. |
+| `browser.disabled` | A plugin needs the browser, but the download's settings have `browserUsage` set to `never`. | Allow the browser for this download or queue. |
+| `browser.local_address` | A browser extension's token asked to open a page on the daemon's own machine. | Add the link from the app or the command line. |
+| `browser.script_failed` | A plugin's function for a web page threw. `params`: `reason`. | Fix the function; the plugin's settings show a test box. |
+| `browser.script_timeout` | A plugin's function for a web page did not finish in time. | Raise the rule's timeout, or wait for something the page really has. |
+| `plugin.config_invalid` | A plugin's settings do not fit what the plugin declares. `params`: `path`, `reason`. | Correct the field named in `path`. |
+| `plugin.resolve_failed` | A plugin took the link and reported why it could not resolve it. `params`: `plugin`, `reason`. | Read `reason`, and `dlm plugin logs NAME`. |
+| `plugin.multiple_links` | A plugin found several files on the page, so no single task can be made. `params`: `plugin`, `count`. | Choose the files in the Add dialog, or run `dlm task add URL --pick all`. |
 
 ### Authentication and permission (`401`, `403`, `429`)
 

@@ -9,7 +9,9 @@ import '../models/install_plugin_body.dart';
 import '../models/level.dart';
 import '../models/log_list.dart';
 import '../models/plugin.dart';
+import '../models/plugin_config.dart';
 import '../models/plugin_list.dart';
+import '../models/set_plugin_config_body.dart';
 import '../models/update_plugin_body.dart';
 
 part 'plugins_client.g.dart';
@@ -51,6 +53,25 @@ abstract class PluginsClient {
   Future<Plugin> updatePlugin({
     @Path('name') required String name,
     @Body() required UpdatePluginBody body,
+  });
+
+  /// Get a plugin's settings.
+  ///
+  /// The settings the plugin declares in its manifest and their current values. They can hold scripts and keys, so read-only and extension tokens may not read them.
+  ///
+  /// [name] - Plugin name.
+  @GET('/v1/plugins/{name}/config')
+  Future<PluginConfig> getPluginConfig({@Path('name') required String name});
+
+  /// Set a plugin's settings.
+  ///
+  /// Replaces the settings, checks them against the plugin's schema and restarts the plugin.
+  ///
+  /// [name] - Plugin name.
+  @PUT('/v1/plugins/{name}/config')
+  Future<PluginConfig> setPluginConfig({
+    @Path('name') required String name,
+    @Body() required SetPluginConfigBody body,
   });
 
   /// Read a plugin's log.

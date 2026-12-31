@@ -4123,6 +4123,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get web_access_revoked => 'Browser signed out.';
+
+  @override
+  String problem_plugin_config_invalid(String path, String reason) {
+    return 'The setting $path is not valid: $reason.';
+  }
+
+  @override
+  String problem_plugin_resolve_failed(String plugin, String reason) {
+    return 'The plugin $plugin could not use this page: $reason';
+  }
+
+  @override
+  String get problem_plugin_multiple_links =>
+      'This page has several files. Add its link on its own to choose.';
+
+  @override
+  String problem_browser_script_failed(String reason) {
+    return 'The script failed on the page: $reason';
+  }
+
+  @override
+  String get problem_browser_script_timeout =>
+      'The script did not finish in time.';
+
+  @override
+  String get problem_browser_disabled =>
+      'The browser is turned off for this download.';
+
+  @override
+  String get problem_browser_local_address =>
+      'A browser extension may not open pages of the daemon\'s computer.';
+
+  @override
+  String add_links_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files on this page',
+      one: '1 file on this page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String add_links_picked(int picked, int total) {
+    return '$picked of $total selected';
+  }
+
+  @override
+  String get add_links_all => 'All of them will be added.';
+
+  @override
+  String get add_links_filter => 'Filter';
+
+  @override
+  String get add_links_select_all => 'Select all';
+
+  @override
+  String get add_links_none_match => 'Nothing matches the filter.';
+
+  @override
+  String get add_links_choose_title => 'Choose files';
+
+  @override
+  String get add_links_choose_add => 'Add';
+
+  @override
+  String get pl_configure => 'Configure';
+
+  @override
+  String pl_config_title(String name) {
+    return 'Settings of $name';
+  }
+
+  @override
+  String get pl_config_save => 'Save';
+
+  @override
+  String get pl_config_saved => 'Settings saved.';
+
+  @override
+  String pl_config_add_item(String name) {
+    return 'Add to $name';
+  }
+
+  @override
+  String pl_config_remove_item(String name, int number) {
+    return 'Remove $name $number';
+  }
+
+  @override
+  String pl_config_up(String name, int number) {
+    return 'Move $name $number up';
+  }
+
+  @override
+  String pl_config_down(String name, int number) {
+    return 'Move $name $number down';
+  }
+
+  @override
+  String get pl_config_per_line => 'One per line.';
+
+  @override
+  String get pl_config_not_number => 'Enter a whole number.';
+
+  @override
+  String get pl_config_test => 'Test';
+
+  @override
+  String get pl_config_test_url => 'Page address to try';
+
+  @override
+  String get pl_config_test_hint =>
+      'Saves the settings, then looks this address up as Add would. Nothing is downloaded.';
+
+  @override
+  String get pl_browser => 'Web pages';
+
+  @override
+  String get pl_browser_yes =>
+      'May open web pages in the browser with your cookies';
+
+  @override
+  String get pl_browser_none => 'Does not open web pages';
 }
 
 /// The translations for English (`en_XA`).
@@ -8297,4 +8422,129 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get web_access_revoked => '[Brôwšér šîgñéd ôût.~~~~~~]';
+
+  @override
+  String problem_plugin_config_invalid(String path, String reason) {
+    return '[Thé šéttîñg $path îš ñôt vàlîd: $reason.~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String problem_plugin_resolve_failed(String plugin, String reason) {
+    return '[Thé plûgîñ $plugin çôûld ñôt ûšé thîš pàgé: $reason~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get problem_plugin_multiple_links =>
+      '[Thîš pàgé hàš šévéràl fîléš. Âdd îtš lîñk ôñ îtš ôwñ tô çhôôšé.~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String problem_browser_script_failed(String reason) {
+    return '[Thé šçrîpt fàîléd ôñ thé pàgé: $reason~~~~~~~~~~~~]';
+  }
+
+  @override
+  String get problem_browser_script_timeout =>
+      '[Thé šçrîpt dîd ñôt fîñîšh îñ tîmé.~~~~~~~~~~~]';
+
+  @override
+  String get problem_browser_disabled =>
+      '[Thé brôwšér îš tûrñéd ôff fôr thîš dôwñlôàd.~~~~~~~~~~~~~~]';
+
+  @override
+  String get problem_browser_local_address =>
+      '[Â brôwšér éxtéñšîôñ màý ñôt ôpéñ pàgéš ôf thé dàémôñ\'š çômpûtér.~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String add_links_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fîléš ôñ thîš pàgé',
+      one: '1 fîlé ôñ thîš pàgé',
+    );
+    return '[$_temp0~~~~~~~~~~~~~~~~~~~~~~~]';
+  }
+
+  @override
+  String add_links_picked(int picked, int total) {
+    return '[$picked ôf $total šéléçtéd~~~~~~~~~]';
+  }
+
+  @override
+  String get add_links_all => '[Âll ôf thém wîll bé àddéd.~~~~~~~~]';
+
+  @override
+  String get add_links_filter => '[Fîltér~~]';
+
+  @override
+  String get add_links_select_all => '[Šéléçt àll~~~]';
+
+  @override
+  String get add_links_none_match => '[Ñôthîñg màtçhéš thé fîltér.~~~~~~~~~]';
+
+  @override
+  String get add_links_choose_title => '[Çhôôšé fîléš~~~~]';
+
+  @override
+  String get add_links_choose_add => '[Âdd~]';
+
+  @override
+  String get pl_configure => '[Çôñfîgûré~~~]';
+
+  @override
+  String pl_config_title(String name) {
+    return '[Šéttîñgš ôf $name~~~~~~]';
+  }
+
+  @override
+  String get pl_config_save => '[Šàvé~~]';
+
+  @override
+  String get pl_config_saved => '[Šéttîñgš šàvéd.~~~~~]';
+
+  @override
+  String pl_config_add_item(String name) {
+    return '[Âdd tô $name~~~~]';
+  }
+
+  @override
+  String pl_config_remove_item(String name, int number) {
+    return '[Rémôvé $name $number~~~~~~~]';
+  }
+
+  @override
+  String pl_config_up(String name, int number) {
+    return '[Môvé $name $number ûp~~~~~~~]';
+  }
+
+  @override
+  String pl_config_down(String name, int number) {
+    return '[Môvé $name $number dôwñ~~~~~~~~]';
+  }
+
+  @override
+  String get pl_config_per_line => '[Ôñé pér lîñé.~~~~]';
+
+  @override
+  String get pl_config_not_number => '[Éñtér à whôlé ñûmbér.~~~~~~~]';
+
+  @override
+  String get pl_config_test => '[Téšt~~]';
+
+  @override
+  String get pl_config_test_url => '[Pàgé àddréšš tô trý~~~~~~]';
+
+  @override
+  String get pl_config_test_hint =>
+      '[Šàvéš thé šéttîñgš, théñ lôôkš thîš àddréšš ûp àš Âdd wôûld. Ñôthîñg îš dôwñlôàdéd.~~~~~~~~~~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get pl_browser => '[Wéb pàgéš~~~]';
+
+  @override
+  String get pl_browser_yes =>
+      '[Màý ôpéñ wéb pàgéš îñ thé brôwšér wîth ýôûr çôôkîéš~~~~~~~~~~~~~~~~]';
+
+  @override
+  String get pl_browser_none => '[Dôéš ñôt ôpéñ wéb pàgéš~~~~~~~]';
 }

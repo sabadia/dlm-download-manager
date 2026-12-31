@@ -6876,6 +6876,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browser signed out.'**
   String get web_access_revoked;
+
+  /// No description provided for @problem_plugin_config_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting {path} is not valid: {reason}.'**
+  String problem_plugin_config_invalid(String path, String reason);
+
+  /// No description provided for @problem_plugin_resolve_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin {plugin} could not use this page: {reason}'**
+  String problem_plugin_resolve_failed(String plugin, String reason);
+
+  /// No description provided for @problem_plugin_multiple_links.
+  ///
+  /// In en, this message translates to:
+  /// **'This page has several files. Add its link on its own to choose.'**
+  String get problem_plugin_multiple_links;
+
+  /// No description provided for @problem_browser_script_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The script failed on the page: {reason}'**
+  String problem_browser_script_failed(String reason);
+
+  /// No description provided for @problem_browser_script_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The script did not finish in time.'**
+  String get problem_browser_script_timeout;
+
+  /// No description provided for @problem_browser_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser is turned off for this download.'**
+  String get problem_browser_disabled;
+
+  /// No description provided for @problem_browser_local_address.
+  ///
+  /// In en, this message translates to:
+  /// **'A browser extension may not open pages of the daemon\'s computer.'**
+  String get problem_browser_local_address;
+
+  /// No description provided for @add_links_found.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file on this page} other{{count} files on this page}}'**
+  String add_links_found(int count);
+
+  /// No description provided for @add_links_picked.
+  ///
+  /// In en, this message translates to:
+  /// **'{picked} of {total} selected'**
+  String add_links_picked(int picked, int total);
+
+  /// No description provided for @add_links_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All of them will be added.'**
+  String get add_links_all;
+
+  /// No description provided for @add_links_filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get add_links_filter;
+
+  /// No description provided for @add_links_select_all.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get add_links_select_all;
+
+  /// No description provided for @add_links_none_match.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches the filter.'**
+  String get add_links_none_match;
+
+  /// No description provided for @add_links_choose_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose files'**
+  String get add_links_choose_title;
+
+  /// No description provided for @add_links_choose_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add_links_choose_add;
+
+  /// No description provided for @pl_configure.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure'**
+  String get pl_configure;
+
+  /// No description provided for @pl_config_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings of {name}'**
+  String pl_config_title(String name);
+
+  /// No description provided for @pl_config_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get pl_config_save;
+
+  /// No description provided for @pl_config_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved.'**
+  String get pl_config_saved;
+
+  /// No description provided for @pl_config_add_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {name}'**
+  String pl_config_add_item(String name);
+
+  /// No description provided for @pl_config_remove_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} {number}'**
+  String pl_config_remove_item(String name, int number);
+
+  /// No description provided for @pl_config_up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} {number} up'**
+  String pl_config_up(String name, int number);
+
+  /// No description provided for @pl_config_down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} {number} down'**
+  String pl_config_down(String name, int number);
+
+  /// No description provided for @pl_config_per_line.
+  ///
+  /// In en, this message translates to:
+  /// **'One per line.'**
+  String get pl_config_per_line;
+
+  /// No description provided for @pl_config_not_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get pl_config_not_number;
+
+  /// No description provided for @pl_config_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get pl_config_test;
+
+  /// No description provided for @pl_config_test_url.
+  ///
+  /// In en, this message translates to:
+  /// **'Page address to try'**
+  String get pl_config_test_url;
+
+  /// No description provided for @pl_config_test_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves the settings, then looks this address up as Add would. Nothing is downloaded.'**
+  String get pl_config_test_hint;
+
+  /// No description provided for @pl_browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Web pages'**
+  String get pl_browser;
+
+  /// No description provided for @pl_browser_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'May open web pages in the browser with your cookies'**
+  String get pl_browser_yes;
+
+  /// No description provided for @pl_browser_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not open web pages'**
+  String get pl_browser_none;
 }
 
 class _AppLocalizationsDelegate

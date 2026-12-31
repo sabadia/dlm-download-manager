@@ -29,6 +29,7 @@ class DlmTextField extends StatefulWidget {
     this.inputFormatters,
     this.autofocus = false,
     this.textAlign = TextAlign.start,
+    this.monospace = false,
     super.key,
   });
 
@@ -83,6 +84,9 @@ class DlmTextField extends StatefulWidget {
 
   /// Horizontal alignment of the text.
   final TextAlign textAlign;
+
+  /// Use the fixed-width font (code).
+  final bool monospace;
 
   @override
   State<DlmTextField> createState() => _DlmTextFieldState();
@@ -139,9 +143,9 @@ class _DlmTextFieldState extends State<DlmTextField> {
       focusVisible: widget.enabled && _focused,
       disabled: !widget.enabled,
     );
-    final style = theme.typography.body.copyWith(
-      color: widget.enabled ? c.textPrimary : c.textDisabled,
-    );
+    final style =
+        (widget.monospace ? theme.typography.mono : theme.typography.body)
+            .copyWith(color: widget.enabled ? c.textPrimary : c.textDisabled);
     final editor = ExcludeFocus(
       excluding: !widget.enabled,
       child: EditableText(

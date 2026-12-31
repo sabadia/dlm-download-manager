@@ -65,6 +65,14 @@ For a single link, the dialog also says whether a login and cookies are stored f
 
 When one link holds several files (a torrent, for example), a tree appears with a checkbox on each file and a count such as **3 of 10 files selected**. Untick what you do not want. You must keep at least one: **Select at least one file.** shows otherwise. The choice can also be changed later in the **Files** tab of the details pane while the download is paused.
 
+### Pages with several files
+
+A [plugin](manage-tools.md#plugins) can find several files on one page. The dialog then shows the page's title, how many files were found and a list with nothing ticked. Tick the files you want, or use the filter box and **Select all**, which ticks what the filter shows. **Add** stays disabled until something is ticked.
+
+If the plugin asks for every file (in its settings), there is no list: the dialog says **All of them will be added.** and **Add** takes them all. One file on a page is added like any other link.
+
+When you paste several such pages at once, their lists open one after another.
+
 ### More options
 
 **More options** opens a section with:

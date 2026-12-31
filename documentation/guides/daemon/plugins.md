@@ -17,6 +17,7 @@ local-watch  1.0.0    true     resolve,done       ok
 | `dlm plugin install SOURCE` | Install from a directory, or from an `https://` git URL (the daemon needs `git` on its `PATH`; `--ref` picks a branch or tag). |
 | `dlm plugin list` / `get NAME` | Show installed plugins and their status. |
 | `dlm plugin enable NAME` / `disable NAME` | Switch a plugin on or off. `install --disabled` installs it off. |
+| `dlm plugin config get NAME` / `set NAME --file values.json` | Read or replace the plugin's settings (admin token). `get --schema` also shows the fields. |
 | `dlm plugin logs NAME` | Latest log records (500 are kept): what the script wrote with `dlm.log` and what the daemon said about it. Flags `-n`, `--level`, `--q`. |
 | `dlm plugin rm NAME` | Uninstall it and delete its files and stored data. |
 | `dlm plugin install SOURCE --replace` | Upgrade a plugin of the same name. Without `--replace`, installing an existing name fails with `plugin "NAME" already exists`. |
@@ -54,6 +55,8 @@ A plugin directory holds `manifest.json` and a script (default `index.js`):
 | `hooks` | At least one of `resolve`, `refresh`, `start`, `error`, `done`. Each may have `match`: up to 32 patterns where `*` stands for any text. No `match` means every link. |
 | `net` | Up to 32 hosts `dlm.http` may contact: `api.example.com` or `*.example.com`. Empty means no network at all. |
 | `timeout` | Longest a single call may run, as a duration. Default `10s`, at most `60s`. |
+| `config` | Settings you fill in; the script reads them as `dlm.config`. |
+| `browser` | `true` lets the script open web pages in the headless browser. |
 
 ## The script
 
@@ -109,6 +112,15 @@ The resulting task kept the page link as its `originalUrl` and `pageUrl`, and do
 | `dlm.plugin` | `{name, version}`. |
 
 `dlm.http` answers `{status, headers (lower-case names), body, json()}`.
+
+## Settings, web pages and several files
+
+- **Settings.** A plugin declares fields in `config`; you fill them in with the app's **Configure** button or `dlm plugin config set`. A hook may take its URL patterns from a setting (`"matchConfig"`).
+- **Web pages.** With `"browser": true`, `dlm.browser.evaluate(url, fn)` runs a function on the page in the headless browser, with your stored cookies for that site.
+- **Several files.** `resolve` may return `{title, links}`. Choose with the app's list or `dlm task add URL --pick 1,3-5` (or `all`). With `addAll: true` every file is added without asking.
+- **Errors.** `resolve` may return `{error: "text"}`, which is shown to you and adds nothing.
+
+The full reference is the daemon's [plugin guide](https://github.com/sabadia/dlm-server/blob/main/docs/PLUGINS.md).
 
 ## Sandbox limits
 

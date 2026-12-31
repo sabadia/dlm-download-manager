@@ -339,6 +339,50 @@ class FakePlugins extends PluginsController {
   final List<Record> records;
   final List<String> calls = [];
 
+  /// What the settings screen saved.
+  Map<String, dynamic>? saved;
+
+  static const _schema = ConfigSchema(
+    fields: [
+      ConfigField(
+        key: 'rules',
+        type: ConfigFieldType.list,
+        label: 'Rules',
+        fields: [
+          ConfigColumn(
+            key: 'enabled',
+            type: ConfigColumnType.boolean,
+            label: 'On',
+            defaultValue: true,
+          ),
+          ConfigColumn(
+            key: 'patterns',
+            type: ConfigColumnType.stringList,
+            label: 'URL patterns',
+          ),
+          ConfigColumn(
+            key: 'script',
+            type: ConfigColumnType.code,
+            label: 'Function',
+          ),
+        ],
+      ),
+    ],
+  );
+
+  @override
+  Future<PluginConfig> config(String name) async =>
+      const PluginConfig(form: _schema, values: {'rules': <Object>[]});
+
+  @override
+  Future<PluginConfig> setConfig(
+    String name,
+    Map<String, dynamic> values,
+  ) async {
+    saved = values;
+    return PluginConfig(form: _schema, values: values);
+  }
+
   @override
   Future<List<Plugin>> build() async => plugins;
 
